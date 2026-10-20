@@ -1,4 +1,4 @@
-﻿// src/data/brands.ts — 真实机场数据
+// src/data/brands.ts — 真实机场数据
 
 export interface Plan {
   name: string;        // 套餐名
@@ -350,7 +350,7 @@ export const brands: Brand[] = [
     aiUnlock: true,
     trialDays: 0,
     score: 8.4,
-    url: 'https://888by.baoyundl.com/#/register?code=G0id7Jd2',
+    url: 'https://141.11.77.85:8888/#/register?code=G0id7Jd2',
     slug: 'baoyun',
     features: [
       '✅ 高速专线，稳定不掉速',
