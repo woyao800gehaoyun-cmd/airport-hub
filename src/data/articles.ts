@@ -24,6 +24,222 @@ export const categories = [
 
 export const articles: Article[] = [
   {
+    slug: 'clash-v2ray-xiaohuojian-tizi-zhinan-2026',
+    title: 'Clash、V2Ray 还是小火箭？2026 全平台梯子客户端选择与订阅配置指南',
+    excerpt: '新手买完机场不知道用Clash、v2rayN还是小火箭Shadowrocket？这篇2026最新梯子指南全面对比Windows、Mac、安卓与iOS四大平台最好用的代理软件，附稳定专线节点订阅导入教程。',
+    category: '使用教程',
+    categorySlug: 'tutorial',
+    tags: ['梯子指南', 'Clash机场', 'V2Ray机场', '小火箭', 'Shadowrocket机场', 'v2rayN机场', 'ClashVerge', '梯子推荐'],
+    publishDate: '2026-11-01',
+    updateDate: '2026-11-01',
+    readTime: 18,
+    content: `
+# Clash、V2Ray 还是小火箭？2026 全平台梯子客户端选择与订阅配置指南
+
+很多刚入门的朋友经常搞混一个概念：去网上搜“Clash 梯子下载”或者“小火箭 VPN”，以为把软件装上就能直接翻墙了。结果打开软件一片空白，什么网站都打不开。
+
+这里先把最核心的逻辑讲清楚：**Clash、V2Ray（v2rayN / v2rayNG）、小火箭（Shadowrocket）都只是“空壳播放器”，真正让你连上海外网络的是里面的“机场节点订阅”**。这篇 **2026 最新梯子指南** 就帮你一次性搞懂：不同设备该装哪个客户端，以及怎么配好最稳的专线节点。
+
+---
+
+## 一、一张表搞懂：Clash vs V2Ray vs 小火箭到底怎么选？
+
+不同系统平台有各自公认的“版本答案”，不要乱下不知名的盗版客户端：
+
+| 你的设备系统 | 首选主力客户端 | 备选客户端 | 核心特点与适用人群 |
+| :--- | :--- | :--- | :--- |
+| **Windows 电脑** | **Clash Verge Rev** | **v2rayN** | Clash 界面现代、规则分流最省心；v2rayN 轻量直观、适合技术老手 |
+| **Mac 苹果电脑** | **Clash Verge Rev (macOS)** | **Stash / Surge** | 原生适配苹果 M 系列芯片，支持 TUN 虚拟网卡模式 |
+| **iPhone / iPad** | **Shadowrocket（小火箭）** | **Quantumult X / Stash** | iOS 装机量第一的国民级梯子工具，扫码或复制链接一键导入 |
+| **Android 安卓** | **Clash Meta for Android** | **v2rayNG / Flclash** | 支持分应用代理（比如只让 YouTube 和 ChatGPT 走梯子，微信走直连） |
+
+---
+
+## 二、客户端装好前，先准备一条稳如狗的“机场订阅”
+
+不管你用 Clash 还是小火箭，体验好坏 **90% 取决于你导入的机场节点质量**。如果用的是免费公共节点或劣质直连机场，客户端再强也会在晚上 8 点后卡成 PPT。
+
+2026 年经过我们长期晚高峰实测，最适配 Clash / V2Ray / 小火箭三端一键导入的主力专线机场如下：
+
+| 推荐顺位 | 机场品牌 | 线路架构 | 门槛价格 | 协议与客户端兼容性 | 官方注册与测评 |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **🥇 首推榜首** | **云图机场** | 金融级 IEPL 内网专线 | **¥25/月起**（另有不限时包） | 原生支持 Clash / 小火箭 / v2rayN 一键导入，24H 零丢包，AI 与 Netflix 全解锁 | [官网直达](https://super.ytjcok.org/#/register?code=COsTypDq) / [深度测评](/brands/yuntu/) |
+| **🥈 次推精选** | **光年梯** | 全 IPLC 物理专线 | **¥18/月**（年付仅 **¥89/年**） | 全节点 1.0x 倍率，支持 2.5Gbps 高速专线与独享私人专线，年付折合 ¥7.4/月 | [官网直达](https://Rumors.gntaff.com/#/?code=Mclks3w5) / [深度测评](/brands/guangnianti/) |
+| **🥉 高速大碗** | **瞬云** | ANYCAST 高速节点 | **¥20/月**（150G/月） | 峰值不限速，YouTube 4K 秒开，适合重度视频追剧党 | [官网直达](https://aaa.jichang.best/#/register?code=SWAVvMOV) / [深度测评](/brands/shunyun/) |
+| **高性价比** | **鲲鹏加速** | 鲲鹏 IPLC 专线 | 按官网为准 | 港日美核心大带宽专线，流媒体与 ChatGPT 稳定解锁 | [官网直达](https://kunpengjiasu.com/#/register?code=Yd7XpCEQ) |
+| **平价入门** | **边界云** | IPLC 专线节点 | **¥15/月起** | 低门槛月付专线，全平台客户端通用订阅 | [官网直达](https://www.bianjiecloud.com/r/GCYFYL) |
+
+---
+
+## 三、三大主流客户端核心优缺点深度对比
+
+### 1. Clash 系列（Clash Verge Rev / Clash Meta）—— 分流之王
+* **为什么大家都爱用 Clash**：它最大的强项是 **「自动规则分流 (Rule 模式)」**。像 [**云图**](https://super.ytjcok.org/#/register?code=COsTypDq) 或 [**光年梯**](https://Rumors.gntaff.com/#/?code=Mclks3w5) 的订阅链接导入 Clash 后，本身就自带了精细的分流策略组——你刷国内抖音、B站、淘宝时完全不经过代理服务器，网速飞快且不扣套餐流量；一打开 Google、YouTube、ChatGPT，软件毫秒级自动切到海外专线。
+* **进阶大招**：支持一键开启 **TUN 模式（虚拟网卡）**，连电脑上的 Steam 游戏更新、终端命令行、桌面版 Claude/Telegram 都能全盘接管加速。
+* 👉 完整图文教程：[Clash Verge 2026 保姆级使用指南](/blog/clash-jiaocheng-2026/)
+
+### 2. V2Ray 系列（Windows 端 v2rayN / 安卓端 v2rayNG）—— 极简硬核
+* **为什么很多老手喜欢 v2rayN**：界面就是一张干净的节点大表，所有节点的协议类型、真连接延迟、实时上下行网速一目了然。
+* **适用场景**：如果你喜欢自己手动测试每个节点的 Ping 值和吞吐速度，或者需要配置自定义路由规则，v2rayN 非常顺手。
+* **注意避坑**：Windows 解压 v2rayN 时，**文件夹路径千万不要带中文**，否则内核可能无法启动。
+* 👉 完整图文教程：[v2rayN 从零配置与排障教程](/blog/v2rayN-jiaocheng/)
+
+### 3. 小火箭（iOS 端 Shadowrocket）—— 苹果用户的瑞士军刀
+* **地位不可撼动**：在 iPhone 和 iPad 上，Shadowrocket 是性价比最高（美区 App Store 买断仅 $2.99，没有美区账号可用本站 [免费共享 Apple ID](/free-node/) 下载）、协议支持最全的梯子工具。
+* **使用体验**：登录机场后台点一下“一键导入 Shadowrocket”，自动跳转添加订阅，打开顶部开关就能用，后台省电且极少掉线。
+* 👉 完整图文教程：[iOS 小火箭 Shadowrocket 完整配置教程](/blog/shadowrocket-jiaocheng/)
+
+---
+
+## 四、新手最容易踩的 3 个客户端配置误区
+
+1. **同时开两个梯子软件导致断网**：电脑上千万不要一边开着 Clash 系统代理，一边又开着 v2rayN 或浏览器代理插件，两个软件抢占系统端口会导致所有网页都打不开。
+2. **长期挂着 Global（全局模式）白白跑光流量**：日常使用请永远保持 **Rule（规则分流）**（小火箭里叫“配置”路由模式），只有个别冷门外服软件连不上时才临时切一下全局。
+3. **节点报错不点“更新订阅”**：当机场为了防封升级了线路或更换了入口 IP，老节点会显示超时。这时候只需要在软件里点一下 **「更新订阅」**，就能拉取到最新可用的满速节点。
+`
+  },
+  {
+    slug: 'clash-verge-meta-jichang-dingyue-gonglue',
+    title: 'Clash 梯子完整攻略：Clash Verge Rev 与 Clash Meta 节点导入、分流与防掉线设置',
+    excerpt: '为什么Clash for Windows不能用了？2026最新Clash Verge Rev与Clash Meta内核梯子教程，详解机场订阅转换、ChatGPT独立分流策略组、TUN模式与常见报错修复。',
+    category: '使用教程',
+    categorySlug: 'tutorial',
+    tags: ['Clash教程', 'ClashVerge', 'ClashMeta', 'Clash机场', '机场订阅失败', 'Clash配置错误', 'TUN模式'],
+    publishDate: '2026-11-01',
+    updateDate: '2026-11-01',
+    readTime: 16,
+    content: `
+# Clash 梯子完整攻略：Clash Verge Rev 与 Clash Meta 节点导入、分流与防掉线设置
+
+在电脑和安卓手机上用梯子，**Clash** 依然是超过 80% 用户的首选。但很多隔了一两年重新找梯子的朋友会发现：以前熟悉的黄色猫咪图标（Clash for Windows）导入新买的机场订阅时总是报 **Clash 配置错误**，或者刷不出节点。
+
+这篇专门针对 2026 年最新的 **Clash Verge Rev（电脑端）** 和 **Clash Meta for Android（安卓端）**，把从挑机场、导订阅到高阶防掉线设置的核心技巧一次性讲透。
+
+---
+
+## 一、重要提醒：立刻卸载停更的旧版 CFW，换上 Mihomo (Clash Meta) 内核
+
+老版 Clash for Windows (CFW) 早在几年前就已经归档停更了，它的旧内核根本不认识现在主流机场广泛采用的 **Hysteria2、VLESS Reality、TUIC v5 以及新版 Shadowsocks-2022 加密协议**。
+
+2026 年请认准以下两款基于最新 **Mihomo (Clash Meta)** 内核的官方开源正统继任者：
+* **Windows / macOS / Linux 电脑端**：统一使用 **Clash Verge Rev**（界面全中文，自带服务模式与 TUN 虚拟网卡）。
+* **Android 安卓手机/平板端**：统一使用 **Clash Meta for Android (CMFA)** 或多平台同步的 **Flclash**。
+
+---
+
+## 二、好马配好鞍：原生适配新 Clash 内核的专线机场推荐
+
+新内核配合高品质的物理专线，才能发挥出秒开 4K 和 0 丢包的实力。以下是实测对 Clash 策略组支持最完善的几家主力机场：
+
+1. **🥇 云图机场（首推榜首 · 金融级 IEPL 专线）**
+   * **Clash 适配亮点**：后台提供原生 Clash Meta 专用订阅链接，导入后自动生成「AI 专属（ChatGPT/Claude）」、「Netflix 影视」、「YouTube」、「电报 Telegram」等精细策略组，全节点 1 倍率，晚高峰稳如泰山。
+   * **价格与入口**：¥25/月起（150G）→ [点击直达云图官网](https://super.ytjcok.org/#/register?code=COsTypDq) | [查看实测报告](/brands/yuntu/)
+2. **🥈 光年梯机场（次推精选 · 全 IPLC 专线）**
+   * **Clash 适配亮点**：支持一键唤起 Clash Verge 自动导入配置，全程 2.5Gbps IPLC 内网专线，年付限时套餐仅 **¥89/年**（折合 ¥7.4/月，且不限同时在线客户端数量）。
+   * **价格与入口**：¥18/月 或 ¥89/年 → [点击直达光年梯官网](https://Rumors.gntaff.com/#/?code=Mclks3w5) | [查看实测报告](/brands/guangnianti/)
+3. **🥉 瞬云 & 边界云（高性价比大带宽 / 平价月付）**
+   * **瞬云（¥20/月）**：ANYCAST 高速大带宽节点，4K 视频秒加载 → [直达瞬云官网](https://aaa.jichang.best/#/register?code=SWAVvMOV)
+   * **边界云（¥15/月）**：平价 IPLC 专线月付优选，新手试水零压力 → [直达边界云官网](https://www.bianjiecloud.com/r/GCYFYL)
+
+---
+
+## 三、Clash Verge Rev 必学的 4 个黄金设置技巧
+
+把 [**云图**](https://super.ytjcok.org/#/register?code=COsTypDq) 或 [**光年梯**](https://Rumors.gntaff.com/#/?code=Mclks3w5) 的订阅导入 Clash Verge 后，顺手做好这 4 个设置，体验直接拉满：
+
+### 1. 给 ChatGPT / Claude 单独锁定纯净节点（防封号必做）
+点击左侧 **「代理 (Proxies)」**，确保顶部模式选在 **「规则 (Rule)」**。
+* 主策略组（Proxy / 节点选择）你可以选延迟最低的 **香港 IPLC** 或 **台湾/新加坡节点**，用来日常刷网页和看视频；
+* 往下滑动找到 **「OpenAI / ChatGPT / AI」** 策略组，手动点选一个 **美国（US）或日本（JP）原生节点**。这样既保证了日常网页的低延迟，又保证了访问 [AI 工具导航](/ai-tools/) 里的所有大模型时永远走纯净的欧美日 IP。
+
+### 2. 开启 TUN 虚拟网卡模式（解决桌面软件不走代理）
+有时候浏览器能上 Google，但电脑上的桌面版 Telegram、Discord、Git 命令行或者游戏客户端还是连不上。
+* **开启方法**：在 Clash Verge 左侧点击 **「设置 (Settings)」** -> 找到 **「服务模式 (Service Mode)」** 点击右侧盾牌图标安装授权 -> 回到设置或主界面打开 **「TUN 模式 (Tun Mode)」** 开关。此时电脑所有软件流量都会按规则精准分流。
+
+### 3. 开启订阅定时自动更新
+在左侧 **「订阅 (Profiles)」** 页面，右键点击你的机场配置卡片 -> 选择 **「编辑信息」** -> 将 **「更新间隔」** 设为 **1440** 分钟（即每 24 小时自动更新一次）。这样就算机场半夜升级更换了节点 IP，你的客户端也会自动同步。
+
+### 4. 关机前养成良好习惯（防开机断网）
+Windows 电脑如果直接长按电源键强制关机，下次开机时可能会因为系统代理注册表未清理，导致在没打开 Clash 时连国内百度都打不开。
+* **解决办法**：平时开机后把 Clash Verge 打开（或者在设置里勾选 **「开机自启」**），软件接管代理后网络就会立刻恢复正常。
+
+---
+
+## 四、Clash 常见报错速查
+
+* **导入订阅提示 Network Error / Failed to fetch**：先关掉 Clash 左下角的“系统代理”开关，用国内网络直连拉取订阅；如果还不行，去机场后台点“复制通用订阅/备用订阅地址”再导入。
+* **所有节点测速全是 Timeout 超时**：90% 是电脑右下角的系统时间慢了或快了超过 1 分钟！去 Windows 设置里点一下“立即同步时间”秒好。更多排障细节可看：[机场晚高峰变慢与无法连接 8 大故障排查](/blog/jichang-wangaofeng-bianman-wufalianjie-paizha/)。
+`
+  },
+  {
+    slug: 'xiaohuojian-shadowrocket-v2rayng-shouji-tizi',
+    title: '手机梯子指南：iOS 小火箭 Shadowrocket 与安卓 v2rayNG / Clash 下载及一键配节点教程',
+    excerpt: '苹果iPhone怎么下载小火箭Shadowrocket？安卓手机用v2rayNG还是Clash Meta更省电？手把手教你搞定移动端手机梯子安装、美区Apple ID获取与机场节点一键导入。',
+    category: '新手入门',
+    categorySlug: 'beginner',
+    tags: ['小火箭', 'Shadowrocket教程', 'iOS机场', 'Android机场', 'v2rayNG机场', '手机梯子', '小火箭订阅失败'],
+    publishDate: '2026-11-01',
+    updateDate: '2026-11-01',
+    readTime: 15,
+    content: `
+# 手机梯子指南：iOS 小火箭 Shadowrocket 与安卓 v2rayNG / Clash 下载及一键配节点教程
+
+现在大家刷 X（Twitter）、看 YouTube、刷海外版 TikTok、用手机端 ChatGPT 语音对话，绝大部分时间都是在手机上完成的。
+
+但手机端找梯子也是坑最多的重灾区：随便在应用商店或网页上搜“免费 VPN”，十个有九个是满屏弹窗广告、限速 100KB/s 甚至偷跑后台流量的流氓软件。最安全、最流畅的方案永远是 **「正版开源客户端 + 靠谱专线机场订阅」**。这篇手把手教你搞定苹果 iOS 和安卓 Android 手机的完整配置。
+
+---
+
+## 一、苹果 iPhone / iPad 端：小火箭（Shadowrocket）完整指南
+
+在苹果生态里，俗称“小火箭”的 **Shadowrocket** 是当之无愧的装机必备神器。
+
+### 1. 怎么安全下载正版小火箭？（避坑警告）
+由于国区 App Store 早已下架所有代理工具，下载小火箭必须使用 **美区或港区等海外 Apple ID**。
+* **获取账号**：你可以自己注册一个美区 Apple ID，或者直接使用本站实时维护的 [🍎 免费美区/港区共享 Apple ID](/free-node/)。
+* **⚠️ 绝对安全红线**：借用任何共享 Apple ID 时，**只能在桌面上的「App Store（应用商店）」里退出并登录下载，绝对禁止在手机「设置 -> 顶部头像 (iCloud)」里登录别人的账号！** 下载完小火箭后立刻退出共享号，切回你自己的国区账号，软件依然可以永久正常使用。
+
+### 2. 小火箭怎么导入机场节点？
+1. 先在手机浏览器里注册好一家支持一键导入的主力专线机场：
+   * 🥇 **首选云图机场（¥25/月起，金融级 IEPL 专线）**：[点击打开云图官网](https://super.ytjcok.org/#/register?code=COsTypDq)
+   * 🥈 **次选光年梯（¥18/月 或 年付 ¥89/年，全 IPLC 专线）**：[点击打开光年梯官网](https://Rumors.gntaff.com/#/?code=Mclks3w5)
+   * 🥉 **平价月付备选**：[瞬云（¥20/月）](https://aaa.jichang.best/#/register?code=SWAVvMOV) 或 [边界云（¥15/月）](https://www.bianjiecloud.com/r/GCYFYL)
+2. 登录机场仪表盘，点击 **「一键导入 Shadowrocket」** 按钮，手机会自动弹窗跳转进小火箭并添加好全部全球节点。
+3. 如果想手动添加：复制机场后台的“订阅链接”，打开小火箭点右上角 **「+」** -> 类型选 **「Subscribe」** -> 把链接粘贴到 **URL** 栏 -> 点右上角存储。
+4. **开启连接**：在小火箭首页下方的 **「全局路由」** 确认选为 **「配置（即规则分流）」**，点选一个香港、日本或新加坡节点，打开最顶部的开关（首次开启按提示允许添加 VPN 配置并输入锁屏密码），状态栏出现 VPN 图标即代表翻墙成功！
+
+### 3. iOS 小火箭订阅失败怎么办？
+如果点更新订阅提示失败或超时，99% 是因为国行 iPhone 第一次打开软件时没给联网权限：
+* 去 iPhone **「设置」 -> 「蜂窝网络」 -> 往下滑找到「Shadowrocket」** -> 勾选 **「无线局域网与蜂窝数据」**，再回软件刷新即可。
+
+---
+
+## 二、安卓 Android 手机端：Clash Meta 与 v2rayNG 怎么选？
+
+安卓手机开源生态非常丰富，最推荐以下两款无广告、开源安全的官方客户端：
+
+### 1. Clash Meta for Android (CMFA) —— 自动分流最省心
+* **优势**：和电脑端 Clash 体验完全一致，导入机场的 Clash 订阅后自动按规则分流国内外流量，支持在设置里开启 **「分应用代理 (Access Control)」**——你可以勾选只让 Chrome、YouTube、ChatGPT、Telegram、Instagram 走代理，国内银行 App、微信、外卖软件完全不走代理，既省电又不会触发国内 App 异地风控。
+* **导入三步曲**：打开软件 -> 点「配置 (Profiles)」-> 点右上角「+」选「从 URL 导入」-> 粘贴机场订阅链接保存并勾选 -> 回到主界面点击「已停止」启动服务。
+
+### 2. v2rayNG —— 极简轻量、老牌稳定
+* **优势**：安装包极小、占用内存极低，对各种 VLESS、VMess、Trojan、Shadowsocks 协议兼容性极好，老款安卓机或电视盒子（Android TV）装它最流畅。
+* **导入三步曲**：
+  1. 打开 v2rayNG，点击左上角三条杠菜单 -> **「订阅分组设置」** -> 点击右上角「+」号，备注填机场名，在「可选地址 (url)」粘贴机场通用订阅链接，右上角打勾保存。
+  2. 回到软件主界面，点击右上角三个点 -> 选择 **「更新订阅」**，列表就会刷出几十个海外节点。
+  3. 随便点选一个节点（左侧竖条变绿），再点击右下角的 **「V」字圆形图标** 开启连接即可。
+
+---
+
+## 三、手机挂梯子如何做到既省电又不掉线？
+
+1. **锁定后台防杀进程**：国产安卓手机（小米澎湃 OS、华为鸿蒙、OPPO ColorOS、vivo OriginOS）默认省电策略很激进。建议在手机多任务界面把 Clash Meta 或 v2rayNG 往下拉“加锁”，并在电池设置里设为 **「允许后台高耗电 / 无限制」**，否则锁屏 5 分钟就会被系统杀掉断开。
+2. **优先选 SS / Trojan 专线节点**：相比复杂的双层混淆协议，[**云图**](https://super.ytjcok.org/#/register?code=COsTypDq) 和 [**光年梯**](https://Rumors.gntaff.com/#/?code=Mclks3w5) 采用的内网专线轻量加密协议在手机端 CPU 占用极低，全天挂着耗电量不到 3%。
+
+更多详细的图文排障可以参考本站的 [iOS 小火箭专项教程](/blog/shadowrocket-jiaocheng/) 与 [机场横向参数对比表](/compare/)。
+`
+  },
+  {
     slug: 'kexue-shangwang-jichang-tizi-2026',
     title: '2026 科学上网与翻墙机场完全指南：便宜好用梯子推荐与晚高峰实测',
     excerpt: '2026年10月最新实测更新：科学上网怎么选稳定不掉线的翻墙机场？深度对比IEPL/IPLC专线梯子与平价月付套餐，附云图、光年梯、瞬云、边界云最新官网入口与避坑实测。',
