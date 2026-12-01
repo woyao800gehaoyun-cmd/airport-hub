@@ -24,6 +24,158 @@ export const categories = [
 
 export const articles: Article[] = [
   {
+    slug: 'cursor-claude-code-clash-tun-daili-peizhi',
+    title: 'Cursor 与 Claude Code 连不上？Clash Verge Rev TUN 模式与终端代理实战配置指南',
+    excerpt: '浏览器能上 ChatGPT，但 Cursor、Claude Code、Gemini CLI 总是报 Connection failed 或 403？一文讲透 Clash Verge Rev TUN 虚拟网卡、终端环境变量、HTTP/2 降级与 AI 专属分流规则配置。',
+    category: '使用教程',
+    categorySlug: 'tutorial',
+    tags: ['Cursor代理', 'ClaudeCode', 'ClashVerge', 'TUN模式', '终端代理', 'AI解锁', '规则分流'],
+    publishDate: '2026-12-01',
+    updateDate: '2026-12-01',
+    readTime: 12,
+    content: `
+# Cursor 与 Claude Code 连不上？Clash Verge Rev TUN 模式与终端代理实战配置指南
+
+写代码的朋友最近多半遇到过这种抓狂场景：明明 Clash 已经开了，Chrome 打开 Google、ChatGPT、Claude 网页版都丝滑得很，结果切回 **Cursor**、**Claude Code** 或者 **Gemini CLI**，一回车直接糊你一脸 \`Connection failed\`、\`ECONNRESET\`，或者干脆卡在 \`Connecting...\` 半天没动静。
+
+很多人第一反应是“机场炸了”，跑去狂换节点，折腾半小时还是连不上。其实绝大多数时候压根不是节点挂了，而是**系统代理没接管终端流量**、**节点地区被 AI 厂商拉黑**，或者 **HTTP/2 长连接在代理链路上抽风**。
+
+这篇不讲虚的，直接把我自己日常开发踩过的坑和稳定跑了一年多的 Clash Verge Rev 方案拆出来，照着改 5 分钟搞定。
+
+---
+
+## 一、先搞明白：为什么浏览器能上，Cursor / 终端工具却连不上？
+
+Clash 默认打开的是 **System Proxy（系统代理）**，它只会在操作系统里挂一个本地 HTTP/SOCKS5 代理端口（通常是 \`127.0.0.1:7897\`）。
+
+浏览器（Chrome / Edge / Safari）天生听系统代理的话，但**命令行工具和很多 Electron / Rust 底层请求根本不理系统代理**：
+- **Claude Code / Gemini CLI / Codex CLI**：跑在 Node.js 或独立二进制里，默认直连物理网卡，不读系统代理，直接撞墙超时。
+- **Cursor 编辑器**：UI 走的是 Electron，但代码补全和 Agent 对话走的是后端 gRPC / HTTP2 长连接，在普通系统代理下经常因为握手异常直接断流。
+- **Git / npm / pip / Docker**：同理，除非单独配环境变量，否则全走直连。
+
+搞清楚这个原理，解决思路就非常明确了：**要么用 TUN 模式从网卡层一刀切接管，要么老老实实给终端配代理环境变量，再把 AI 域名分流到干净的原生节点。**
+
+---
+
+## 二、最省心的方案：开启 Clash Verge Rev 的 TUN 虚拟网卡
+
+如果你懒得给每个 CLI 工具单独写配置，直接上 **TUN 模式** 是最干脆的办法。它会在系统里虚拟出一块网卡，把所有 TCP/UDP 流量在内核层拦截并送进 Mihomo 内核。
+
+### 1. Windows 端开启步骤
+1. 打开 **Clash Verge Rev**（还没装的先看本站 [Clash Verge 完整配置教程](/blog/clash-jiaocheng-2026/)）。
+2. 点左侧 **设置（Settings）**，找到 **服务模式（Service Mode）**，点击右侧的 **安装（Install）**。装完会出现绿色小盾牌，这步必须做，不然 TUN 开不起来。
+3. 回到设置页，打开 **TUN 模式（TUN Mode）** 开关。
+4. 点开 TUN 右侧的齿轮图标，重点核对这三项：
+   - **堆栈（Stack）**：选 \`mixed\` 或 \`system\`（Windows 下 \`mixed\` 兼容性最好，不容易拖慢本地局域网）。
+   - **自动路由（Auto Route）**：开启。
+   - **严格路由（Strict Route）**：如果你同时连公司内网 VPN，先关掉它；普通家用宽带建议开启，防 DNS 泄漏。
+
+### 2. macOS 端注意点
+macOS 同样先装 Service Mode，再开 TUN。如果开启后发现终端能连外网，但本地 \`localhost:3000\` 偶发异常，去 TUN 设置里的排除网段确认 \`127.0.0.0/8\` 和 \`192.168.0.0/16\` 都在直连列表里。
+
+---
+
+## 三、不开 TUN 怎么搞？终端代理环境变量一键配置
+
+有些公司电脑权限受限装不了虚拟网卡，或者你只想让终端走代理、不想动全局网卡，那就直接配环境变量。
+
+先看一眼 Clash Verge Rev 设置里的 **混合端口（Mixed Port）**，默认是 \`7897\`（旧版可能是 \`7890\`）。
+
+### 1. Windows PowerShell 临时生效
+在当前终端里直接贴这三行：
+
+\`\`\`powershell
+$env:HTTP_PROXY="http://127.0.0.1:7897"
+$env:HTTPS_PROXY="http://127.0.0.1:7897"
+$env:ALL_PROXY="socks5://127.0.0.1:7897"
+\`\`\`
+
+验证通不通，直接跑一句：
+
+\`\`\`powershell
+curl.exe -I https://api.anthropic.com
+\`\`\`
+
+只要返回的是 HTTP 状态码（哪怕是 \`404\` 或 \`405\`，说明 TCP 和 TLS 握手已经成功穿过代理到达服务器了），而不是 \`Could not resolve host\` 或 \`Timed out\`，终端代理就通了。
+
+### 2. macOS / Linux / Git Bash 快捷开关
+把下面两段塞进 \`~/.zshrc\` 或 \`~/.bashrc\`，以后敲 \`proxy_on\` 开启、\`proxy_off\` 关闭，清爽得很：
+
+\`\`\`bash
+alias proxy_on='export http_proxy=http://127.0.0.1:7897 https_proxy=http://127.0.0.1:7897 all_proxy=socks5://127.0.0.1:7897'
+alias proxy_off='unset http_proxy https_proxy all_proxy'
+\`\`\`
+
+---
+
+## 四、Cursor 专属避坑：关掉 HTTP/2 立马不抽风
+
+这是 Cursor 用户最高频的一个坑：明明节点延迟只有 30ms，网速跑满百兆，但 Cursor 的 Agent 模式经常聊到一半报 \`Connection failed. If the problem persists, please check your internet connection or VPN\`。
+
+原因在于 Cursor 默认走 HTTP/2，而很多中转节点对 HTTP/2 长连接复用支持不好，稍微丢一两个包整条连接就会被重置。
+
+**解决办法（亲测有效）：**
+1. 在 Cursor 里按 \`Ctrl + ,\`（Mac 是 \`Cmd + ,\`）打开设置。
+2. 搜索 \`http2\`，找到 **Disable HTTP/2**（对应 JSON 配置项 \`"cursor.general.disableHttp2": true\`）。
+3. 勾选它，完全重启 Cursor。
+
+强制降级回 HTTP/1.1 后，掉线和卡死的概率会直接降九成以上。顺手把 Cursor 设置里的 **Network -> Run Diagnostics** 跑一遍，全绿就稳了。
+
+---
+
+## 五、报 403 / 地区不可用？90% 是节点选错和分流没配好
+
+如果你的网络已经通了，但 Claude Code 报 \`403 Forbidden\`、\`Your account is not eligible\`，或者 Cursor 提示模型不可用，**十有八九是出口 IP 进了黑名单，或者走到了香港节点。**
+
+OpenAI、Anthropic（Claude）和 Google Gemini **全都不支持香港 IP**！哪怕你主节点延迟最低的是香港，AI 流量也必须单独拆出来走 **美国、新加坡、日本或台湾** 的干净 IP。
+
+### 1. 在 Clash 策略组里单独锁定 AI 节点
+打开 Clash Verge Rev 的 **代理（Proxies）** 页面，确认顶部是 **规则（Rule）** 模式：
+- **日常主组（PROXY）**：选延迟最低的香港或日本节点，刷网页、看视频快。
+- **OpenAI / Claude / AI 专属组**：千万别选自动测速（UrlTest 会乱跳，IP 频繁变动极易触发 Claude 风控封号！），**手动固定选一个稳定的美国或新加坡原生节点**。
+
+### 2. 订阅里没带 AI 规则？手动补一份覆写（Merge）
+如果机场自带的规则太老，漏掉了 \`cursor.sh\` 或 \`claude.ai\`，在 Clash Verge Rev 里右键你的订阅卡片 → **编辑规则** 或新建全局扩展覆写，补上这几条：
+
+\`\`\`yaml
+prepend-rules:
+  - DOMAIN-SUFFIX,anthropic.com,AI
+  - DOMAIN-SUFFIX,claude.ai,AI
+  - DOMAIN-SUFFIX,openai.com,AI
+  - DOMAIN-SUFFIX,chatgpt.com,AI
+  - DOMAIN-SUFFIX,cursor.sh,AI
+  - DOMAIN-SUFFIX,cursor.com,AI
+  - DOMAIN-SUFFIX,googleapis.com,AI
+\`\`\`
+（把上面末尾的 \`AI\` 换成你订阅里实际存在的美国/新加坡策略组名称即可。）
+
+---
+
+## 六、写代码用什么线路最稳？别省那十几块钱
+
+普通看视频，晚高峰偶尔缓冲两秒无所谓；但用 Cursor 或 Claude Code 跑长任务时，只要代理链路抖动断流一次，整个上下文任务中断，既浪费 Token 又搞心态。更要命的是，廉价万人骑机房 IP 拿去登 Claude，轻则无限弹人机验证，重则直接封号连余额都不退。
+
+如果你是重度 AI 编程用户，建议直接上原生 IP + 内网专线，具体避坑细节也可以对照看本站的 [ChatGPT / Claude 专用 AI 机场避坑指南](/blog/chatgpt-claude-ai-jichang-jiedian-tuijian/)：
+
+- **极致稳定 + AI 原生解锁**：推荐 [云图机场](/brands/yuntu/)（金融级内网专线，全节点 1 倍率，美/新/日原生 IP 稳解 Claude 与 ChatGPT，晚高峰几乎零丢包）或 [光年梯机场](/brands/guangnianti/)（全 IPLC 物理专线，¥18/月起，支持独享私人专线，对固定 IP 有硬需求的重度开发者非常合适）。
+- **日常大流量兼顾流媒体**：预算适中可以看 [瞬云机场](/brands/shunyun/)（ANYCAST 智能路由，¥20/月起，不限峰值带宽）。
+
+三家晚高峰丢包和解锁实测数据都在本站的 [全维度机场横向对比表](/compare/) 里列得很清楚，买之前记得先走月付实测一下自己本地宽带的延迟。
+
+---
+
+## 七、快速排障清单（收藏备用）
+
+以后再遇到 Cursor / Claude Code 罢工，按这个顺序 1 分钟定位：
+1. **看时间**：Windows/Mac 系统时间差超过 30 秒，TLS 握手必挂，先同步一次网络时间。
+2. **测连通**：终端跑 \`curl.exe -I https://api.anthropic.com\`，不通就查 TUN 或 \`HTTPS_PROXY\` 端口是不是写错了。
+3. **查出口 IP**：在终端跑 \`curl https://ipinfo.io/json\`，确认显示的 \`country\` 不是 \`HK\` 或 \`CN\`。
+4. **查机场状态**：如果所有节点全红超时，先去 [机场跑路预警雷达](/airport-status/) 看一眼是不是服务商维护或出故障了。
+
+还有其他代理疑难杂症，可以直接翻本站整理的 [高频问题解答库](/faq/)。
+`
+  },
+  {
     slug: 'clash-v2ray-xiaohuojian-tizi-zhinan-2026',
     title: 'Clash、V2Ray 还是小火箭？2026 全平台梯子客户端选择与订阅配置指南',
     excerpt: '新手买完机场不知道用Clash、v2rayN还是小火箭Shadowrocket？这篇2026最新梯子指南全面对比Windows、Mac、安卓与iOS四大平台最好用的代理软件，附稳定专线节点订阅导入教程。',
