@@ -20,8 +20,8 @@ const featuredTopics = getFeaturedTopics(3);
 ---
 
 <BaseLayout
-  title="2026 机场推荐 科学上网导航 | clash-top"
-  description="clash-top 用统一维度实测主流机场：晚高峰速度、ChatGPT / Netflix 解锁、线路架构与真实价格。精选云图金融级专线、光年梯IPLC专线、瞬云ANYCAST高速，提供 Clash、Shadowrocket、v2rayN 全平台配置教程，帮你找到最靠谱的代理服务，完美解锁 Netflix 4K、Disney+、ChatGPT、Claude 全平台流媒体限制。"
+  title="机场推荐｜2026稳定机场、性价比机场与选择指南 - clash-top"
+  description="2026机场推荐指南，clash-top 整理主流稳定机场与性价比机场品牌评测、套餐价格、IPLC/IEPL/ANYCAST线路类型、节点倍率规则与客户端兼容信息，涵盖 Clash、小火箭 Shadowrocket、v2rayN 及 Windows、Mac、Android、iOS 平台，帮助用户按真实场景挑选合适机场。"
 >
   <Header slot="header" currentPath="/" />
 
@@ -40,8 +40,8 @@ const featuredTopics = getFeaturedTopics(3);
       <div style="display: flex; align-items: flex-end; justify-content: space-between; flex-wrap: wrap; gap: 1rem; margin-bottom: 2.5rem">
         <div>
           <span class="badge badge-brand">精选实测</span>
-          <h2 class="section-title" style="margin-top: 0.5rem">热门机场排行榜</h2>
-          <p class="section-desc">包含云图金融级专线、瞬云 ANYCAST 等热门服务，套餐与链接实时对齐。</p>
+          <h2 class="section-title" style="margin-top: 0.5rem">2026机场推荐与品牌评测排行</h2>
+          <p class="section-desc">收录云图 IEPL 专线、光年梯 IPLC 专线与瞬云 ANYCAST 等主流机场品牌评测，套餐价格与解锁信息定期复核。</p>
         </div>
         <a href="/brands/" class="btn btn-secondary">查看完整品牌库 →</a>
       </div>
@@ -54,13 +54,54 @@ const featuredTopics = getFeaturedTopics(3);
     </div>
   </section>
 
+  <!-- 4.5 稳定机场与性价比机场选购指南（结构化 SEO 内容区） -->
+  <section class="section container-site" aria-labelledby="selection-guide-title">
+    <div style="max-width: 46rem; margin-bottom: 2rem">
+      <span class="badge badge-cyan">机场推荐指南</span>
+      <h2 class="section-title" id="selection-guide-title" style="margin-top: 0.5rem">如何选择稳定机场与性价比机场？</h2>
+      <p class="section-desc">
+        面对五花八门的 2026机场推荐榜单，从晚高峰稳定性、线路类型分析、机场套餐对比到客户端兼容知识四个维度逐项核查，能避开绝大多数超售与跑路坑。
+      </p>
+    </div>
+
+    <div style="display: grid; gap: 1.25rem; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr))">
+      <article class="card" style="padding: 1.5rem">
+        <h3 style="font-size: 1.0625rem; font-weight: 800; color: var(--text-main)">如何判断机场的稳定性？</h3>
+        <p style="font-size: 0.875rem; color: var(--text-muted); margin-top: 0.625rem; line-height: 1.75">
+          稳定机场选择不能只看白天测速，重点检验晚高峰（20:00–23:00）的丢包率、4K 拉流持续速率与工单响应。建议新机场一律先走月付实测，并配合 <a href="/airport-status/" style="color: var(--brand-primary); font-weight: 600">跑路预警雷达</a> 观察长期在线记录。
+        </p>
+      </article>
+
+      <article class="card" style="padding: 1.5rem">
+        <h3 style="font-size: 1.0625rem; font-weight: 800; color: var(--text-main)">性价比机场应该如何选择？</h3>
+        <p style="font-size: 0.875rem; color: var(--text-muted); margin-top: 0.625rem; line-height: 1.75">
+          真正的性价比机场不仅看月付起步价，更要核对全节点 1 倍率扣费、同时在线设备数及原生 IP 解锁。低频或备用需求可对比按量不限时流量包与轻量年付方案，避免为用不完的流量买单。
+        </p>
+      </article>
+
+      <article class="card" style="padding: 1.5rem">
+        <h3 style="font-size: 1.0625rem; font-weight: 800; color: var(--text-main)">不同机场线路有什么区别？</h3>
+        <p style="font-size: 0.875rem; color: var(--text-muted); margin-top: 0.625rem; line-height: 1.75">
+          从线路类型分析来看，IPLC 与 IEPL 物理专线过境不挤公网出口，晚高峰抖动与丢包最低；ANYCAST 智能路由兼顾大带宽与多地区覆盖；普通公网中转和直连价格虽低，但高峰期稳定性明显偏弱。
+        </p>
+      </article>
+
+      <article class="card" style="padding: 1.5rem">
+        <h3 style="font-size: 1.0625rem; font-weight: 800; color: var(--text-main)">机场套餐价格与流量怎么比较？</h3>
+        <p style="font-size: 0.875rem; color: var(--text-muted); margin-top: 0.625rem; line-height: 1.75">
+          做机场套餐对比时，先按过去 30 天实际消耗换算真实单价，同时确认是否支持 Clash、Shadowrocket、v2rayN、sing-box 等订阅格式，覆盖 Windows、Mac、Android、iOS 与 Linux 多端兼容使用。
+        </p>
+      </article>
+    </div>
+  </section>
+
   <!-- 5. 推荐教程与文章 -->
   <section class="section container-site">
     <div style="display: flex; align-items: flex-end; justify-content: space-between; flex-wrap: wrap; gap: 1rem; margin-bottom: 2.5rem">
       <div>
         <span class="badge badge-cyan">全平台教程</span>
-        <h2 class="section-title" style="margin-top: 0.5rem">Clash & Shadowrocket 配置教程</h2>
-        <p class="section-desc">手把手教你订阅导入、分流规则配置，完美解锁 Netflix 与 ChatGPT 限制。</p>
+        <h2 class="section-title" style="margin-top: 0.5rem">Clash、小火箭与各平台客户端指南</h2>
+        <p class="section-desc">覆盖 Windows、Mac、Android、iOS 与 Linux 客户端兼容知识，包含订阅导入、TUN 模式、分流规则与避坑实战。</p>
       </div>
       <a href="/blog/" class="btn btn-ghost">全部文章 →</a>
     </div>

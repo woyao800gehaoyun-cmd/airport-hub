@@ -8,19 +8,22 @@ export interface Props {
   keywords?: string;
   canonical?: string;
   ogType?: string;
+  ogImage?: string;
 }
 
 const {
   title,
   description,
-  keywords = '机场推荐,机场推荐2026,2026机场推荐,稳定机场推荐,便宜机场推荐,专线机场推荐,机场排行榜,Clash机场,科学上网,翻墙工具,VPN推荐,代理工具,梯子推荐,机场测评,机场对比,IEPL机场,IPLC机场,Shadowsocks机场,VLESS机场,ChatGPT机场,Netflix解锁,流媒体解锁,Clash节点,订阅链接,机场订阅,便宜机场,稳定机场,高速机场,机场跑路,机场购买,机场注册,clash-top',
+  keywords = '机场推荐,2026机场推荐,稳定机场,性价比机场,机场推荐指南,机场品牌评测,机场套餐对比,IPLC机场,IEPL机场,Clash机场,小火箭机场,clash-top',
   canonical = Astro.url.href,
   ogType = 'website',
+  ogImage = '/og-cover.svg',
 } = Astro.props;
 
 const siteName = 'clash-top';
 const siteUrl = 'https://clash-top.com';
 const fullTitle = title.includes(siteName) ? title : `${title} | ${siteName}`;
+const ogImageUrl = ogImage.startsWith('http') ? ogImage : `${siteUrl}${ogImage.startsWith('/') ? '' : '/'}${ogImage}`;
 
 const schemaOrg = JSON.stringify({
   '@context': 'https://schema.org',
@@ -38,7 +41,7 @@ const schemaOrg = JSON.stringify({
       name: siteName,
       url: siteUrl,
       inLanguage: 'zh-CN',
-      description: '2026年最新机场推荐，Clash节点订阅，科学上网工具评测，ChatGPT/Netflix解锁机场',
+      description: '2026机场推荐指南，整理稳定机场、性价比机场品牌评测、套餐对比、线路类型分析与全平台客户端教程',
       publisher: { '@id': `${siteUrl}/#organization` },
       potentialAction: {
         '@type': 'SearchAction',
@@ -102,6 +105,7 @@ const schemaOrg = JSON.stringify({
     <meta property="og:description" content={description} />
     <meta property="og:type" content={ogType} />
     <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImageUrl} />
     <meta property="og:site_name" content={siteName} />
     <meta property="og:locale" content="zh_CN" />
 
@@ -109,6 +113,7 @@ const schemaOrg = JSON.stringify({
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={fullTitle} />
     <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImageUrl} />
 
     <!-- SEO Extras -->
     <meta name="robots" content="index, follow" />
@@ -119,6 +124,7 @@ const schemaOrg = JSON.stringify({
     <link rel="preload" as="fetch" href="/4ef51a70d79749529440f3b28ee01bbe.txt" crossorigin />
 
     <!-- Favicon -->
+    <link rel="icon" href="/favicon.ico" sizes="any" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 
     <!-- JSON-LD Schema -->
