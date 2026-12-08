@@ -24,6 +24,95 @@ export const categories = [
 
 export const articles: Article[] = [
   {
+    slug: 'sing-box-jiaocheng-dingyue-rule-set-ai-jiesuo',
+    title: 'Sing-box 全平台配置教程：订阅转换、rule-set 分流与 ChatGPT / Gemini / Netflix 防泄漏实战',
+    excerpt: '机场只给 Clash 订阅不会转 Sing-box？导入后报 geoip 废弃、开 TUN 微信变慢或 AI 提示地区不可用？这篇从桌面端 GUI.for.SingBox 到手机端 SFI/SFA，手把手讲透订阅转换、新版 rule-set 规则集配置、DNS 防泄漏和 AI/流媒体分流排障。',
+    category: '使用教程',
+    categorySlug: 'tutorial',
+    tags: ['Sing-box教程', 'Sing-box订阅转换', 'GUI.for.SingBox', 'SFA配置', 'rule-set分流', 'DNS防泄漏', 'AI解锁', 'Netflix解锁'],
+    publishDate: '2026-12-08',
+    updateDate: '2026-12-08',
+    readTime: 10,
+    content: `
+# Sing-box 全平台配置教程：订阅转换、rule-set 分流与 ChatGPT / Gemini / Netflix 防泄漏实战
+
+这两年越来越多老玩家开始把主力客户端从传统 Clash 迁到 **Sing-box**。原因很实在：原生支持 Hysteria2、TUIC、VLESS Reality 等新协议不用额外魔改内核，内存占用低，手机端挂后台明显更省电，一套配置文件格式就能通吃 Windows、macOS、iOS 和 Android。
+
+但新人一上手 Sing-box 往往直接劝退，十个里有八个卡在下面三件事：机场后台只给 Clash 或 V2Ray 订阅链接；网上随便抄了个旧 JSON 模板导入就报废弃字段错误；好不容易连上了，结果国内 App 转圈、ChatGPT 和 Gemini 提示地区不可用、Netflix 只剩自制剧。
+
+这篇不讲虚的，按真实装机顺序，把全平台客户端怎么挑、订阅怎么安全转换、新版 \`rule_set\` 分流与 TUN 防 DNS 泄漏参数怎么配、以及 AI 和流媒体独立出站怎么写一次走通。
+
+## 一、全平台 Sing-box 客户端怎么选？别下错盗版壳子
+
+Sing-box 本身是开源底层内核，不同系统对应的顺手客户端不一样，按设备直接选下面这几个就行：
+
+- **Windows / macOS（首选可视化工坊）**：装 **GUI.for.SingBox**，界面逻辑接近早期的 Clash，支持订阅解析、策略组拖拽、TUN 一键开关和内核更新，不用每次改个节点都去手搓几百行 JSON。如果你电脑里本来就在用 v2rayN，也可以直接在路由与核心设置里把代理内核切到 \`sing-box\`，迁移成本几乎为零（基础设置可对照 [v2rayN 使用教程](/blog/v2rayN-jiaocheng/)）。macOS 偏好原生轻量化体验的，可以直接在海外区 App Store 装官方客户端 **SFM（sing-box）**。
+- **iOS（官方免费无广告）**：登录美区、港区等外区 Apple ID，在 App Store 搜 **sing-box**（圈内常叫 **SFI**），作者官方维护且免费。注意核对开发者名称，别搜错成高仿收费山寨 App。如果你已经花钱买了小火箭且懒得折腾多规则，继续看 [Shadowrocket 小火箭使用教程](/blog/shadowrocket-jiaocheng/) 就够用。
+- **Android（官方 SFA 或 NekoBox）**：优先从 GitHub Release 或 F-Droid 安装官方 **sing-box for Android（SFA）**；如果习惯直观的节点测速和列表交互，**NekoBox**（内置 sing-box 内核）对安卓老用户更友好。
+
+## 二、机场没给 Sing-box 订阅怎么转？两条安全路子
+
+很多中小机场的面板只提供 Clash YAML 和通用 Base64 订阅，直接把链接填进官方 SFI/SFA 是解析不了的。处理办法分两种，按安全优先级选：
+
+- **先查机场原生支持**：不少机场面板其实已经支持按客户端标识自动下发。去机场用户中心看有没有单独的「Sing-box 订阅」按钮；如果只有一个通用订阅链接，在转换前可以先确认链接格式是否正确，详情参考 [机场订阅链接一键导入教程](/blog/jichang-dingyue-lianjie-daoru-jiaocheng/)。
+- **路子 A：桌面端本地自动转换（最安全）**：用 \`GUI.for.SingBox\` 或 \`v2rayN\` 时，直接粘贴机场给的 Clash 或通用订阅链接，软件会在你**本地电脑内存里**把节点转成 sing-box JSON，节点密码和 UUID 完全不经过任何第三方中转服务器。
+- **路子 B：手机端需要现成 JSON 链接（用 Sub-Store）**：官方 SFI/SFA 吃的是完整 JSON 订阅 URL。建议自己用 Docker 或 Cloudflare Worker 搭一套 **Sub-Store**，把机场原订阅放进去后勾选输出目标为 \`sing-box\`，再把生成的订阅地址喂给手机端。**切忌把付费机场的原订阅直接贴进搜索引擎里搜出来的陌生“免费在线转换网页”**——订阅链接等于你的账号凭证，一旦被记录，轻则流量被偷跑，重则因为多地滥用被机场封号。
+
+## 三、新版 Sing-box 核心配置：rule-set、TUN 模式与 DNS 防泄漏
+
+网上很多 2024 年的老教程现在已经不能直接抄了。从 sing-box 1.11 / 1.12 开始，旧版的 \`geosite\`、\`geoip\` 字段以及部分老式 DNS 出站写法已被陆续废弃，改用更轻量的二进制 \`.srs\` 规则集（\`rule_set\`）和统一的路由 \`action\`。照下面四个核心模块核对，基本一次过。
+
+### 1. 用 rule_set（.srs 二进制规则集）替代旧版 geosite
+
+老式规则集启动时要把几十 MB 文本全加载进内存，手机端非常容易闪退。新版在 \`route.rule_set\` 里统一引用远程 \`.srs\` 文件（例如主流开源规则仓库提供的 \`geosite-cn.srs\`、\`geoip-cn.srs\`、\`geosite-geolocation-!cn.srs\`，以及 AI 和流媒体专用规则集）：
+
+- **务必指定 \`download_detour\`**：每一条远程 \`rule_set\` 里都要写上 \`"download_detour": "Proxy"\`（指向你的主代理策略组）。很多新手首次启动卡死转圈，就是因为默认直连去拉 GitHub 上的 \`.srs\` 文件，结果被墙挡住导致整个配置初始化失败。
+- **设置合理的 \`update_interval\`**：填 \`"1d"\` 或 \`"3d"\` 即可，不用每次开软件都重新下载。
+
+### 2. TUN 模式不卡国内软件的 3 个关键参数
+
+电脑端想让终端、Cursor、游戏或 UWP 应用全部走代理，或者手机端开启全局接管，都要走 \`inbounds\` 里的 \`tun\` 入站。想让微信、支付宝、本地局域网和海外流量各走各的路，盯紧这三项：
+
+- **\`stack\` 堆栈选择**：Windows 桌面端填 \`"mixed"\`（TCP 走系统栈、UDP 走 gVisor，兼顾速度与兼容性）；macOS 和手机端如果遇到少数软件断流，可测试在 \`"mixed"\` 与 \`"system"\` 之间切换。
+- **\`auto_route: true\` 与 \`auto_detect_interface: true\`**：两项都开，能自动处理默认路由并在笔记本插拔网线、手机切换 Wi-Fi 和 5G 时无缝重连。
+- **\`route.rules\` 顶部防漏规则**：路由规则最前面三条建议固定放协议嗅探 \`"action": "sniff"\`、DNS 劫持 \`"protocol": "dns"\` -> \`"action": "hijack-dns"\`，以及私有网段 \`"ip_is_private": true\` -> \`"outbound": "direct"\`。漏掉私有网段直连，局域网传文件、连路由器后台或访问本地 \`localhost\` 都会绕进代理卡死。
+
+### 3. DNS 防泄漏：Real-IP 与 Fake-IP 怎么挑？
+
+90% 的「连上节点却打不开网页」或者「明明切了美国节点，Gemini/Netflix 还是识别我在国内」，根源都在 DNS 泄漏（本地宽带运营商先把域名解析污染了，或者把查询直接发出了国）：
+
+- **桌面主力推荐 Real-IP 分流**：在 \`dns.servers\` 里准备两个核心解析器——国内解析（如 \`223.5.5.5\` 或 \`119.29.29.29\`，\`detour\` 走 \`direct\`），海外解析（如 \`https://1.1.1.1/dns-query\` 或 \`https://dns.google/dns-query\`，**\`detour\` 必须指向你的代理策略组**）。在 \`dns.rules\` 里把 \`geosite-cn\` 交给国内 DNS，其余流量和 \`geosite-geolocation-!cn\` 全部走海外 DNS，并把 \`independent_cache\` 设为 \`true\`，彻底隔绝缓存交叉污染。
+- **手机端与防硬编码泄露可用 Fake-IP**：如果你用某些海外 App 总是提示地区异常，可以在 \`dns.fakeip\` 里开启 \`enabled: true\`（常用网段 \`198.18.0.0/15\`），并在 \`dns.rules\` 里只对非国内域名返回 Fake-IP，同时在 \`route.rules\` 配合 \`sniff\` 使用。要注意的是，开发机如果需要跑 Docker、内网 SSH 或同时连公司内网 VPN，尽量用回 Real-IP，省得虚拟 IP 段冲突。
+
+## 四、ChatGPT / Claude / Gemini / Netflix 精准分流与线路搭配
+
+配置通了只是第一步。现在 AI 和流媒体平台对 IP 地区和纯净度卡得很严：OpenAI、Anthropic（Claude）和 Google Gemini **全部封锁香港 IP**；Netflix 非原生 IP 会直接隐藏第三方剧集只留自制剧。
+
+千万不要偷懒把所有节点塞进一个 \`urltest\` 自动测速组里！自动测速每隔几分钟就会切换一次延迟最低的节点，今天还在新加坡，五分钟后跳去香港，不仅 ChatGPT 和 Gemini 直接报错，Claude 甚至会直接风控封号。
+
+正确的 \`outbounds\` 策略组拆法如下：
+
+- **\`Proxy\`（主日常组）**：绑定 \`urltest\` 或手动选低延迟香港、日本、台湾节点，负责 Google 搜索、GitHub、YouTube 4K 日常访问。
+- **\`AI\`（AI 工具专用组）**：在节点筛选里**剔除香港和俄罗斯节点**，只保留美国、新加坡、日本、台湾节点，并用 \`selector\` **手动固定某一个干净节点**。在 \`route.rules\` 中把 \`geosite-openai\`、\`geosite-anthropic\`、\`geosite-google-gemini\` 以及 \`cursor.sh\`、\`cursor.com\` 全部导向 \`AI\` 组。如果你同时在终端里用 Cursor 或 Claude Code，遇到连接重置还可以顺手对照 [Cursor 与 Claude Code TUN 配置指南](/blog/cursor-claude-code-clash-tun-daili-peizhi/) 关掉 HTTP/2。
+- **\`Streaming\`（流媒体专用组）**：把 \`geosite-netflix\`、\`geosite-disney\`、\`geosite-tiktok\` 指向确认带原生解锁的新加坡、美国或日本节点，避免高流媒体流量误伤主力 AI 节点的 IP 洁净度。关于怎么实测单条节点到底算不算原生解锁，可对照 [流媒体解锁完全指南](/blog/liujingjie-wanzheng-zhinan/) 跑一遍检测。
+
+分流写得再精细，如果底层节点本身是万人骑的廉价直连机房 IP，照样满屏弹 Cloudflare 人机验证。搭 Sing-box 当主力环境，建议底层直接上带原生 IP 的专线机场：
+
+- **全解锁求稳首选 [云图机场](/brands/yuntu/)**：走金融级 IEPL 专线，全节点 1 倍率不玩虚标套路，美国、新加坡、日本原生 IP 对 ChatGPT、Netflix 和 TikTok 解锁非常稳；月付「岚图」¥25/月起（150G 流量、5 台设备），如果已有主力机场只想买个备用容灾，它家限时的 50G 不限时流量包（¥78 买断不过期）放在 Sing-box 里当兜底节点非常香。
+- **性价比与多设备刚需看 [光年梯机场](/brands/guangnianti/)**：全 IPLC 物理专线且同样全节点 1 倍率，晚高峰带宽余量足，100% 解锁 ChatGPT、Claude、Netflix、TikTok 与 Disney+。入门版 ¥18/月起（110GB、5 台设备），轻度用户还有 ¥89/年的限时套餐（每月 50GB 且不限设备数，折合每月七块多）。
+- **个人单设备大流量跑满可对比 [瞬云机场](/brands/shunyun/)**：ANYCAST 高速专线 ¥20/月起（150G 不限速，注意仅限个人单设备使用）。想横评更多节点延迟、解锁和价格细节，直接去 [全维度机场横向对比表](/compare/) 或 [机场品牌库](/brands/) 按需求筛选。
+
+## 五、Sing-box 4 个高频报错与断流排障速查
+
+最后留一份实战排障清单，遇到报错先按这几条查，能省不少折腾时间：
+
+- **导入配置直接报错 \`geoip is deprecated\` 或 \`unknown field\`**：典型的“新版客户端套了老版 JSON 模板”。去转换模板里把 \`geosite\`/\`geoip\` 全部换成 \`rule_set\`，或者把 \`GUI.for.SingBox\` / Sub-Store 模板切到支持 1.11+ 语法的版本。
+- **节点测速有绿色延迟，但浏览器和终端全打不开**：90% 是 \`dns\` 出站配反了——把海外 DoH 解析服务器配成了直连，或者 \`route.rules\` 里漏了 \`hijack-dns\`，导致 DNS 请求超时。先用 \`curl -I https://www.google.com\` 验证是域名解析失败还是 TCP 握手失败。
+- **手机端 SFI / SFA 切后台十几分钟就断网**：Android 端务必去系统设置把 \`SFA\` 设为“无电池限制”并锁定后台任务；iOS 端 \`SFI\` 受系统 50MB 扩展内存上限限制，别一口气往配置里挂十几个用不上的大型远程 \`.srs\` 规则集，精简到核心 4–5 个（国内、非国内、AI、流媒体、广告拦截），内存稳了就不会被系统频繁杀进程。
+- **所有节点突然同时超时连不上**：先别急着重装客户端或改配置，第一时间打开 [机场跑路预警雷达](/airport-status/) 核对一下线路状态与公告，也可以顺着 [8 大连接故障排查指南](/blog/jichang-wangaofeng-bianman-wufalianjie-paizha/) 和 [高频问题解答库](/faq/) 逐项排除本地网络问题。
+`
+  },
+  {
     slug: 'buxianshi-vs-baoyue-jichang-shengqian-bikeng',
     title: '不限时按量机场 vs 包月机场怎么选？老玩家的省钱搭配、假专线识别与防跑路实战指南',
     excerpt: '流量用不完买包月太亏，低价年付又怕半路跑路？这篇从真实套餐成本、节点倍率陷阱、假 IPLC 专线识别、晚高峰丢包排查到「主力+备用」省钱组合，把机场选购与防坑逻辑一次讲透。',
