@@ -24,6 +24,120 @@ export const categories = [
 
 export const articles: Article[] = [
   {
+    slug: 'gemini-diqu-bukeyong-google-songzhong-paizha-fenliu',
+    title: 'Gemini 提示地区不可用怎么办？Google 账号“送中”排查、IPv6 防泄漏与 Clash Verge Rev / Shadowrocket 精准分流实战',
+    excerpt: '明明开了美国节点，打开 Gemini 或 Google AI Studio 还是提示“所在地区不支持”，甚至 YouTube 开始弹中文广告？这篇从无痕模式交叉诊断、IPv6 泄漏封堵、Clash Verge Rev 全局扩展脚本防覆写、Shadowrocket 精准域名排序，到账号“送中”救回与原生节点选型一次讲透。',
+    category: '使用教程',
+    categorySlug: 'tutorial',
+    tags: ['Gemini地区不可用', 'Google送中', 'Google AI Studio', 'IPv6防泄漏', 'Clash Verge Rev脚本', 'Shadowrocket分流', 'AI解锁', 'YouTube去广告'],
+    publishDate: '2026-12-15',
+    updateDate: '2026-12-15',
+    readTime: 9,
+    content: `
+# Gemini 提示地区不可用怎么办？Google 账号“送中”排查、IPv6 防泄漏与 Clash Verge Rev / Shadowrocket 精准分流实战
+
+用海外 AI 工具最憋屈的场景之一，就是 ChatGPT 和 Claude 用得好好的，一打开 **Gemini** 或 **Google AI Studio**，页面直接冷冰冰弹出一句「当前所在国家/地区不支持访问」；更离谱的是，明明客户端挂着美国节点，刷 YouTube 却突然插播中文广告——老玩家管这种现象叫 **Google 账号“送中”**。
+
+很多人遇到这个问题第一反应是疯狂换节点、重装客户端，结果换了七八个美国节点还是打不开。原因往往不在节点本身，而是**你的浏览器/手机把本地 IPv6 漏出去了**，或者**分流规则漏了 Gemini 的后台接口域名**，把整套账号连带标记成了国内定位。
+
+这篇直接按老玩家日常排障顺序，讲清怎么 30 秒判断锅在 IP 还是在账号、怎么用 Clash Verge Rev 扩展脚本和 Shadowrocket 规则彻底堵死泄漏，以及账号真“送中”后怎么救回来。
+
+## 一、先分清“节点不干净”还是“账号已送中”：30 秒诊断法
+
+动手改配置前，先做两项交叉测试，免得方向搞反白折腾半小时：
+
+### 1. 无痕模式对照（测节点 vs 测账号）
+
+打开浏览器的**无痕（隐私）窗口**，在**不登录任何 Google 账号**的状态下访问 \`gemini.google.com\` 或 \`policies.google.com/terms\`。
+
+- **无痕窗口正常弹出登录页、条款页底部的国家显示为美国/新加坡/日本，但一登录你的主号就报错**：说明当前机场节点是干净的，真正出问题的是**你的 Google 账号已经被后台风控打上了 CN 归属标签**。
+- **连无痕窗口都直接提示地区不支持，或者页面底部写着香港/中国**：说明**当前出口 IP 被污染，或者本地网络正在往外漏真实定位**。
+
+### 2. 查一次 IPv6 泄漏（最容易被忽略的元凶）
+
+国内宽带和手机 5G 现在默认都会分配公网 IPv6 地址，而市面上大部分机场节点默认只接管 IPv4 流量。当你访问支持双栈解析的 Google 服务时，如果客户端没把 IPv6 彻底关掉或接管，浏览器就会出现**“IPv4 走美国节点，IPv6 直接从家里光猫裸奔连出去”**的情况。Google 服务器一抓包看到一个 \`240e:\` 或 \`2409:\` 开头的国内 IPv6，账号很快就会被判回国内区。
+
+快速自检方法：
+
+- 电脑或手机直接打开终端执行 \`curl -6 -s https://ifconfig.me\`（Windows PowerShell 也可访问 \`test-ipv6.com\`）。
+- 只要开启代理后，\`ifconfig.me\` 返回的是国内运营商的 IPv6 地址，或者 \`test-ipv6.com\` 显示你的 IPv6 归属地在本地城市，就必须立刻封堵 IPv6 泄漏。
+
+### 3. 节点自动切换 + 手机后台定位也是隐形推手
+
+如果你习惯把主节点组设成 \`url-test\` 自动测速，客户端每隔几分钟就会在**香港、新加坡、日本**之间来回跳；与此同时手机上的 Google Maps、YouTube 或 Google 相册还开着“精确位置”权限。系统后台看到同一个账号半小时前在香港、十分钟后出现在上海、一会儿又跳到洛杉矶，直接就会锁定地区并禁用 Gemini 权限。
+
+## 二、彻底堵死泄漏：Clash Verge Rev 与 Shadowrocket 精准分流配置
+
+修好了意识问题，接下来把电脑和手机两端的配置按实操标准锁死。重点是：**单独拆出 AI 规则，且不能每次刷新机场订阅就被覆盖掉。**
+
+### 1. Clash Verge Rev：用全局扩展脚本（Script）关 IPv6 + 锁定 Gemini 完整域名
+
+很多新手喜欢直接点开订阅 YAML 文件手动改规则，结果过两天机场更新节点，点一下「更新订阅」，自己辛苦写的 AI 规则全被冲没了。
+
+在 Clash Verge Rev 里正确的写法是用 **全局扩展脚本（Global Extend Script）**：在左侧「订阅」页面找到「全局扩展脚本」，右键编辑，贴入下面这段逻辑，专门做两件事——**强行关闭客户端与 DNS 的 IPv6 解析**，以及把 Gemini 与 AI Studio 的后台接口域名全部插到路由规则最顶部：
+
+\`\`\`javascript
+function main(config) {
+  // 1. 彻底关闭 IPv6 防止国内双栈宽带裸奔泄漏
+  config.ipv6 = false;
+  if (config.dns) {
+    config.dns.ipv6 = false;
+  }
+
+  // 2. 补齐 Gemini 与 Google AI Studio 易漏接口，按自己策略组名修改末尾的 Proxy/AI
+  const aiGroup = "AI"; // 若你的订阅没有 AI 组，可改成你手动建的美国/新加坡组名
+  const geminiRules = [
+    "DOMAIN-SUFFIX,gemini.google.com," + aiGroup,
+    "DOMAIN-SUFFIX,aistudio.google.com," + aiGroup,
+    "DOMAIN-SUFFIX,generativelanguage.googleapis.com," + aiGroup,
+    "DOMAIN-SUFFIX,proactivebackend-pa.googleapis.com," + aiGroup,
+    "DOMAIN-SUFFIX,aisandbox-pa.googleapis.com," + aiGroup,
+    "DOMAIN-SUFFIX,notebooklm.google.com," + aiGroup,
+    "DOMAIN-SUFFIX,clients6.google.com," + aiGroup
+  ];
+
+  config.rules = [...geminiRules, ...(config.rules || [])];
+  return config;
+}
+\`\`\`
+
+这里有三个老玩家实战细节要盯紧：
+
+- **别漏掉 \`googleapis.com\` 下的隐藏接口**：很多精简规则只放了 \`gemini.google.com\`，没把 \`proactivebackend-pa.googleapis.com\` 和 \`generativelanguage.googleapis.com\` 放进同一个非港节点组。结果网页能加载出来，一发提问就转圈报 \`Something went wrong\` 或 \`403\`。
+- **\`aiGroup\` 策略组必须排除香港和俄罗斯**：不要把香港节点混在里面自动测速。最好手动锁定一个延迟稳、IP 干净的**美国、新加坡或日本节点**。
+- **终端工具一起防漏**：如果你在电脑上同时跑 Cursor、Claude Code 或 Gemini CLI，别忘了去 [Cursor 与 Claude Code TUN 模式配置指南](/blog/cursor-claude-code-clash-tun-daili-peizhi/) 把 TUN 接管打开，避免终端绕过系统代理直连报错。
+
+### 2. iPhone 小火箭（Shadowrocket）：规则排序与 iOS 私有防漏
+
+手机端用 Shadowrocket 的朋友，90% 踩坑踩在**规则顺序写反**和**没关全局 IPv6**：
+
+1. **先关客户端 IPv6**：打开小火箭 → 底部「配置」→ 点击当前启用的 \`.conf\` 配置文件 → 选「编辑配置」→ 进入「通用」，把 **IPv6** 开关关掉。同时建议在 iOS「设置」→「隐私与安全性」→「定位服务」里，把 YouTube 和 Google 系列 App 的位置权限改成 **永不**。
+2. **新增 Gemini 精准规则并置顶**：回到配置编辑里的「规则」，点右上角 `+` 号，类型选 \`DOMAIN-SUFFIX\`，把 \`gemini.google.com\`、\`aistudio.google.com\`、\`generativelanguage.googleapis.com\`、\`proactivebackend-pa.googleapis.com\`、\`notebooklm.google.com\` 逐条添进去，策略指向你手动挑好的**美国或新加坡节点**（千万别指向自动测速组）。
+3. **检查排序优先级**：加完规则后，**务必确认这些精准规则排在宽泛的 \`google.com\` 规则和 \`FINAL\` 规则上面**。小火箭按从上到下第一条命中的原则执行，一旦排在 \`DOMAIN-SUFFIX,google.com,香港节点\` 下面，新加的规则就永远不会生效。想进一步玩转小火箭配置模块和重写，可直接对照 [Shadowrocket 小火箭使用教程](/blog/shadowrocket-jiaocheng/)；安卓或跨平台用 Sing-box 内核的，则看 [Sing-box 全平台配置教程](/blog/sing-box-jiaocheng-dingyue-rule-set-ai-jiesuo/)。
+
+## 三、账号已经“送中”了还能救吗？4 步实操修复
+
+如果第一步无痕测试确认就是账号本身被标记成 CN 归属，也不用立刻弃号，按下面顺序处理：
+
+1. **先稳住链路 3 到 7 天**：桌面和手机客户端访问 Google 系服务的出口，全部手动固定在**同一个地区的同一批干净节点**（推荐美国或新加坡原生节点），严禁用香港节点和直连环境登录这个账号。
+2. **清理残留本地 Cookie**：浏览器退出该 Google 账号，在设置里专门搜并清空 \`google.com\`、\`gemini.google.com\`、\`youtube.com\` 和 \`googleapis.com\` 的 Cookie 与网站数据，关闭浏览器重开再登录。
+3. **提交官方 IP/地区错误申诉**：在固定干净节点的前提下，打开 Google 官方 IP 归属报告表（\`support.google.com/websearch/workflow/9308722\`），按页面提示填写当前正在使用的出口 IP 所属国家（如 US）提交修正。通常后台同步需要 1 到 2 周时间；一旦地区修正通过，YouTube 贴片广告和 Gemini 权限会一起恢复。
+4. **急用直接上“纯净分身号”**：如果是拿来日常高强度干活，等不起一两周同步期，最省事的做法是开着固定美区节点新注册一个**专门用于 AI 的 Google 小号**——全程不装手机定位 App、不碰香港节点，稳定性比拿历史复杂老号硬救高得多。
+
+## 四、底层节点不干净，规则写得再细也白搭
+
+分流和防泄漏只是把“门窗关严”，如果节点出口 IP 本身就是被万人刷爆的廉价机房 IP，照样频繁弹人机验证、Gemini 拒之门外、Netflix 只剩自制剧。想确认自己的晚高峰链路有没有在丢包或被 QOS，可以先按 [延迟 30ms 为什么还是卡：晚高峰排查与专线选型](/blog/jichang-yanchi-di-dan-kadun-wangaofeng-paizha-bikeng/) 跑一遍单线程和丢包自检。
+
+如果手头现有节点已经明显被 AI 平台拉黑，建议直接换成带**物理专线 + 原生干净落地**的机场来承接 AI 和流媒体分组：
+
+- **AI 独立分流 + 永久备用首选 [云图机场](/brands/yuntu/)**：走金融级 IEPL 专线，全节点 1 倍率不玩倍率套路，美国、新加坡等地区具备原生 IP，实测对 Gemini、ChatGPT、Netflix 和 TikTok 解锁非常稳，工单 24 小时内快速响应。日常主力可选「岚图」¥25/月（150G 流量、5 台设备）；如果你本来就有主力机场、只缺一条专门走 Gemini/Claude 的干净线路，直接入手它家限时的 **50G 不限时（¥78 买断不过期）** 或 **100G 不限时（¥119）**，放进上面的 \`AI\` 策略组里只跑文字和代码流量，用小半年完全没压力。
+- **全解锁性价比与多设备刚需看 [光年梯机场](/brands/guangnianti/)**：全 IPLC 物理内网专线（最高 2.5Gbps），同样全节点 1 倍率，100% 解锁 ChatGPT、Claude、Netflix、TikTok 与 Disney+。月付可从「入门版」¥18/月（110GB/月、5 台设备）起步；如果全家多设备共用且每月用量在 50GB 以内，它家的 **年付限时套餐（¥89/年，折合仅 ¥7.41/月）** 每月自动重置 50GB 且**不限同时在线设备数**，手机、电脑、平板统一挂同一套防泄漏规则非常划算。
+- **个人单设备高速跑满可看 [瞬云机场](/brands/shunyun/)**：主打 ANYCAST 高速专线，「行者」套餐 ¥20/月（150G 不限速，注意仅限个人单设备使用），适合习惯跨省移动/电信网络下追求高速直出体验的个人玩家。
+
+想一口气横向对比所有在榜机场的起售价、协议与解锁能力，可以直接查阅 [全维度机场横向对比表](/compare/)、[机场品牌库](/brands/) 与 [AI 工具解锁专题](/ai-tools/)；遇到全站连不上先去 [机场跑路预警雷达](/airport-status/) 看一眼监控状态，日常客户端细节问题也能在 [高频问题解答库](/faq/) 里找到现成答案。
+`
+  },
+  {
     slug: 'jichang-yanchi-di-dan-kadun-wangaofeng-paizha-bikeng',
     title: '延迟 30ms 为什么看 4K 还是卡？机场晚高峰丢包排查、单线程测速避坑与三网专线选型指南',
     excerpt: '节点测速显示绿色 30ms，一到晚上 9 点看 YouTube 还是转圈、写代码频繁断连？这篇结合老玩家实操经验，拆解单线程测速骗局、电信/联通/移动晚高峰丢包定位方法、直连/中转/IPLC/IEPL/ANYCAST 线路选型，以及低成本试错与防跑路套餐买法。',
