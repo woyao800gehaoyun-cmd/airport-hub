@@ -24,6 +24,94 @@ export const categories = [
 
 export const articles: Article[] = [
   {
+    slug: 'netflix-zizhiju-disney-83-tiktok-heiping-clash-fenliu',
+    title: 'Netflix 只显示自制剧、Disney+ 报错 83 与 TikTok 黑屏无网络？流媒体锁区排障、DNS 防泄露与 Clash Verge Rev / Shadowrocket 分流实战',
+    excerpt: '机场明明写着“全解锁”，打开 Netflix 却只能搜到自制剧或弹代理提示，Disney+ 报错 83，TikTok 刷不出视频黑屏无网络？这篇按老玩家实操顺序，讲清 DNS 解锁劫持排查、三大流媒体域名族与节点地区冲突，以及 Clash Verge Rev、Shadowrocket 和 v2rayN 独立策略组完整分流配置。',
+    category: '使用教程',
+    categorySlug: 'tutorial',
+    tags: ['Netflix自制剧', 'Disney+报错83', 'TikTok黑屏', '流媒体解锁', 'Clash Verge Rev分流', 'Shadowrocket', 'v2rayN路由', 'DNS防泄露'],
+    publishDate: '2026-12-22',
+    updateDate: '2026-12-22',
+    readTime: 8,
+    content: `
+# Netflix 只显示自制剧、Disney+ 报错 83 与 TikTok 黑屏无网络？流媒体锁区排障、DNS 防泄露与 Clash Verge Rev / Shadowrocket 分流实战
+
+买了标榜“全平台流媒体解锁”的专线机场，结果周末打开 **Netflix** 想追部非自制热剧，搜出来全是片单灰暗或者直接弹出 \`M7111-5059\`（检测到代理/VPN）；切到 **Disney+** 加载半天甩出一个 \`Error Code 83\`；手机点开 **TikTok** 更是直接黑屏、转圈提示「No Internet Connection」。
+
+很多人遇到这种情况，第一反应是去群里骂机场超售，或者把香港、日本、美国节点挨个点一遍。其实一大半流媒体解锁翻车，根源根本不在节点本身，而是**香港节点与 TikTok / ChatGPT 天然冲突、客户端 DNS 劫持失效，以及流媒体 CDN 域名漏走直连**。
+
+这篇文章不绕弯子，直接从 30 秒定位真假解锁开始，把 **Netflix、Disney+、TikTok** 三大平台各自踩坑的底层原因拆开，再给出一套在 **Clash Verge Rev**、**Shadowrocket（小火箭）** 和 **v2rayN** 里一次配死不打架的分流方案。
+
+## 一、先测再骂：30 秒分辨“节点真没解锁”还是“你本地配置漏了”
+
+别一上来就瞎换节点，按下面两步先定位问题出在出口 IP 还是客户端分流：
+
+- **第一步：确认全局模式下的真实解锁能力**。在客户端里先把代理模式临时切到 **Global（全局）**，手动选一个目标地区的节点（比如新加坡或台湾节点，先别用香港），然后访问 \`netflix.com/title/70143836\`（《绝命毒师》非自制剧测试片）或 \`netflix.com/title/80018499\`（纯自制剧测试）。如果全局切过去能正常看到播放按钮，但切回 **Rule（规则）** 模式就变回自制剧，100% 说明节点本身没问题，锅出在你的**规则分流或 DNS 泄露**上。
+- **第二步：排查双栈 IPv6 与本地 DoH 抢跑**。和 AI 工具风控一个道理，如果你电脑或手机开着浏览器自带的“安全 DNS（DoH）”，或者宽带分配了 \`240e:\` / \`2409:\` 开头的公网 IPv6 而客户端没接管，Netflix 和 Disney+ 的风控端会同时收到你的代理 IPv4 和国内原生 IPv6，直接判定为异常代理，立刻给你降级成自制剧或弹 \`Error 83\`（IPv6 防泄露自检方法可对照 [Gemini 地区不可用与 IPv6 防泄漏实战](/blog/gemini-diqu-bukeyong-google-songzhong-paizha-fenliu/)）。
+
+## 二、三大平台各自最常见的“阴间坑位”怎么破？
+
+很多人把所有流媒体塞进同一个策略组，结果顾此失彼。这三个平台的风控逻辑完全不同，必须分开对待：
+
+### 1. Netflix 只显示自制剧 / 提示 E118 或 M7111-5059
+
+- **自制剧（Originals Only）的本质**：Netflix 对数据中心 IP 会采取“软封锁”，只开放全球无版权地区限制的原创剧集，隐藏当地版权库。遇到这种情况，优先换用**台湾、新加坡、日本或美国原生 IP / DNS 解锁节点**；避开那些万人骑的便宜机房落地。
+- **为什么看一半突然降画质或报错**：Netflix 把登录鉴权（\`netflix.com\`）和视频切片分发（\`nflxvideo.net\`、\`nflximg.net\`、\`nflxext.com\`）拆成了不同域名。很多精简版规则漏掉了 \`nflxvideo.net\` 或 \`nflxso.net\`，导致认证走了新加坡、视频流却直接从本地宽带或另一个节点拉取，一校验 IP 不一致直接报错断流。
+- **4K 杜比视界卡顿检查**：如果画质锁死在 720p 或晚高峰缓冲，记得按照 [延迟 30ms 为什么看 4K 还是卡？晚高峰丢包排查指南](/blog/jichang-yanchi-di-dan-kadun-wangaofeng-paizha-bikeng/) 用单线程测速确认线路吞吐，别被客户端测速面板的绿色延迟误导。
+
+### 2. Disney+ 报错 Error 83 / Error 73 或无限转圈
+
+- **Error 73 是纯地区与节点冲突**：Disney+ 在中国大陆及部分未开放区域完全不可用，且对部分共享机房段极其敏感；**Error 83** 则多半发生在手机 App 或电视端，原因是客户端开启了系统代理却没开 TUN 虚拟网卡，导致 App 底层框架（尤其是 \`bamgrid.com\`、\`dssott.com\` 接口）绕过了代理端口，或者命中了本地被污染的 DNS 缓存。
+- **排查动作**：电脑端务必把 \`disneyplus.com\`、\`disney-plus.net\`、\`bamgrid.com\`、\`dssott.com\`、\`disneystreaming.com\` 全部划入同一个支持解锁的独立策略组；手机端如果刚切完节点依然报 83，必须彻底划掉 Disney+ 后台进程并清除应用缓存后重开，否则 App 会一直复用旧的失败会话。
+
+### 3. TikTok 黑屏、刷不出视频、提示无网络（最容易踩坑）
+
+- **第一条铁律：绝对不要用香港节点看 TikTok**。TikTok 早已全面退出香港市场，几乎所有香港节点打开 TikTok 都会直接黑屏无网络。想稳定刷美区、日区或东南亚区内容，必须把 TikTok 单独指派给**美国、日本、新加坡或台湾节点**。
+- **第二条铁律：iOS / 安卓手机端的 SIM 卡地区锁（MCC/MNC 检测）**。很多人电脑网页版能刷 TikTok，手机 App 却永远黑屏，是因为 TikTok 客户端会直接读取手机里的国内运营商 SIM 卡编码（\`46000\` / \`46001\` / \`46011\`）。在没有拔卡的前提下，iOS 必须在 Shadowrocket 里挂 MITM 重写模块把地区参数替换掉，或者直接拔掉国内实体卡、关掉定位并用美区 Apple ID 下载最新客户端；安卓如果不想折腾改机或拔卡，使用网页版或对应免拔卡版本会省心很多。
+- **域名族别漏了 CDN**：除了 \`tiktok.com\` 和 \`tiktokv.com\`，视频流与图片加载全靠 \`tiktokcdn.com\`、\`byteoversea.com\`、\`ibytedtos.com\` 和 \`muscdn.com\`，少配一条就会出现“能看到评论区文字、视频画面永远黑屏转圈”的诡异现象。
+
+## 三、客户端实战配置：把流媒体、AI 与日常翻墙彻底拆开
+
+最稳的日常架构不是“一条节点打天下”，而是**日常查资料走低延迟香港节点，流媒体走新加坡/台湾/日本/美国原生节点，AI 工具锁定固定美日新节点**。下面按三大主流客户端给出现成改法：
+
+### 1. Clash Verge Rev（Windows / macOS）
+
+不要直接编辑机场下发的原配置（每次更新订阅都会被覆盖），全部通过 **「订阅」→ 右键当前订阅 →「全局扩展脚本（Global Extend Script）」** 或规则覆写写入，关键改动只有四点：
+
+- **开启 TUN 模式 + 关闭 IPv6**：在 Clash Verge Rev 首页打开 **TUN 模式**（确保桌面端 Netflix App、Windows 商店版客户端或第三方播放器全量走虚拟网卡），并在扩展脚本里强制把 \`ipv6: false\` 以及 \`dns.ipv6: false\` 写死。
+- **切回 Fake-IP 并禁用本地污染缓存**：在 DNS 配置中保持 \`enhanced-mode: fake-ip\`，\`fake-ip-range: 198.18.0.1/16\`，千万不要在 \`nameserver\` 里混入国内 DNS 去解析海外流媒体域名，否则某些机场靠服务端 DNS 劫持实现的“流媒体解锁”会瞬间失效（更多脚本防覆写写法可参考 [Clash Verge Rev 与 Meta 节点导入与分流攻略](/blog/clash-verge-meta-jichang-dingyue-gonglue/)）。
+- **新建三个独立策略组**：在 \`proxy-groups\` 中拆出 \`Streaming\`（专门放支持 Netflix/Disney+ 的港台新日节点）、\`TikTok\`（只保留美/日/新/台节点，彻底剔除香港）和 \`AI\`（固定单节点）。
+- **置顶精确规则**：在扩展 \`rules\` 顶部插入：\`DOMAIN-SUFFIX,netflix.com,Streaming\`、\`DOMAIN-SUFFIX,nflxvideo.net,Streaming\`、\`DOMAIN-SUFFIX,nflximg.net,Streaming\`、\`DOMAIN-SUFFIX,nflxso.net,Streaming\`、\`DOMAIN-SUFFIX,disneyplus.com,Streaming\`、\`DOMAIN-SUFFIX,bamgrid.com,Streaming\`、\`DOMAIN-SUFFIX,dssott.com,Streaming\`、\`DOMAIN-SUFFIX,tiktok.com,TikTok\`、\`DOMAIN-SUFFIX,tiktokv.com,TikTok\`、\`DOMAIN-SUFFIX,tiktokcdn.com,TikTok\`、\`DOMAIN-SUFFIX,byteoversea.com,TikTok\`。保存后点一次刷新规则即可生效，以后再怎么更新订阅都不会丢。
+
+### 2. Shadowrocket 小火箭（iPhone / iPad）
+
+手机端看剧刷视频最容易翻车在“全局路由模式选错”和“后台定位/IPv6 泄露”：
+
+- **把全局路由设为「配置（Config）」**：千万别长期放在「代理」或「直连」，只有设为「配置」，你写好的流媒体和 TikTok 规则才会按优先级匹配。
+- **关闭配置文件里的 IPv6**：进入底部「配置」→ 点击当前启用的 \`.conf\` →「编辑配置」→「通用」，确认 **IPv6** 为关闭状态，防止蜂窝网络下的移动/电信 IPv6 穿透到 Netflix 或 Disney+。
+- **开启节点的 UDP 转发与分流策略**：在「规则」页面添加上面的 \`netflix.com\`、\`nflxvideo.net\`、\`bamgrid.com\` 与 \`tiktokv.com\` 等规则，全部置顶到 \`FINAL\` 之前，并各自指向对应的非香港节点。如果需要在 iOS 端直接免拔卡刷 TikTok，记得按 [Shadowrocket 小火箭使用教程](/blog/shadowrocket-jiaocheng/) 开启 **HTTPS 解密（MITM）** 与对应 URL 重写模块，并信任证书（仅针对特定区域接口，不建议对网银和敏感 App 开解密）。
+
+### 3. v2rayN（Windows 端看 4K 与浏览器追剧）
+
+Windows 上用 Edge / Chrome 看 Netflix 4K（Edge 支持 PlayReady 硬解 4K HDR，画质比 Chrome 更高），如果经常遇到 \`M7111\` 报错或加载卡顿：
+
+- **启用 Tun 模式 + 路由置顶**：右键管理员运行 v2rayN 并打开底部 **启用 Tun**，防止微软商店版 Netflix App 或 Edge 后台组件绕过 HTTP 系统代理。进入「设置」→「路由设置」，把 \`domain:netflix.com\`、\`domain:nflxvideo.net\`、\`domain:disneyplus.com\`、\`domain:bamgrid.com\` 放入代理规则集顶部，排在 \`geoip:cn\` 之前。
+- **顺手禁用浏览器 QUIC**：在 Edge 地址栏打开 \`edge://flags/#enable-quic\` 设为 **Disabled**。Disney+ 和部分海外 CDN 在 QUIC 丢包严重的中转线路上极易卡转圈，关掉后强制走 TCP，播放起播速度会明显变快。完整路由模板和内核切换细节见 [v2rayN 完全使用教程](/blog/v2rayN-jiaocheng/)。
+
+## 四、客户端全配对了还是只看自制剧？直接上原生 IP 专线节点
+
+说句实在话：再精细的分流规则，也只能保证**流量不漏、地区不串**。如果机场上游买的是廉价公网 IDC 机房 IP，早就被 Netflix、Disney+ 和 TikTok 的风控库批量标记成了数据中心段，你再怎么调客户端也照样看不了非自制剧。
+
+如果你平时高频追 Netflix 4K、Disney+ 并且要同时挂着 ChatGPT 和 TikTok，建议直接给流媒体和 AI 分流组配一套**真专线 + 原生 IP 解锁**的稳定线路：
+
+- **原生 IP 全解锁 + 不限时备用首选 [云图机场](/brands/yuntu/)**：采用金融级 IEPL 专线，全节点 1 倍率扣费（不用担心看 4K 被 3 倍倍率扣光流量），全面解锁 ChatGPT、Netflix、TikTok 及冷门国家原生 IP 节点，工单 24 小时内快速回复。日常追剧兼办公直接上「岚图」¥25/月（150G 流量、支持 5 台设备同时在线），重度 4K 用户可选「梦图」¥49/月（300G 流量、5 台设备）；如果已有其他主力机场、只想单独配一条绝不掉链子的解锁通道，它家限时的 **50G 不限时（¥78）** 或 **100G 不限时（¥119）** 买断包非常适合塞进分流策略组里长期备用。
+- **晚高峰 4K 满速 + 多设备共享看 [光年梯机场](/brands/guangnianti/)**：全 IPLC 物理内网专线（最高可达 2.5Gbps 速率），同样全节点 1 倍率，晚高峰不限速，100% 解锁 ChatGPT、Claude、Netflix 4K、TikTok 与 Disney+。单人日常选「入门版」¥18/月（110GB/月、5 台设备）或「晋级版」¥34/月（220GB/月、5 台设备）都很稳；如果家里电视、平板、手机多人共享且每月用量在 50GB 以内，趁它家的 **年付限时套餐（¥89/年，折合每月仅 ¥7.41）** 入手极其划算，每 30 天自动重置 50GB 且**不限制同时在线设备数**。
+- **个人单设备高速直出 + 高性价比入门看 [瞬云](/brands/shunyun/) 与 [边界云](/brands/)**：[瞬云](/brands/shunyun/) 主打 ANYCAST 高速专线不限速，「行者」套餐 ¥20/月（150G 流量，注意仅限个人单设备使用），适合跨省切换宽带的个人用户；预算更敏感的入门用户也可以在 [机场品牌库](/brands/) 里查看 [边界云](/compare/)（¥15/月起，支持 Netflix、Disney+、TikTok 与 ChatGPT 解锁）。
+
+拿不定主意买哪家前，可以直接打开 [全维度机场横向对比表](/compare/) 和 [机场品牌库](/brands/) 核对实时价格与解锁清单；碰到全网节点突然大面积飘红，先去 [机场跑路预警雷达](/airport-status/) 查看监测状态，日常客户端导入或协议报错也可以随时在 [高频问题解答库](/faq/) 检索解法。
+`
+  },
+  {
     slug: 'xin-jichang-72-xiaoshi-yanhuo-bikeng-zhinan',
     title: '新机场买完怎么验货不踩坑？72 小时晚高峰丢包实测、假 IPLC 专线识破、合租设备红线与防跑路选型指南',
     excerpt: '年底或换季挑新机场，最怕白天测速满格、一到晚上就卡死，或者踩中合租封号、隐形高倍率和低价年付跑路盘。这篇按老玩家实操顺序，给出下单前 4 项排雷清单、拿到订阅后 72 小时晚高峰硬核验货步骤、三网专线选型逻辑与防跑路省钱配比方案。',
