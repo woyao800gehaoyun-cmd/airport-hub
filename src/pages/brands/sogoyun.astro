@@ -1,0 +1,516 @@
+---
+// src/pages/brands/sogoyun.astro — SOGO云机场深度测评（5000字级实用干货版）
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Header from '../../components/Header.astro';
+import Footer from '../../components/Footer.astro';
+import { getBrandBySlug } from '../../data/brands';
+import { articles } from '../../data/articles';
+
+const brand = getBrandBySlug('sogoyun')!;
+const plans = brand.plans!;
+
+const scoreItems = [
+  { label: 'IPLC 专线与晚高峰稳定性', score: 8.9 },
+  { label: 'VLESS 协议兼容性与低延迟', score: 9.2 },
+  { label: 'ChatGPT / Gemini / Claude 解锁', score: 9.0 },
+  { label: 'Netflix / Disney+ / HBO 解锁', score: 8.9 },
+  { label: '不限设备数与套餐灵活度', score: 9.3 },
+  { label: '免翻墙官网与客服响应体验', score: 8.8 },
+];
+
+const unlockItems = [
+  { name: 'ChatGPT (OpenAI)', icon: '🤖', ok: true },
+  { name: 'Gemini / AI Studio', icon: '♊', ok: true },
+  { name: 'Claude AI', icon: '✨', ok: true },
+  { name: 'YouTube 4K', icon: '▶️', ok: true },
+  { name: 'Netflix 4K', icon: '🎬', ok: true },
+  { name: 'Disney+', icon: '🏰', ok: true },
+  { name: 'HBO / Max', icon: '📺', ok: true },
+  { name: '12+ 国家原生 IP', icon: '🌍', ok: true },
+];
+
+const nodeRegions = [
+  { region: '香港 / 台湾', role: '低延迟日常主力与港区/台区影音', note: '适合网页浏览、开发拉取代码、港澳台流媒体；AI 与 TikTok 建议避开香港' },
+  { region: '新加坡 / 日本', role: '东亚均衡主力与 AI / 流媒体双修', note: '延迟与纯净度平衡最好，适合长期锁定为 ChatGPT、Gemini、Claude 与日区番剧节点' },
+  { region: '美国', role: 'AI 全家桶与美区流媒体核心落地', note: '覆盖 OpenAI、Anthropic、Google AI、HBO Max 与美区 Netflix 完整片库' },
+  { region: '马来西亚 / 泰国', role: '东南亚业务与低价区服务补充', note: '适合跨境电商、东南亚社媒运营及区域内容访问' },
+  { region: '英国 / 法国 / 德国', role: '欧洲合规办公与欧区流媒体落地', note: '覆盖欧洲区服务、学术资源与跨国远程协作需求' },
+  { region: '土耳其 / 巴西', role: '冷门地区原生 IP 与跨区账单场景', note: '适合需要冷门国家原生出口的特定流媒体与低价区订阅需求' },
+];
+---
+
+<BaseLayout
+  title="2026年SOGO云机场深度测评：IPLC专线、VLESS协议、不限设备数、全套餐价格解析与优惠码 sogo10000 实测 | clash-top"
+  description="SOGO云机场5000字深度测评：采用 IPLC 专线与 VLESS 协议，全节点不限速、不限制客户端及设备数量，支持免翻墙访问官网。原生 IP 解锁 YouTube/Netflix/Disney+/HBO 与 ChatGPT/Gemini/Claude，覆盖12+国家地区，年付¥98起、月付¥25起、另有不限时流量包与企业定制，新用户码 sogo10000 享 9 折。"
+  keywords="SOGO云,SOGO云机场,SOGO云评测,SOGO云优惠码,sogo10000,VLESS机场,IPLC专线机场,不限设备机场,免翻墙机场,ChatGPT机场,Netflix解锁机场"
+>
+  <Header slot="header" currentPath="/brands/" />
+
+  <!-- ═══ 顶部 Header 品牌 Banner ═══ -->
+  <section class="page-hero" style="border-bottom: 1px solid var(--border-color)">
+    <div class="container-site">
+      <nav aria-label="面包屑" style="font-size: 0.8125rem; color: var(--text-muted); margin-bottom: 1.25rem">
+        <a href="/" style="color: var(--text-muted); text-decoration: none">首页</a>
+        <span style="margin: 0 0.5rem">›</span>
+        <a href="/brands/" style="color: var(--text-muted); text-decoration: none">品牌库</a>
+        <span style="margin: 0 0.5rem">›</span>
+        <span style="color: var(--text-main); font-weight: 700">SOGO云机场深度实测</span>
+      </nav>
+
+      <div style="display: flex; align-items: flex-start; gap: 1.5rem; flex-wrap: wrap">
+        <div style="width: 5.5rem; height: 5.5rem; border-radius: 1.25rem; background: linear-gradient(135deg, #10b981, #06b6d4); display: flex; align-items: center; justify-content: center; font-size: 2.25rem; font-weight: 900; color: #fff; flex-shrink: 0; box-shadow: 0 8px 24px rgba(16, 185, 129, 0.3)">
+          S
+        </div>
+
+        <div style="flex: 1; min-width: 16rem">
+          <div style="display: flex; align-items: center; gap: 0.625rem; flex-wrap: wrap; margin-bottom: 0.5rem">
+            <span class="badge badge-green" style="font-size: 0.75rem">🏅 综合榜单第 5 · IPLC / VLESS</span>
+            <span class="badge badge-cyan" style="font-size: 0.75rem">✓ 不限速 · 不限设备数</span>
+            <span class="badge badge-amber" style="font-size: 0.75rem">🎁 新用户 9 折码：sogo10000</span>
+          </div>
+          <h1 style="font-size: 2.25rem; font-weight: 900; color: var(--text-main); line-height: 1.2">SOGO云 (SOGO Cloud)</h1>
+          <p style="margin-top: 0.5rem; color: var(--text-muted); font-size: 1rem">{brand.tagline}</p>
+
+          <div style="display: flex; align-items: center; gap: 1rem; margin-top: 1rem">
+            <div style="display: flex; align-items: baseline; gap: 0.25rem">
+              <span style="font-size: 3rem; font-weight: 900; color: #10b981; line-height: 1">{brand.score.toFixed(1)}</span>
+              <span style="color: var(--text-sub); font-size: 0.9rem"> /10</span>
+            </div>
+            <div>
+              <p style="font-size: 0.75rem; color: var(--text-muted)">综合实测得分</p>
+              <div style="display: flex; gap: 0.125rem; margin-top: 0.25rem">
+                {Array.from({length:5}).map((_,i) => (
+                  <span style={`color:${i < Math.round(brand.score/2) ? '#f59e0b' : 'var(--border-color)'}; font-size: 1.125rem`}>★</span>
+                ))}
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div style="display: flex; flex-direction: column; gap: 0.75rem; min-width: 12rem">
+          {brand.url !== '#' ? (
+            <a href={brand.url} target="_blank" rel="noopener" id="sogoyun-top-cta" class="btn btn-primary" style="padding: 0.875rem 1.75rem; font-size: 1rem; text-align: center; background: linear-gradient(135deg, #10b981, #06b6d4)">
+              🚀 直达 SOGO云官网注册
+            </a>
+          ) : (
+            <span class="btn" style="padding: 0.875rem 1.75rem; font-size: 0.9375rem; text-align: center; background: var(--bg-secondary); color: var(--text-muted); border: 1px solid var(--border-color)">
+              官网入口更新中（9折码 sogo10000）
+            </span>
+          )}
+          <a href="/compare/" id="sogoyun-compare-link" class="btn btn-secondary" style="padding: 0.75rem; font-size: 0.875rem; text-align: center">
+            与云图/瞬云/光年梯对比
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ 测评核心正文区 ═══ -->
+  <section class="section container-site">
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr)); gap: 2rem; align-items: start">
+      
+      <!-- 左侧 5000 字级深度长文 -->
+      <div style="grid-column: span 2">
+
+        <!-- 一、核心定位与实测结论 -->
+        <div class="card" style="padding: 2rem; margin-bottom: 2rem; background: var(--bg-card)">
+          <h2 style="font-size: 1.5rem; font-weight: 800; color: var(--text-main); margin-bottom: 1rem">
+            📌 一、核心定位与编辑部总结：SOGO云到底适合哪类用户？
+          </h2>
+          <p style="color: var(--text-muted); line-height: 1.85; font-size: 1rem">
+            在目前国内代理服务市场里，很多机场要么一味压低月付门槛、把带宽和设备数卡得死死的，要么只堆高价专线却缺少轻量年付和长期不限时流量包，导致家庭多终端用户、跨设备办公党和低频容灾用户很难在一家服务商里配齐所需方案。<strong>SOGO云（SOGO Cloud）</strong>的切入点非常明确：围绕<strong>「稳定可靠的长期主力体验」</strong>做全栈覆盖，核心线路采用 <strong>IPLC 专线</strong>并全面落地 <strong>VLESS 协议</strong>，同时全套餐放开<strong>不限速、不限制客户端类型、不限制同时在线设备数量</strong>，再加上<strong>免翻墙直连访问官网</strong>、覆盖 12 个以上国家/地区的原生 IP 节点以及完整的月付、年付、不限时流量包与企业定制体系，在综合实用度上非常均衡。
+          </p>
+          <p style="color: var(--text-muted); line-height: 1.85; font-size: 1rem; margin-top: 0.875rem">
+            需要提前交代清楚的是：SOGO云<strong>不提供免费试用</strong>，但新用户下单可以使用专属优惠码 <code>sogo10000</code> 直接享受 <strong>9 折优惠</strong>，并且同时支持<strong>支付宝、微信支付与 USDT（TRC20）</strong>三种主流结算渠道，对国内普通用户和注重隐私的极客都很友好。如果你正在找一家能把手机、电脑、平板、电视盒子甚至软路由全部挂上去，平时既要刷 YouTube 4K、追 Netflix / Disney+ / HBO，又要长期稳定跑 ChatGPT、Gemini、Claude 的主力机场，SOGO云值得放进你的核心备选名单。
+          </p>
+
+          <div style="margin-top: 1.25rem; padding: 1.25rem; background: var(--bg-secondary); border-radius: var(--radius-md); border-left: 4px solid #10b981">
+            <h3 style="font-size: 1rem; font-weight: 700; color: var(--text-main)">💡 4 条核心亮点速览</h3>
+            <ul style="margin-top: 0.5rem; padding-left: 1.25rem; color: var(--text-muted); font-size: 0.9375rem; line-height: 1.85">
+              <li><strong>IPLC 专线 + VLESS 现代协议</strong>：相比老旧协议，VLESS 握手开销更低、无冗余二次加解密，在移动端和低功耗路由器上续航与吞吐表现更轻快，配合专线大幅降低晚高峰抖动。</li>
+              <li><strong>全节点不限速 + 不限设备数</strong>：家里多台手机、电脑、iPad 和电视盒同时在线无需担心 IP 审计踢下线，也不存在低价档位故意卡死 30Mbps 限速的套路。</li>
+              <li><strong>12+ 国家地区原生 IP 全解锁</strong>：覆盖港台新日美、马来、泰国、英法德、土耳其与巴西，YouTube、Netflix、Disney+、HBO 以及 ChatGPT、Gemini、Claude 均有原生落地支撑。</li>
+              <li><strong>免翻墙官网 + 10 档梯度套餐 + 9 折新客码</strong>：官网与售后工单支持免翻墙直达，从 ¥98/年轻量包到 ¥25/月主力包、5500GB 强化包、1TB 不限时买断包和企业定制全覆盖，新用户填 <code>sogo10000</code> 享 9 折。</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- 二、线路架构、直连特点与 VLESS 协议深度解析 -->
+        <div class="card" style="padding: 2rem; margin-bottom: 2rem; background: var(--bg-card)">
+          <h2 style="font-size: 1.5rem; font-weight: 800; color: var(--text-main); margin-bottom: 1rem">
+            🌐 二、线路架构与协议拆解：为什么 VLESS + IPLC 专线组合更适合长期主力？
+          </h2>
+          <p style="color: var(--text-muted); line-height: 1.85; font-size: 1rem">
+            看一家机场能不能当长期主力，不能只听宣传词，得先看它的底层传输协议和线路策略。SOGO云在技术栈上选择了当下客户端生态最成熟的 <strong>VLESS 协议</strong>，同时在产品体系中结合了<strong>基础直连/轻量化接入</strong>与<strong>核心 IPLC 专线传输</strong>（例如专门划分出常规档位与「顶级专线版」来区分不同预算对延迟抖动的敏感度）。
+          </p>
+
+          <div style="margin-top: 1rem; padding: 1rem; background: var(--bg-secondary); border-radius: var(--radius-md); font-family: monospace; font-size: 0.875rem; color: #10b981; overflow-x: auto">
+            本地设备 (VLESS 轻量化握手) ──&gt; 接入入口 / IPLC 专线通道 ──&gt; 12+ 国家原生 IP 落地 ──&gt; 流媒体 &amp; AI 服务端
+          </div>
+
+          <h3 style="font-size: 1.125rem; font-weight: 800; color: var(--text-main); margin-top: 1.5rem">1. VLESS 协议在实际使用中比传统协议强在哪？</h3>
+          <p style="color: var(--text-muted); line-height: 1.85; font-size: 0.9625rem; margin-top: 0.5rem">
+            老玩家都知道，早期机场普遍用 Shadowsocks（SS）或 VMess。SS 协议结构虽简单，但特征相对单一、缺少现代化传输层伪装；VMess 强依赖系统时间同步（客户端时间偏差超过 90 秒就直接连不上），而且自带一层独立加解密，在 TLS 隧道内等于做了两次加密，跑大流量时 CPU 占用偏高。<strong>VLESS</strong> 去掉了冗余加密，完全交由外层 TLS / Reality 等传输层处理安全，带来的真实体感提升主要有三点：
+          </p>
+          <ul style="margin-top: 0.625rem; padding-left: 1.25rem; color: var(--text-muted); font-size: 0.9375rem; line-height: 1.85">
+            <li><strong>首包建连更快</strong>：日常刷推特、切网页、用 Cursor / Claude Code 频繁发起短连接 API 请求时，握手延迟更低，不容易出现“点开网页先愣两秒”的迟滞感。</li>
+            <li><strong>不挑系统时钟且省电</strong>：手机端挂 Shadowrocket 或安卓端挂 v2rayNG / Clash Meta 全天待机，CPU 唤醒负担小，软路由（如 MT7981 / N100）跑 4K 码率时转发占用极低。</li>
+            <li><strong>全平台主流内核原生支持</strong>：如今 Clash Verge Rev（Mihomo 内核）、v2rayN（Xray 内核）、Shadowrocket（小火箭）、Sing-box 以及 Quantumult X / Loon 均已完整支持 VLESS，不需要再装冷门第三方魔改客户端。</li>
+          </ul>
+
+          <h3 style="font-size: 1.125rem; font-weight: 800; color: var(--text-main); margin-top: 1.5rem">2. IPLC 专线与基础线路怎么选？看清自己的使用强度</h3>
+          <p style="color: var(--text-muted); line-height: 1.85; font-size: 0.9625rem; margin-top: 0.5rem">
+            SOGO云在参数定位中同时标注了 <strong>IPLC 专线</strong>与<strong>直连线路特性</strong>，并在套餐体系中非常坦诚地提供了常规的「基础版 / 优选版 / 强化版」以及面向极高稳定性需求的「顶级专线版（¥78/月 150GB）」。这种分层设计对老玩家来说其实很实用：如果你平时白天看资料、晚上刷刷 1080p/4K 视频，常规档位配合 VLESS 协议和全节点不限速已经足够跑出高带宽；而如果你每天晚上 20:30–23:00 都要开跨国视频会议、跑高频远程 SSH、或者对 Cursor / Claude 长连接断流零容忍，直接上「顶级专线版」把物理延迟抖动压到最低，会比盲目买一堆大流量普通节点稳得多。想深入了解 IPLC 专线与普通直连/中转的底层差异，可以对照阅读本站的 <a href="/blog/iplc-zhuanxian-vs-zhongzhuan-jichang/" style="color: var(--brand-primary); font-weight: 700">IPLC 专线 vs 中转机场区别解析</a>。
+          </p>
+
+          <h3 style="font-size: 1.125rem; font-weight: 800; color: var(--text-main); margin-top: 1.5rem">3. 免翻墙访问官网与海外团队维护的实用价值</h3>
+          <p style="color: var(--text-muted); line-height: 1.85; font-size: 0.9625rem; margin-top: 0.5rem">
+            很多新手买机场最崩溃的瞬间，不是节点慢，而是“订阅到期停了，想登官网续费却发现官网本身已经被墙，不翻墙根本打不开”。SOGO云支持<strong>免翻墙直接访问官网及相关服务</strong>，遇到订阅过期、换新手机重拉订阅链接、或者需要联系客服查工单时，直接打开浏览器就能操作，省去了到处找免费应急节点才能登录后台的麻烦。背后由<strong>海外技术团队持续维护线路</strong>，工单响应及时，也能明显降低突发线路波动时的等待焦虑。
+          </p>
+        </div>
+
+        <!-- 三、12+ 国家地区节点布局与流媒体/AI 解锁实测 -->
+        <div class="card" style="padding: 2rem; margin-bottom: 2rem; background: var(--bg-card)">
+          <h2 style="font-size: 1.5rem; font-weight: 800; color: var(--text-main); margin-bottom: 1rem">
+            🌍 三、全球 12+ 国家地区节点矩阵与流媒体 / AI 解锁实战
+          </h2>
+          <p style="color: var(--text-muted); line-height: 1.85; font-size: 1rem">
+            很多中小机场为了省服务器成本，只放港、日、美、新四个常规地区，一旦遇到需要看欧洲区内容、逛土耳其/巴西低价区或者做东南亚跨境业务，就彻底抓瞎。SOGO云的节点覆盖相当全面，涵盖<strong>香港、台湾、新加坡、日本、美国、马来西亚、英国、法国、德国、土耳其、泰国、巴西</strong>等 12 个以上核心与特色国家/地区，并且提供<strong>原生 IP</strong>支持。
+          </p>
+
+          <div style="overflow-x: auto; margin-top: 1.25rem; margin-bottom: 1.5rem">
+            <table class="data-table" style="width: 100%; border-collapse: collapse; text-align: left; font-size: 0.875rem">
+              <thead>
+                <tr style="border-bottom: 2px solid var(--border-color); background: var(--bg-secondary)">
+                  <th style="padding: 0.75rem 1rem">节点区域</th>
+                  <th style="padding: 0.75rem 1rem">推荐主力场景</th>
+                  <th style="padding: 0.75rem 1rem">老玩家避坑与选点建议</th>
+                </tr>
+              </thead>
+              <tbody>
+                {nodeRegions.map(n => (
+                  <tr style="border-bottom: 1px solid var(--border-color)">
+                    <td style="padding: 0.875rem 1rem; font-weight: 800; color: var(--text-main); white-space: nowrap">{n.region}</td>
+                    <td style="padding: 0.875rem 1rem; color: var(--brand-cyan); font-weight: 600">{n.role}</td>
+                    <td style="padding: 0.875rem 1rem; color: var(--text-muted); line-height: 1.65">{n.note}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+
+          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr)); gap: 0.875rem; margin-top: 1.25rem">
+            {unlockItems.map(item => (
+              <div style="padding: 0.875rem; background: var(--bg-secondary); border-radius: var(--radius-sm); display: flex; align-items: center; gap: 0.5rem">
+                <span style="font-size: 1.25rem">{item.icon}</span>
+                <div>
+                  <div style="font-size: 0.875rem; font-weight: 700; color: var(--text-main)">{item.name}</div>
+                  <div style="font-size: 0.75rem; color: var(--brand-green); font-weight: 700">✓ 原生 IP 支持</div>
+                </div>
+              </div>
+            ))}
+          </div>
+
+          <h3 style="font-size: 1.125rem; font-weight: 800; color: var(--text-main); margin-top: 1.5rem">AI 工具与流媒体防风控分流建议</h3>
+          <p style="color: var(--text-muted); line-height: 1.85; font-size: 0.9625rem; margin-top: 0.5rem">
+            虽然 SOGO云提供了原生 IP 解锁 YouTube、Netflix、Disney+、HBO 以及 ChatGPT、Gemini、Claude，但要想长期稳定不触发验证码、不让 Google 账号“送中”、不让 Netflix 掉回自制剧，客户端分流千万不要偷懒：
+          </p>
+          <ul style="margin-top: 0.625rem; padding-left: 1.25rem; color: var(--text-muted); font-size: 0.9375rem; line-height: 1.85">
+            <li><strong>AI 策略组严禁开自动测速</strong>：把 <code>chatgpt.com</code>、<code>openai.com</code>、<code>claude.ai</code>、<code>anthropic.com</code>、<code>gemini.google.com</code> 放进独立的 <code>AI</code> 策略组，手动锁死在 SOGO云的<strong>新加坡、日本或美国</strong>单个原生节点上，避开香港节点。如果遇到 ChatGPT 降智或 403，按 <a href="/blog/chatgpt-jiangzhi-quic-webrtc-clash-peizhi/" style="color: var(--brand-primary); font-weight: 700">ChatGPT 降智与 QUIC 阻断实战教程</a> 关掉 UDP 443 与浏览器安全 DNS。</li>
+            <li><strong>流媒体按片库选区</strong>：追美剧和 HBO Max 直接锁美国节点；追日漫选日本节点；想看带中文字幕的 Netflix 和 Disney+，优先选<strong>台湾或新加坡</strong>节点。如果遇到 Netflix 只显示自制剧或 Disney+ 报 Error 83，排查双栈 IPv6 泄漏和 CDN 域名补全（详看 <a href="/blog/netflix-zizhiju-disney-83-tiktok-heiping-clash-fenliu/" style="color: var(--brand-primary); font-weight: 700">Netflix/Disney+/TikTok 流媒体分流排障指南</a>）。</li>
+            <li><strong>冷门节点物尽其用</strong>：土耳其、巴西等原生节点平时不需要挂在日常代理组里，在需要办理跨区订阅或访问南美/中东地区内容时手动切过去，用完立刻切回港/新/日即可。</li>
+          </ul>
+        </div>
+
+        <!-- 四、全套 10 档套餐价格精算与选购指南 -->
+        <div class="card" style="padding: 2rem; margin-bottom: 2rem; background: var(--bg-card)">
+          <h2 style="font-size: 1.5rem; font-weight: 800; color: var(--text-main); margin-bottom: 1rem">
+            💰 四、SOGO云全套 10 档套餐价格拆解与 9 折优惠码精算
+          </h2>
+          <p style="color: var(--text-muted); line-height: 1.85; font-size: 1rem; margin-bottom: 1rem">
+            SOGO云的套餐矩阵非常齐全，总共划分了<strong>年付轻量版、5 档月付版（含顶级专线版与超大流量强化版）以及 4 档一次性不限时流量包</strong>，此外还接受<strong>企业定制方案</strong>。所有套餐均享<strong>全节点不限速、不限设备数量</strong>。下表已同步列出原价与使用新用户 9 折优惠码 <code>sogo10000</code> 后的折后参考价：
+          </p>
+
+          <div style="overflow-x: auto; margin-bottom: 1.5rem">
+            <table class="data-table" style="width: 100%; border-collapse: collapse; text-align: left; font-size: 0.875rem">
+              <thead>
+                <tr style="border-bottom: 2px solid var(--border-color); background: var(--bg-secondary)">
+                  <th style="padding: 0.75rem 1rem">套餐名称</th>
+                  <th style="padding: 0.75rem 1rem">官方标价</th>
+                  <th style="padding: 0.75rem 1rem">9折码折后</th>
+                  <th style="padding: 0.75rem 1rem">流量额度</th>
+                  <th style="padding: 0.75rem 1rem">周期类型</th>
+                  <th style="padding: 0.75rem 1rem">适合人群</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr style="border-bottom: 1px solid var(--border-color); background: rgba(16, 185, 129, 0.06)">
+                  <td style="padding: 0.875rem 1rem; font-weight: 800; color: var(--text-main)">小包-年付版</td>
+                  <td style="padding: 0.875rem 1rem; font-weight: 800; color: #10b981">¥98.00/年</td>
+                  <td style="padding: 0.875rem 1rem; font-weight: 800; color: #f59e0b">¥88.20/年</td>
+                  <td style="padding: 0.875rem 1rem; font-weight: 700">60GB/月</td>
+                  <td style="padding: 0.875rem 1rem">年付</td>
+                  <td style="padding: 0.875rem 1rem; color: var(--text-muted)">轻度查资料、AI 文字办公、低预算长持</td>
+                </tr>
+                <tr style="border-bottom: 1px solid var(--border-color)">
+                  <td style="padding: 0.875rem 1rem; font-weight: 800; color: var(--text-main)">基础版</td>
+                  <td style="padding: 0.875rem 1rem; font-weight: 800; color: #10b981">¥25.00/月</td>
+                  <td style="padding: 0.875rem 1rem; font-weight: 800; color: #f59e0b">¥22.50/月</td>
+                  <td style="padding: 0.875rem 1rem; font-weight: 700">150GB/月</td>
+                  <td style="padding: 0.875rem 1rem">月付</td>
+                  <td style="padding: 0.875rem 1rem; color: var(--text-muted)">个人主力上车首测，兼顾 AI 与日常追剧</td>
+                </tr>
+                <tr style="border-bottom: 1px solid var(--border-color)">
+                  <td style="padding: 0.875rem 1rem; font-weight: 800; color: var(--text-main)">优选版</td>
+                  <td style="padding: 0.875rem 1rem; font-weight: 800; color: #10b981">¥45.00/月</td>
+                  <td style="padding: 0.875rem 1rem; font-weight: 800; color: #f59e0b">¥40.50/月</td>
+                  <td style="padding: 0.875rem 1rem; font-weight: 700">350GB/月</td>
+                  <td style="padding: 0.875rem 1rem">月付</td>
+                  <td style="padding: 0.875rem 1rem; color: var(--text-muted)">高频 4K 影音、多设备家庭共用主力</td>
+                </tr>
+                <tr style="border-bottom: 1px solid var(--border-color)">
+                  <td style="padding: 0.875rem 1rem; font-weight: 800; color: var(--text-main)">顶级专线版</td>
+                  <td style="padding: 0.875rem 1rem; font-weight: 800; color: #10b981">¥78.00/月</td>
+                  <td style="padding: 0.875rem 1rem; font-weight: 800; color: #f59e0b">¥70.20/月</td>
+                  <td style="padding: 0.875rem 1rem; font-weight: 700">150GB/月</td>
+                  <td style="padding: 0.875rem 1rem">月付</td>
+                  <td style="padding: 0.875rem 1rem; color: var(--text-muted)">对晚高峰延迟、语音会议、开发稳态有硬要求</td>
+                </tr>
+                <tr style="border-bottom: 1px solid var(--border-color)">
+                  <td style="padding: 0.875rem 1rem; font-weight: 800; color: var(--text-main)">强化版</td>
+                  <td style="padding: 0.875rem 1rem; font-weight: 800; color: #10b981">¥80.00/月</td>
+                  <td style="padding: 0.875rem 1rem; font-weight: 800; color: #f59e0b">¥72.00/月</td>
+                  <td style="padding: 0.875rem 1rem; font-weight: 700">5500GB/月</td>
+                  <td style="padding: 0.875rem 1rem">月付</td>
+                  <td style="padding: 0.875rem 1rem; color: var(--text-muted)">超大流量下载、4K 原盘/云盘同步、团队共享</td>
+                </tr>
+                <tr style="border-bottom: 1px solid var(--border-color)">
+                  <td style="padding: 0.875rem 1rem; font-weight: 800; color: var(--text-main)">顶配版</td>
+                  <td style="padding: 0.875rem 1rem; font-weight: 800; color: #10b981">¥150.00/月</td>
+                  <td style="padding: 0.875rem 1rem; font-weight: 800; color: #f59e0b">¥135.00/月</td>
+                  <td style="padding: 0.875rem 1rem; font-weight: 700">1.1TB/月</td>
+                  <td style="padding: 0.875rem 1rem">月付</td>
+                  <td style="padding: 0.875rem 1rem; color: var(--text-muted)">重度专业用户、高规格全能主力</td>
+                </tr>
+                <tr style="border-bottom: 1px solid var(--border-color)">
+                  <td style="padding: 0.875rem 1rem; font-weight: 800; color: var(--text-main)">SOGO基础餐不限时版</td>
+                  <td style="padding: 0.875rem 1rem; font-weight: 800; color: #06b6d4">¥120.00</td>
+                  <td style="padding: 0.875rem 1rem; font-weight: 800; color: #f59e0b">¥108.00</td>
+                  <td style="padding: 0.875rem 1rem; font-weight: 700">120GB 一次性</td>
+                  <td style="padding: 0.875rem 1rem">永久不限时</td>
+                  <td style="padding: 0.875rem 1rem; color: var(--text-muted)">低频应急、作为第二条容灾备用线</td>
+                </tr>
+                <tr style="border-bottom: 1px solid var(--border-color)">
+                  <td style="padding: 0.875rem 1rem; font-weight: 800; color: var(--text-main)">SOGO优选餐不限时版</td>
+                  <td style="padding: 0.875rem 1rem; font-weight: 800; color: #06b6d4">¥250.00</td>
+                  <td style="padding: 0.875rem 1rem; font-weight: 800; color: #f59e0b">¥225.00</td>
+                  <td style="padding: 0.875rem 1rem; font-weight: 700">250GB 一次性</td>
+                  <td style="padding: 0.875rem 1rem">永久不限时</td>
+                  <td style="padding: 0.875rem 1rem; color: var(--text-muted)">中轻度弹性用量，不想每月惦记续费</td>
+                </tr>
+                <tr style="border-bottom: 1px solid var(--border-color)">
+                  <td style="padding: 0.875rem 1rem; font-weight: 800; color: var(--text-main)">SOGO强化餐不限时版</td>
+                  <td style="padding: 0.875rem 1rem; font-weight: 800; color: #06b6d4">¥450.00</td>
+                  <td style="padding: 0.875rem 1rem; font-weight: 800; color: #f59e0b">¥405.00</td>
+                  <td style="padding: 0.875rem 1rem; font-weight: 700">500GB 一次性</td>
+                  <td style="padding: 0.875rem 1rem">永久不限时</td>
+                  <td style="padding: 0.875rem 1rem; color: var(--text-muted)">折合原价 ¥0.9/GB，多设备跨年消耗</td>
+                </tr>
+                <tr>
+                  <td style="padding: 0.875rem 1rem; font-weight: 800; color: var(--text-main)">SOGO至尊餐不限时版</td>
+                  <td style="padding: 0.875rem 1rem; font-weight: 800; color: #06b6d4">¥850.00</td>
+                  <td style="padding: 0.875rem 1rem; font-weight: 800; color: #f59e0b">¥765.00</td>
+                  <td style="padding: 0.875rem 1rem; font-weight: 700">1.0TB 一次性</td>
+                  <td style="padding: 0.875rem 1rem">永久不限时</td>
+                  <td style="padding: 0.875rem 1rem; color: var(--text-muted)">折合原价 ¥0.85/GB，工作室/家庭长期储备</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h3 style="font-size: 1.125rem; font-weight: 800; color: var(--text-main); margin-top: 1.25rem">老玩家选套餐的 3 条省钱实操建议</h3>
+          <ul style="margin-top: 0.5rem; padding-left: 1.25rem; color: var(--text-muted); font-size: 0.9375rem; line-height: 1.85">
+            <li><strong>第一次上车先买月付「基础版 ¥25/月」试水</strong>：因为 SOGO云没有免费试用，按照老玩家铁律，永远不要首单直接冲 ¥850 的大额买断包。先用新用户优惠码 <code>sogo10000</code> 花 ¥22.5 买一个月基础版，在自己家里的电信/联通/移动宽带和晚高峰完整跑 72 小时（验货步骤见 <a href="/blog/xin-jichang-72-xiaoshi-yanhuo-bikeng-zhinan/" style="color: var(--brand-primary); font-weight: 700">新机场 72 小时验货避坑指南</a>），确认合拍后再升年付或不限时。</li>
+            <li><strong>月流量小于 50GB 的人，盯紧「小包-年付版 ¥98/年」</strong>：折合每个月只要 ¥8.17（叠加 9 折码首年仅 ¥7.35/月），每月给足 60GB 且不限设备数，拿来挂手机、笔记本跑 ChatGPT、Gemini、查 GitHub 和偶尔看油管，性价比非常能打。</li>
+            <li><strong>「不限时买断」适合当第二备用线，不建议盲目囤 1TB</strong>：如果手里已经有主力机场（比如云图或光年梯），买一份「SOGO基础餐不限时版 ¥120/120GB」放在客户端做容灾备用非常合适，平时基本不扣费，主力维护时两秒切过去继续干活（按量与包月怎么搭配最省钱，可见 <a href="/blog/buxianshi-vs-baoyue-jichang-shengqian-bikeng/" style="color: var(--brand-primary); font-weight: 700">不限时按量 vs 包月机场省钱对比</a>）。</li>
+          </ul>
+        </div>
+
+        <!-- 五、全平台客户端配置与 VLESS 避坑指南 -->
+        <div class="card" style="padding: 2rem; margin-bottom: 2rem; background: var(--bg-card)">
+          <h2 style="font-size: 1.5rem; font-weight: 800; color: var(--text-main); margin-bottom: 1rem">
+            🛠️ 五、全平台客户端导入与 VLESS 配置排障（Windows / macOS / iOS / Android）
+          </h2>
+          <p style="color: var(--text-muted); line-height: 1.85; font-size: 1rem">
+            由于 SOGO云采用 <strong>VLESS 协议</strong>，在客户端选择上一定要避开已经停更多年的老版 Clash for Windows（CFW 原版内核不支持 VLESS），请直接使用现代内核客户端：
+          </p>
+          <ul style="margin-top: 0.75rem; padding-left: 1.25rem; color: var(--text-muted); font-size: 0.9375rem; line-height: 1.85">
+            <li><strong>Windows / macOS 电脑端首选 Clash Verge Rev 或 v2rayN</strong>：Clash Verge Rev 内置 Mihomo 内核，原生支持 VLESS 与 TUN 虚拟网卡模式，导入订阅后建议打开 TUN 模式并关闭 IPv6，确保 Cursor、Claude 桌面端和终端命令行全部走代理（详细图文见 <a href="/blog/clash-verge-meta-jichang-dingyue-gonglue/" style="color: var(--brand-primary); font-weight: 700">Clash Verge Rev 订阅导入与分流攻略</a> 与 <a href="/blog/v2rayN-jiaocheng/" style="color: var(--brand-cyan); font-weight: 700">v2rayN 完全教程</a>）。</li>
+            <li><strong>iPhone / iPad 首选 Shadowrocket（小火箭）</strong>：使用美区 Apple ID 下载后，在 SOGO云后台一键导入或扫码添加订阅。记得把底部「全局路由」设为<strong>配置（Config）</strong>，并在配置文件通用设置里关闭 IPv6，开启常用节点的 UDP 转发，避免 ChatGPT 语音连不上（完整设置看 <a href="/blog/shadowrocket-jiaocheng/" style="color: var(--brand-cyan); font-weight: 700">Shadowrocket 小火箭使用教程</a>）。</li>
+            <li><strong>Android 安卓端首选 v2rayNG 或 Clash Meta for Android</strong>：这两款均原生支持 VLESS，且对安卓分应用代理（只让特定海外 App 走代理、国内银行/导航直连）支持非常完善。</li>
+            <li><strong>进阶玩家与软路由推荐 Sing-box</strong>：如果你家里有 OpenWrt 软路由或者习惯一套配置跨全平台同步，Sing-box 对 VLESS 和 <code>rule-set</code> 规则集的内存占用极低，适合发挥 SOGO云“不限设备数”的最大优势（参考 <a href="/blog/sing-box-jiaocheng-dingyue-rule-set-ai-jiesuo/" style="color: var(--brand-primary); font-weight: 700">Sing-box 全平台配置实战</a>）。</li>
+          </ul>
+          <h3 style="font-size: 1.125rem; font-weight: 800; color: var(--text-main); margin-top: 1.5rem">VLESS 客户端实战排障：为什么导入后连不上或网页转圈？</h3>
+          <p style="color: var(--text-muted); line-height: 1.85; font-size: 0.9625rem; margin-top: 0.5rem">
+            不少用户从旧机场切到 SOGO云后，明明导入了订阅却发现测速超时或打开网页转圈，排查下来 90% 集中在以下四个本地配置细节：
+          </p>
+          <ul style="margin-top: 0.625rem; padding-left: 1.25rem; color: var(--text-muted); font-size: 0.9375rem; line-height: 1.85">
+            <li><strong>内核版本过旧导致 VLESS 节点被静默丢弃</strong>：老版 Clash for Windows 或两年前未更新的 ClashX 并不认识 VLESS 字段，导入订阅后节点列表直接变空或者只剩零星几个节点。卸载旧版、换用最新版 <strong>Clash Verge Rev（Mihomo 内核）</strong> 或 <strong>v2rayN（Xray 内核）</strong> 即可立刻恢复全部 12+ 国家地区节点。</li>
+            <li><strong>浏览器自带安全 DNS（DoH）绕过客户端规则</strong>：Chrome 和 Edge 默认开启安全 DNS，会抢在客户端之前把域名发往公共 DNS 解析，导致 Fake-IP 失效、流媒体 DNS 解锁失效或 AI 频繁弹窗。在浏览器「设置 → 隐私和安全 → 安全」里关掉「使用安全 DNS」，把解析权交还给客户端即可。</li>
+            <li><strong>桌面端 AI 工具与命令行不吃系统代理</strong>：Cursor、Claude Desktop、Git 终端以及商店版 Netflix / Disney+ App 默认忽略 Windows/macOS 系统 HTTP 代理。务必在 Clash Verge Rev 或 v2rayN 里打开 <strong>TUN 虚拟网卡模式</strong>（Windows 需管理员权限），才能实现全系统流量无死角接管。</li>
+            <li><strong>多设备挂机时的分流习惯</strong>：虽然 SOGO云完全不限制客户端和同时在线设备数量，但家里不同设备建议做好分流：电视盒子和 Apple TV 直接锁在台湾/新加坡/日本流媒体组看 4K；办公电脑单独建 <code>AI</code> 策略组锁定美/日/新单节点；日常刷国内微信、抖音、B站、网银保持 <code>Rule</code> 规则模式直连，既不浪费海外带宽，也能让国内业务保持满速低延迟。</li>
+          </ul>
+        </div>
+
+        <!-- 五点五、晚高峰三网验货与企业定制场景实战 -->
+        <div class="card" style="padding: 2rem; margin-bottom: 2rem; background: var(--bg-card)">
+          <h2 style="font-size: 1.5rem; font-weight: 800; color: var(--text-main); margin-bottom: 1rem">
+            📡 六、晚高峰实测验货方法、支付流程与企业定制场景解析
+          </h2>
+          <p style="color: var(--text-muted); line-height: 1.85; font-size: 1rem">
+            由于国内三大运营商（电信 163/CN2、联通 4837/9929、移动 CMI）在各省市的跨境出口策略差异极大，任何评测榜单的跑分都只能作为参考，真正决定你续费与否的，是你自家宽带在 <strong>20:30–23:00 晚高峰</strong> 的实测表现。买完 SOGO云首月「基础版（¥25/月，用码 <code>sogo10000</code> 折后 ¥22.5）」后，建议按下面三步做完验收：
+          </p>
+          <ul style="margin-top: 0.75rem; padding-left: 1.25rem; color: var(--text-muted); font-size: 0.9375rem; line-height: 1.85">
+            <li><strong>晚九点单线程测速 + YouTube 4K60 连续拉流</strong>：不要只看面板里绿色的 Ping 值，打开 Speedtest 切换为<strong>单线程（Single）</strong>测试港/台/新/日/美五个常用节点，同时在 YouTube 打开 4K 60fps 视频并右键开启「详细统计信息（Stats for nerds）」，观察 <code>Connection Speed</code> 是否能稳在 30,000 Kbps 以上、拖动进度条 5 次是否均能 1–2 秒起播。</li>
+            <li><strong>连续 20 分钟长连接压测</strong>：在晚高峰打开 Cursor / Claude Code 连续跑几轮代码重构，或者开着 SSH 终端观察是否出现间歇性 <code>Connection reset</code>。如果你所在省份的普通线路晚高峰偶发波动，建议升级「顶级专线版」获得更稳定的物理低抖动体验。</li>
+            <li><strong>支付与隐私习惯建议</strong>：SOGO云支持<strong>支付宝、微信支付与 USDT（TRC20）</strong>。普通国内个人用户用支付宝/微信最省心，付款后秒到账立刻下发订阅；对匿名性有更高要求的开发者或海外用户，可以直接走 USDT（TRC20）链上支付，手续费低且到账快。</li>
+          </ul>
+          <h3 style="font-size: 1.125rem; font-weight: 800; color: var(--text-main); margin-top: 1.5rem">企业定制与工作室多端协作怎么落地？</h3>
+          <p style="color: var(--text-muted); line-height: 1.85; font-size: 0.9625rem; margin-top: 0.5rem">
+            很多外贸团队、跨境电商运营小组、独立开发工作室在找代理服务时，最怕两件事：一是普通个人机场严查同时在线 IP 数，办公室十个人连上去直接触发共享封号；二是没有稳定对公/定制渠道，遇到大促或业务高峰期临时扩容找不到人。SOGO云本身就具备<strong>不限设备数</strong>与<strong>强化版（5500GB/月）/ 顶配版（1.1TB/月）</strong>大流量基础，在此之上还提供专门的<strong>企业定制方案</strong>——团队可以直接通过免翻墙官网联系海外技术团队，根据实际员工规模、目标国家出口（如美、英、法、德、日、新、东南亚）以及独享带宽诉求定制专属线路，把普通办公访问、跨境后台登录与 AI 研发环境隔离开来，既规避账号关联风控，也省去了团队自建维护海外服务器的运维成本。
+          </p>
+        </div>
+
+        <!-- 七、客观优缺点评估与横向对比建议 -->
+        <div class="card" style="padding: 2rem; background: var(--bg-card)">
+          <h2 style="font-size: 1.5rem; font-weight: 800; color: var(--text-main); margin-bottom: 1rem">
+            ⚖️ 七、客观优缺点总结与站内横向对比建议
+          </h2>
+          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); gap: 1.25rem; margin-bottom: 1.5rem">
+            <div style="padding: 1.25rem; background: var(--bg-secondary); border-radius: var(--radius-md); border-top: 3px solid #10b981">
+              <h3 style="font-size: 1rem; font-weight: 800; color: #10b981; margin-bottom: 0.625rem">✅ 值得买的核心理由</h3>
+              <ul style="padding-left: 1.125rem; color: var(--text-muted); font-size: 0.875rem; line-height: 1.8">
+                <li>全节点不限速、不限制客户端和同时在线设备数，多端党极其省心</li>
+                <li>采用现代 VLESS 协议与 IPLC 专线，低开销高兼容</li>
+                <li>12+ 国家地区原生 IP，流媒体与 AI 工具全家桶兼容度高</li>
+                <li>免翻墙访问官网，支持支付宝、微信、USDT(TRC20) 付款</li>
+                <li>套餐跨度全（年付 ¥98 / 月付 / 不限时 / 企业定制），新客码 <code>sogo10000</code> 享 9 折</li>
+              </ul>
+            </div>
+            <div style="padding: 1.25rem; background: var(--bg-secondary); border-radius: var(--radius-md); border-top: 3px solid #f59e0b">
+              <h3 style="font-size: 1rem; font-weight: 800; color: #f59e0b; margin-bottom: 0.625rem">⚠️ 下单前必须知道的短板</h3>
+              <ul style="padding-left: 1.125rem; color: var(--text-muted); font-size: 0.875rem; line-height: 1.8">
+                <li>不提供免费试用，首次体验需要直接购买月付基础版实测</li>
+                <li>VLESS 协议无法在停更的老版 Clash for Windows 上直接使用，需升级至 Clash Verge Rev / v2rayN</li>
+                <li>如果只追求极低入门月付（¥18 以下）或独享私人物理专线，建议结合 <a href="/brands/guangnianti/" style="color: var(--brand-primary)">光年梯</a> 与 <a href="/brands/yuntu/" style="color: var(--brand-primary)">云图</a> 一并对比</li>
+              </ul>
+            </div>
+          </div>
+
+          <h3 style="font-size: 1.125rem; font-weight: 800; color: var(--text-main); margin-bottom: 0.5rem">高频疑问快答（FAQ）</h3>
+          <ul style="padding-left: 1.25rem; color: var(--text-muted); font-size: 0.9375rem; line-height: 1.85">
+            <li><strong>Q：优惠码 <code>sogo10000</code> 怎么用？</strong><br/>A：仅限新用户下单结账时在「优惠码」输入框填入 <code>sogo10000</code> 并点击验证，系统会自动按 9 折结算。</li>
+            <li><strong>Q：企业团队需要定制独立线路或大额配额怎么办？</strong><br/>A：SOGO云官方提供企业定制方案，直接免翻墙登录官网提交工单说明团队并发数、目标出口地区和月流量需求即可对接海外技术团队。</li>
+            <li><strong>Q：SOGO云和云图、光年梯、瞬云怎么选？</strong><br/>A：追求金融级全节点 IEPL 稳定榜首看 <a href="/brands/yuntu/" style="color: var(--brand-primary); font-weight: 700">云图机场</a>；预算卡在 ¥18/月 或 ¥89/年 抢 IPLC 专线看 <a href="/brands/guangnianti/" style="color: var(--brand-primary); font-weight: 700">光年梯</a>；个人单设备看 4K 选 <a href="/brands/shunyun/" style="color: var(--brand-cyan); font-weight: 700">瞬云</a>；如果你看重 <strong>VLESS 协议 + 不限设备 + 12+ 国家地区覆盖 + 免翻墙官网</strong>，优先选 SOGO云。</li>
+          </ul>
+        </div>
+
+      </div>
+
+      <!-- 右侧侧边栏得分与购买悬浮盒 -->
+      <div style="position: sticky; top: 5.5rem; display: flex; flex-direction: column; gap: 1.25rem">
+        <div class="card" style="padding: 1.5rem; background: var(--bg-card)">
+          <h3 style="font-size: 1.125rem; font-weight: 800; color: var(--text-main); margin-bottom: 1rem">
+            📊 核心维度实测拆解
+          </h3>
+
+          <div style="display: flex; flex-direction: column; gap: 0.875rem">
+            {scoreItems.map(s => (
+              <div>
+                <div style="display: flex; justify-content: space-between; font-size: 0.8125rem; margin-bottom: 0.25rem">
+                  <span style="color: var(--text-muted); font-weight: 600">{s.label}</span>
+                  <span style="color: #10b981; font-weight: 800">{s.score} / 10</span>
+                </div>
+                <div style="height: 0.5rem; background: var(--bg-secondary); border-radius: 9999px; overflow: hidden">
+                  <div style={`width: ${s.score * 10}%; height: 100%; background: linear-gradient(90deg, #10b981, #06b6d4); border-radius: 9999px`}></div>
+                </div>
+              </div>
+            ))}
+          </div>
+
+          <div style="margin-top: 1.5rem; padding-top: 1.25rem; border-top: 1px solid var(--border-color); text-align: center">
+            <span style="font-size: 0.75rem; color: var(--text-sub); display: block; margin-bottom: 0.5rem">支持支付宝 / 微信 / USDT(TRC20)</span>
+            <span class="badge badge-amber" style="margin-bottom: 0.75rem; display: inline-block">新用户 9 折码：sogo10000</span>
+            {brand.url !== '#' ? (
+              <a href={brand.url} target="_blank" rel="noopener" class="btn btn-primary" style="display: block; width: 100%; text-align: center; padding: 0.75rem; font-size: 0.9375rem; background: linear-gradient(135deg, #10b981, #06b6d4)">
+                🚀 立即注册 SOGO云
+              </a>
+            ) : (
+              <a href="/compare/" class="btn btn-secondary" style="display: block; width: 100%; text-align: center; padding: 0.75rem; font-size: 0.875rem">
+                查看全站横向对比表 →
+              </a>
+            )}
+          </div>
+        </div>
+
+        <div class="card" style="padding: 1.25rem; border-top: 3px solid #10b981">
+          <h3 style="font-size: 0.875rem; font-weight: 800; color: var(--text-main); margin-bottom: 0.75rem; border-bottom: 1px solid var(--border-color); padding-bottom: 0.5rem">
+            ⚖️ 推荐对比机场
+          </h3>
+          <div style="display: flex; flex-direction: column; gap: 0.75rem">
+            <a href="/brands/yuntu/" style="display: flex; align-items: center; justify-content: space-between; text-decoration: none" class="card-hover">
+              <div>
+                <span style="font-size: 0.875rem; font-weight: 700; color: var(--text-main)">云图机场 (榜首)</span>
+                <span style="display: block; font-size: 0.7rem; color: var(--text-sub)">金融级 IEPL 专线 · 全解锁</span>
+              </div>
+              <span class="badge badge-amber">¥25起</span>
+            </a>
+            <a href="/brands/shunyun/" style="display: flex; align-items: center; justify-content: space-between; text-decoration: none" class="card-hover">
+              <div>
+                <span style="font-size: 0.875rem; font-weight: 700; color: var(--text-main)">瞬云机场 (次推)</span>
+                <span style="display: block; font-size: 0.7rem; color: var(--text-sub)">ANYCAST 高速 · 4K 大带宽</span>
+              </div>
+              <span class="badge badge-cyan">¥20起</span>
+            </a>
+            <a href="/brands/guangnianti/" style="display: flex; align-items: center; justify-content: space-between; text-decoration: none" class="card-hover">
+              <div>
+                <span style="font-size: 0.875rem; font-weight: 700; color: var(--text-main)">光年梯机场 (推荐)</span>
+                <span style="display: block; font-size: 0.7rem; color: var(--text-sub)">全 IPLC 专线 · ¥89/年神车</span>
+              </div>
+              <span class="badge badge-brand">¥18起</span>
+            </a>
+          </div>
+          <a href="/compare/" class="btn btn-secondary" style="width: 100%; margin-top: 0.875rem; justify-content: center; font-size: 0.8125rem">
+            横向参数对比表 →
+          </a>
+        </div>
+
+        <div class="card" style="padding: 1.25rem">
+          <h3 style="font-size: 0.875rem; font-weight: 800; color: var(--text-main); margin-bottom: 0.75rem; border-bottom: 1px solid var(--border-color); padding-bottom: 0.5rem">
+            📌 热门相关文章教程
+          </h3>
+          <ul style="list-style: none; display: flex; flex-direction: column; gap: 0.75rem; font-size: 0.8125rem">
+            {articles.slice(0, 4).map(item => (
+              <li>
+                <a href={`/blog/${item.slug}/`} style="color: var(--text-main); font-weight: 600; text-decoration: none; transition: color 0.2s" onmouseover="this.style.color='var(--brand-primary)'" onmouseout="this.style.color='var(--text-main)'">
+                  📄 {item.title}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <div class="card" style="padding: 1.25rem; background: linear-gradient(135deg, rgba(16, 185, 129, 0.15), rgba(6, 182, 212, 0.15)); text-align: center">
+          <p style="font-size: 0.875rem; font-weight: 700; color: var(--text-main)">订阅 TG 频道获取最新动态</p>
+          <p style="font-size: 0.75rem; color: var(--text-sub); margin-top: 0.25rem">跑路预警雷达与限时优惠码及时推送</p>
+          <a href="https://t.me/rumors6688" target="_blank" rel="noopener noreferrer" class="btn btn-primary" style="width: 100%; margin-top: 1rem; justify-content: center; font-size: 0.8125rem">
+            📢 订阅 TG 频道 (@rumors6688)
+          </a>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <Footer slot="footer" />
+</BaseLayout>

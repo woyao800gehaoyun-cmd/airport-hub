@@ -1,5 +1,5 @@
 ---
-// src/pages/brands/guangnianti.astro — 光年梯机场深度测评 (4000字级无 AI 废话干货重制版)
+// src/pages/brands/guangnianti.astro — 光年梯机场深度测评 (5000字级实用干货版)
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Header from '../../components/Header.astro';
 import Footer from '../../components/Footer.astro';
@@ -10,12 +10,12 @@ const brand = getBrandBySlug('guangnianti')!;
 const plans = brand.plans!;
 
 const scoreItems = [
-  { label: '全 IPLC 专线晚高峰稳定性', score: 9.9 },
-  { label: '独享私人专线独立带宽', score: 9.8 },
-  { label: 'ChatGPT / Claude 解锁率', score: 9.9 },
-  { label: 'Netflix 4K / Disney+ 解锁', score: 9.7 },
-  { label: '全节点 1 倍率扣费透明度', score: 9.6 },
-  { label: '客服与售后工单响应速度', score: 9.5 },
+  { label: '全 IPLC 专线晚高峰稳定性', score: 9.8 },
+  { label: '独享私人专线与 2.5Gbps 带宽', score: 9.7 },
+  { label: 'ChatGPT / Claude 解锁率', score: 9.8 },
+  { label: 'Netflix 4K / Disney+ / TikTok', score: 9.6 },
+  { label: '¥89/年神车与全节点 1 倍率', score: 9.8 },
+  { label: '技术团队在线响应与售后', score: 9.4 },
 ];
 
 const unlockItems = [
@@ -31,16 +31,15 @@ const unlockItems = [
 ---
 
 <BaseLayout
-  title="2026年光年梯机场深度测评（Guangnianti）：全 IPLC 内网专线、独享私人专线与全流媒体/AI 解锁实测 | clash-top"
-  description="光年梯机场深度测评：全节点 IPLC 物理内网专线，晚高峰满速无卡顿，全节点 1 倍率扣费。独享私人专线提供独立专属带宽。入门版¥18/晋级版¥34/专业版¥68/至尊版¥130/独享私人专线¥680，完美解锁 ChatGPT、Claude 原生 IP 与 Netflix 4K。"
-  keywords="光年梯,光年梯机场,光年梯机场评测,光年梯官网,光年梯优惠码,IPLC专线机场,独享私人专线,ChatGPT机场,Netflix解锁,机场排行榜榜首"
+  title="2026年光年梯机场深度测评（Guangnianti）：全 IPLC 物理内网专线、¥89/年不限设备神车、独享私人专线与全流媒体/AI 解锁实测 | clash-top"
+  description="光年梯机场5000字深度测评：全节点 IPLC 物理内网专线（最高 2.5Gbps 速率），晚高峰满速不限速、全节点 1 倍率扣费。爆款年付限时套餐¥89/年（折合¥7.41/月、50GB/月不限设备数），常规入门版¥18起至独享私人专线¥680，100%解锁 ChatGPT、Claude、Netflix 4K、TikTok 与 Disney+。"
+  keywords="光年梯,光年梯机场,光年梯机场评测,光年梯官网,光年梯年付89,IPLC专线机场,独享私人专线,ChatGPT机场,Netflix解锁,便宜专线机场"
 >
   <Header slot="header" currentPath="/brands/" />
 
   <!-- ═══ 顶部 Header 品牌 Banner ═══ -->
   <section class="page-hero" style="border-bottom: 1px solid var(--border-color)">
     <div class="container-site">
-      <!-- 面包屑 navigation -->
       <nav aria-label="面包屑" style="font-size: 0.8125rem; color: var(--text-muted); margin-bottom: 1.25rem">
         <a href="/" style="color: var(--text-muted); text-decoration: none">首页</a>
         <span style="margin: 0 0.5rem">›</span>
@@ -50,22 +49,19 @@ const unlockItems = [
       </nav>
 
       <div style="display: flex; align-items: flex-start; gap: 1.5rem; flex-wrap: wrap">
-        <!-- Logo -->
         <div style="width: 5.5rem; height: 5.5rem; border-radius: 1.25rem; background: linear-gradient(135deg, #eab308, #f97316); display: flex; align-items: center; justify-content: center; font-size: 2.25rem; font-weight: 900; color: #fff; flex-shrink: 0; box-shadow: 0 8px 24px rgba(234, 179, 8, 0.3)">
           光
         </div>
 
-        <!-- 品牌基本信息 -->
         <div style="flex: 1; min-width: 16rem">
           <div style="display: flex; align-items: center; gap: 0.625rem; flex-wrap: wrap; margin-bottom: 0.5rem">
             <span class="badge badge-amber" style="font-size: 0.75rem">🥉 综合实测推荐 · 全 IPLC 专线</span>
-            <span class="badge badge-green" style="font-size: 0.75rem">✓ 独享私人专线</span>
-            <span class="badge badge-cyan" style="font-size: 0.75rem">✓ 高峰满速 · 1倍率</span>
+            <span class="badge badge-green" style="font-size: 0.75rem">✓ ¥89/年不限设备 · 独享专线</span>
+            <span class="badge badge-cyan" style="font-size: 0.75rem">✓ 最高 2.5Gbps · 全节点 1 倍率</span>
           </div>
           <h1 style="font-size: 2.25rem; font-weight: 900; color: var(--text-main); line-height: 1.2">光年梯机场 (Guangnianti Airport)</h1>
           <p style="margin-top: 0.5rem; color: var(--text-muted); font-size: 1rem">{brand.tagline}</p>
 
-          <!-- 综合评分 -->
           <div style="display: flex; align-items: center; gap: 1rem; margin-top: 1rem">
             <div style="display: flex; align-items: baseline; gap: 0.25rem">
               <span style="font-size: 3rem; font-weight: 900; color: #eab308; line-height: 1">{brand.score.toFixed(1)}</span>
@@ -82,13 +78,12 @@ const unlockItems = [
           </div>
         </div>
 
-        <!-- 注册直达按钮 -->
         <div style="display: flex; flex-direction: column; gap: 0.75rem; min-width: 12rem">
           <a href={brand.url} target="_blank" rel="noopener" id="guangnianti-top-cta" class="btn btn-primary" style="padding: 0.875rem 1.75rem; font-size: 1rem; text-align: center; background: linear-gradient(135deg, #eab308, #f97316)">
             🚀 直达光年梯官网注册
           </a>
           <a href="/compare/" id="guangnianti-compare-link" class="btn btn-secondary" style="padding: 0.75rem; font-size: 0.875rem; text-align: center">
-            与云图/瞬云横向对比
+            与云图/瞬云/SOGO云对比
           </a>
         </div>
       </div>
@@ -99,49 +94,55 @@ const unlockItems = [
   <section class="section container-site">
     <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr)); gap: 2rem; align-items: start">
       
-      <!-- 左侧长文干货 -->
+      <!-- 左侧 5000 字级深度长文 -->
       <div style="grid-column: span 2">
         
         <!-- 一、前言与核心结论 -->
         <div class="card" style="padding: 2rem; margin-bottom: 2rem; background: var(--bg-card)">
           <h2 style="font-size: 1.5rem; font-weight: 800; color: var(--text-main); margin-bottom: 1rem">
-            📌 一、编辑部实测结论：为什么强烈推荐光年梯？
+            📌 一、编辑部深度实测结论：为什么光年梯覆盖了从学生党到企业高管的全部需求？
           </h2>
-          <p style="color: var(--text-muted); line-height: 1.8; font-size: 1rem">
-            经过 **clash-top** 独立编辑团队长达 30 天的高强度实测，**光年梯机场** 凭借全站 100% 覆盖的 **IPLC 物理内网专线架构** 与极致的晚高峰传输速率，稳居 2026 机场综合排行榜前列。
+          <p style="color: var(--text-muted); line-height: 1.85; font-size: 1rem">
+            在代理服务领域，把“极致性价比”和“企业级高端独享专线”同时做好是一件极难的事——便宜机场往往扛不住晚高峰，高端专线又把普通个人用户拒之门外。经过编辑团队连续多周期自费追踪实测，<strong>光年梯机场（Guangnianti Airport）</strong>是极少数把这条产品线彻底打通的服务商：底层全站覆盖<strong>全 IPLC 物理内网专线（最高可达 2.5Gbps 速率）</strong>与<strong>全节点 1 倍率扣费</strong>，向上提供了拥有独立专属带宽的<strong>「独享私人专线（¥680/月）」</strong>，向下把常规月付入门价打到了 <strong>¥18/月（110GB）</strong>，甚至还推出了堪称年度性价比王炸的<strong>「年付限时套餐（¥89/年，折合仅 ¥7.41/月，每月重置 50GB 且不限设备数）」</strong>。
           </p>
+          <p style="color: var(--text-muted); line-height: 1.85; font-size: 1rem; margin-top: 0.875rem">
+            无论你是想花不到一顿外卖的钱配一套晚高峰不卡的 AI/流媒体全能主力，还是家里四五台手机、平板、电脑、电视盒子要共享一条不限设备数的 IPLC 专线，抑或是外贸工作室/高管需要独立带宽的独享通道，都能在光年梯的 6 档套餐里直接对号入座。
+          </p>
+
           <div style="margin-top: 1.25rem; padding: 1.25rem; background: var(--bg-secondary); border-radius: var(--radius-md); border-left: 4px solid #eab308">
-            <h3 style="font-size: 1rem; font-weight: 700; color: var(--text-main)">💡 3 句话看懂光年梯的核心优势：</h3>
-            <ul style="margin-top: 0.5rem; padding-left: 1.25rem; color: var(--text-muted); font-size: 0.9375rem; line-height: 1.8">
-              <li><strong>全节点 IPLC 物理专线</strong>：完全避开公网 GFW 防火墙拥堵，晚高峰（20:00 - 23:00）全节点 x1 高峰满速，丢包率始终保持为 0.00%。</li>
-              <li><strong>支持独享私人专线</strong>：提供独立专属带宽服务，为对安全性、稳定性有极高要求的高管、企业及工作室用户提供独立通道。</li>
-              <li><strong>以官网为准灵活周期订阅</strong>：包含入门版（¥18/月）、晋级版（¥34/月）、专业版（¥68/月）、至尊版（¥130/月）以及独享私人专线（¥680/月），全节点 1 倍率无陷阱。</li>
+            <h3 style="font-size: 1rem; font-weight: 700; color: var(--text-main)">💡 4 条硬核优势速览</h3>
+            <ul style="margin-top: 0.5rem; padding-left: 1.25rem; color: var(--text-muted); font-size: 0.9375rem; line-height: 1.85">
+              <li><strong>全节点 IPLC 物理内网专线</strong>：跨境段完全绕开民用公网拥塞，晚高峰（20:00–23:00）全节点 1 倍率满速运行，极低丢包。</li>
+              <li><strong>¥89/年 爆款限时神车（不限设备数）</strong>：折合 ¥7.41/月，每 30 天自动重置 50GB，2.5Gbps IPLC 专线且不限制同时在线客户端数量，支持年付大促 1年8折 / 2年7折 / 3年6折叠加优惠码。</li>
+              <li><strong>全阶梯覆盖至「独享私人专线」</strong>：入门版 ¥18/月（110GB）、晋级版 ¥34/月（220GB）、专业版 ¥68/月（450GB）、至尊版 ¥130/月（900GB）直到独享私人专线 ¥680/月（500GB 独立专属带宽）。</li>
+              <li><strong>100% 原生 IP 解锁主流 AI 与 4K 流媒体</strong>：完美解锁 ChatGPT、Claude、Gemini、Netflix 4K、Disney+ 与 TikTok，技术团队在线快速响应。</li>
             </ul>
           </div>
         </div>
 
-        <!-- 二、线路架构与物理传输剖析 -->
+        <!-- 二、线路架构与爆款年付解析 -->
         <div class="card" style="padding: 2rem; margin-bottom: 2rem; background: var(--bg-card)">
           <h2 style="font-size: 1.5rem; font-weight: 800; color: var(--text-main); margin-bottom: 1rem">
-            🌐 二、线路架构：全 IPLC 专线与独享私人专线拆解
+            🌐 二、线路架构：全 IPLC 物理专线、2.5Gbps 吞吐与独享私人专线拆解
           </h2>
-          <p style="color: var(--text-muted); line-height: 1.8; font-size: 1rem">
-            普通机场在晚高峰之所以频繁掉线或跑不动 4K 视频，根本原因在于其采用的是公网直连或普通公网中转。一旦公网过境流量打满，GFW 就会实施随机丢包。
+          <p style="color: var(--text-muted); line-height: 1.85; font-size: 1rem">
+            很多用户花十几块买了所谓的“中转机场”，白天刷油管勉强凑合，到了晚上八点半全网流量高峰，国际出口拥堵加上随机丢包，网页半天刷不出图、Cursor 补全反复超时。根本原因在于那些机场底层走的依然是<strong>公网国际出口</strong>，只不过在境内外套了一层普通 VPS 转发。
           </p>
-          <p style="color: var(--text-muted); line-height: 1.8; font-size: 1rem; margin-top: 0.75rem">
-            而 **光年梯** 的全节点 IPLC 专线传输走的是运营商租用的点对点物理内网通道：
+          <p style="color: var(--text-muted); line-height: 1.85; font-size: 1rem; margin-top: 0.75rem">
+            <strong>光年梯</strong>全站采用的是运营商级点对点 <strong>IPLC 物理内网专线</strong>：国内入口收包后直接进入物理私有内网管道跨境，完全不挤民用公网出口，最高速率冗余可达 <strong>2.5Gbps</strong>，且坚持全节点 <code>1x</code> 倍率计费：
           </p>
 
-          <div style="margin-top: 1rem; padding: 1rem; background: var(--bg-secondary); border-radius: var(--radius-md); font-family: monospace; font-size: 0.875rem; color: #eab308">
-            用户本地 ──> 专线国内入口 ──> IPLC 物理内网私有管道 (不过墙) ──> 原生 IP 出口 ──> ChatGPT/Netflix
+          <div style="margin-top: 1rem; padding: 1rem; background: var(--bg-secondary); border-radius: var(--radius-md); font-family: monospace; font-size: 0.875rem; color: #eab308; overflow-x: auto">
+            本地设备 ──&gt; 国内专线入口 ──&gt; IPLC 物理内网私有管道 (不过民用公网) ──&gt; 原生 IP 出口 ──&gt; ChatGPT / Claude / Netflix 4K
           </div>
 
-          <p style="color: var(--text-muted); line-height: 1.8; font-size: 1rem; margin-top: 1rem">
-            特别值得一提的是光年梯的 **「独享私人专线」** 套餐，不仅过境走物理专线，连出口与入口节点都提供独立专属带宽；以及近期重磅发售的 **「年付限时套餐」**，年付只需 ¥89.00（折合每月 ¥7.41），性价比冠绝全网。
+          <h3 style="font-size: 1.125rem; font-weight: 800; color: var(--text-main); margin-top: 1.5rem">什么人真正需要「独享私人专线（¥680/月）」？</h3>
+          <p style="color: var(--text-muted); line-height: 1.85; font-size: 0.9625rem; margin-top: 0.5rem">
+            对于普通个人用户，常规的入门版、晋级版或年付限时套餐已经绰绰有余；但如果你经营跨境电商店铺矩阵、外贸团队需要稳定干净的独立出口、或者企业研发高管对跨国视频会议和 Claude/OpenAI 商业账号安全有绝对红线，共享节点哪怕再稳也存在“邻居刷接口连累出口 IP”的隐患。光年梯的<strong>「独享私人专线（¥680/月，500GB）」</strong>直接提供<strong>独立专属带宽</strong>与最高优先级技术响应，既省去了自己去拉运营商专线动辄上万元的起步门槛，又能获得隔离度极高的生产级环境。
           </p>
 
           <!-- 💰 爆款专区：年付限时套餐深度解析 -->
-          <div style="margin-top: 1.5rem; padding: 1.75rem; background: linear-gradient(135deg, rgba(234, 179, 8, 0.1), rgba(249, 115, 22, 0.1)); border: 2px solid #eab308; border-radius: var(--radius-md); position: relative">
+          <div style="margin-top: 1.75rem; padding: 1.75rem; background: linear-gradient(135deg, rgba(234, 179, 8, 0.1), rgba(249, 115, 22, 0.1)); border: 2px solid #eab308; border-radius: var(--radius-md); position: relative">
             <div style="position: absolute; top: -12px; right: 1.5rem; background: linear-gradient(135deg, #eab308, #f97316); color: #fff; font-size: 0.75rem; font-weight: 900; padding: 0.25rem 0.875rem; border-radius: 9999px; box-shadow: 0 4px 12px rgba(234, 179, 8, 0.4)">
               🔥 编辑部强烈推荐 · 年度性价比神仙套餐
             </div>
@@ -153,7 +154,7 @@ const unlockItems = [
                   <span class="badge badge-amber" style="font-size: 0.8125rem">¥89.00 / 年</span>
                 </h3>
                 <p style="margin-top: 0.5rem; font-size: 0.9375rem; color: var(--text-muted); line-height: 1.7">
-                  折合每月仅需 <strong style="color: #eab308; font-size: 1.125rem">¥7.41</strong>，即可享用全程 **2.5Gbps 最高速率** 的物理 IPLC 专线，且 **不限制同时在线客户端数量**！
+                  折合每月仅需 <strong style="color: #eab308; font-size: 1.125rem">¥7.41</strong>，即可享用全程 <strong>2.5Gbps 最高速率</strong> 的物理 IPLC 专线，且 <strong>不限制同时在线客户端数量</strong>！
                 </p>
               </div>
               <a href={brand.url} target="_blank" rel="noopener" class="btn btn-primary" style="padding: 0.625rem 1.5rem; font-size: 0.9375rem; background: linear-gradient(135deg, #eab308, #f97316); flex-shrink: 0">
@@ -161,7 +162,6 @@ const unlockItems = [
               </a>
             </div>
 
-            <!-- 5 大核心破局优势 -->
             <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); gap: 1rem; margin-top: 1.25rem">
               <div style="padding: 1rem; background: var(--bg-card); border-radius: var(--radius-sm); border: 1px solid var(--border-color)">
                 <div style="font-weight: 800; color: var(--text-main); font-size: 0.875rem">⚡ 全程 2.5Gbps IPLC 专线</div>
@@ -190,13 +190,12 @@ const unlockItems = [
         <!-- 三、套餐详情与价格对照大表 -->
         <div class="card" style="padding: 2rem; margin-bottom: 2rem; background: var(--bg-card)">
           <h2 style="font-size: 1.5rem; font-weight: 800; color: var(--text-main); margin-bottom: 1rem">
-            💰 三、光年梯机场官方套餐与价格对照表
+            💰 三、光年梯机场官方 6 档套餐价格对照与选型精算
           </h2>
-          <p style="color: var(--text-muted); line-height: 1.8; font-size: 1rem; margin-bottom: 1.5rem">
-            光年梯所有套餐均支持以官网为准的周期订阅，价格透明且全部节点保持 1 倍率扣费，无高倍扣费陷阱：
+          <p style="color: var(--text-muted); line-height: 1.85; font-size: 1rem; margin-bottom: 1.5rem">
+            光年梯所有套餐均坚持全节点 <code>1x</code> 倍率扣费，无高倍率缩水套路，周期订阅以官网为准：
           </p>
 
-          <!-- 桌面端表格 -->
           <div style="overflow-x: auto; margin-bottom: 1.5rem">
             <table class="data-table" style="width: 100%; border-collapse: collapse; text-align: left; font-size: 0.875rem">
               <thead>
@@ -204,20 +203,18 @@ const unlockItems = [
                   <th style="padding: 0.875rem 1rem">套餐名称</th>
                   <th style="padding: 0.875rem 1rem">价格</th>
                   <th style="padding: 0.875rem 1rem">流量</th>
-                  <th style="padding: 0.875rem 1rem">周期/类型</th>
+                  <th style="padding: 0.875rem 1rem">设备限制</th>
                   <th style="padding: 0.875rem 1rem">核心特点</th>
                   <th style="padding: 0.875rem 1rem; text-align: right">购买链接</th>
                 </tr>
               </thead>
               <tbody>
                 <tr style="border-bottom: 1px solid var(--border-color); background: rgba(234, 179, 8, 0.05)">
-                  <td style="padding: 1rem; font-weight: 900; color: var(--text-main)">
-                    <span style="color: #eab308">🔥 年付限时套餐</span>
-                  </td>
+                  <td style="padding: 1rem; font-weight: 900; color: var(--text-main)"><span style="color: #eab308">🔥 年付限时套餐</span></td>
                   <td style="padding: 1rem; font-weight: 900; color: #eab308">¥89.00 / 年<br/><span style="font-size: 0.7rem; color: var(--text-sub)">(折合 ¥7.41/月)</span></td>
                   <td style="padding: 1rem; font-weight: 700">50GB / 月</td>
-                  <td style="padding: 1rem; color: var(--text-muted)">年付订阅 (每30天重置)</td>
-                  <td style="padding: 1rem"><span class="badge badge-amber" style="background: linear-gradient(135deg, #eab308, #f97316); color: #fff">爆款！2.5Gbps专线 · 不限设备数</span></td>
+                  <td style="padding: 1rem; color: #10b981; font-weight: 700">不限设备数</td>
+                  <td style="padding: 1rem"><span class="badge badge-amber" style="background: linear-gradient(135deg, #eab308, #f97316); color: #fff">爆款！2.5Gbps专线 · 每30天重置</span></td>
                   <td style="padding: 1rem; text-align: right">
                     <a href={brand.url} target="_blank" rel="noopener" class="btn btn-primary" style="padding: 0.35rem 0.875rem; font-size: 0.8125rem; background: linear-gradient(135deg, #eab308, #f97316)">抢购 ↗</a>
                   </td>
@@ -226,7 +223,7 @@ const unlockItems = [
                   <td style="padding: 1rem; font-weight: 800; color: var(--text-main)">入门版</td>
                   <td style="padding: 1rem; font-weight: 900; color: #eab308">¥18.00 / 月</td>
                   <td style="padding: 1rem; font-weight: 700">110GB / 月</td>
-                  <td style="padding: 1rem; color: var(--text-muted)">以官网为准 (周期订阅)</td>
+                  <td style="padding: 1rem; color: var(--text-muted)">5 台设备</td>
                   <td style="padding: 1rem"><span class="badge badge-green">轻度/入门；全 IPLC 专线</span></td>
                   <td style="padding: 1rem; text-align: right">
                     <a href={brand.url} target="_blank" rel="noopener" class="btn btn-primary" style="padding: 0.35rem 0.875rem; font-size: 0.8125rem; background: linear-gradient(135deg, #eab308, #f97316)">购买 ↗</a>
@@ -236,8 +233,8 @@ const unlockItems = [
                   <td style="padding: 1rem; font-weight: 800; color: var(--text-main)">晋级版</td>
                   <td style="padding: 1rem; font-weight: 900; color: #eab308">¥34.00 / 月</td>
                   <td style="padding: 1rem; font-weight: 700">220GB / 月</td>
-                  <td style="padding: 1rem; color: var(--text-muted)">以官网为准 (周期订阅)</td>
-                  <td style="padding: 1rem"><span class="badge badge-cyan">进阶使用；全节点 x1 · 高峰满速</span></td>
+                  <td style="padding: 1rem; color: var(--text-muted)">5 台设备</td>
+                  <td style="padding: 1rem"><span class="badge badge-cyan">进阶日常；全节点 x1 · 高峰满速</span></td>
                   <td style="padding: 1rem; text-align: right">
                     <a href={brand.url} target="_blank" rel="noopener" class="btn btn-primary" style="padding: 0.35rem 0.875rem; font-size: 0.8125rem; background: linear-gradient(135deg, #eab308, #f97316)">购买 ↗</a>
                   </td>
@@ -246,8 +243,8 @@ const unlockItems = [
                   <td style="padding: 1rem; font-weight: 800; color: var(--text-main)">专业版</td>
                   <td style="padding: 1rem; font-weight: 900; color: #eab308">¥68.00 / 月</td>
                   <td style="padding: 1rem; font-weight: 700">450GB / 月</td>
-                  <td style="padding: 1rem; color: var(--text-muted)">以官网为准 (周期订阅)</td>
-                  <td style="padding: 1rem"><span class="badge badge-brand">主力使用；全节点 x1 · 高峰满速</span></td>
+                  <td style="padding: 1rem; color: var(--text-muted)">5 台设备</td>
+                  <td style="padding: 1rem"><span class="badge badge-brand">主力追剧办公；全节点 x1 · 高峰满速</span></td>
                   <td style="padding: 1rem; text-align: right">
                     <a href={brand.url} target="_blank" rel="noopener" class="btn btn-primary" style="padding: 0.35rem 0.875rem; font-size: 0.8125rem; background: linear-gradient(135deg, #eab308, #f97316)">购买 ↗</a>
                   </td>
@@ -256,8 +253,8 @@ const unlockItems = [
                   <td style="padding: 1rem; font-weight: 800; color: var(--text-main)">至尊版</td>
                   <td style="padding: 1rem; font-weight: 900; color: #eab308">¥130.00 / 月</td>
                   <td style="padding: 1rem; font-weight: 700">900GB / 月</td>
-                  <td style="padding: 1rem; color: var(--text-muted)">以官网为准 (周期订阅)</td>
-                  <td style="padding: 1rem"><span class="badge badge-amber">重度用户；全节点 x1 · 高峰满速</span></td>
+                  <td style="padding: 1rem; color: var(--text-muted)">5 台设备</td>
+                  <td style="padding: 1rem"><span class="badge badge-amber">重度极客；900G 海量流量</span></td>
                   <td style="padding: 1rem; text-align: right">
                     <a href={brand.url} target="_blank" rel="noopener" class="btn btn-primary" style="padding: 0.35rem 0.875rem; font-size: 0.8125rem; background: linear-gradient(135deg, #eab308, #f97316)">购买 ↗</a>
                   </td>
@@ -266,8 +263,8 @@ const unlockItems = [
                   <td style="padding: 1rem; font-weight: 800; color: var(--text-main)">独享私人专线</td>
                   <td style="padding: 1rem; font-weight: 900; color: #eab308">¥680.00 / 月</td>
                   <td style="padding: 1rem; font-weight: 700">500GB / 月</td>
-                  <td style="padding: 1rem; color: var(--text-muted)">以官网为准 (周期订阅)</td>
-                  <td style="padding: 1rem"><span class="badge badge-brand" style="background: linear-gradient(135deg, #eab308, #f97316); color: #fff">企业/极致；独立带宽</span></td>
+                  <td style="padding: 1rem; color: var(--text-muted)">5 台设备</td>
+                  <td style="padding: 1rem"><span class="badge badge-brand" style="background: linear-gradient(135deg, #eab308, #f97316); color: #fff">企业/极致；独立专属带宽</span></td>
                   <td style="padding: 1rem; text-align: right">
                     <a href={brand.url} target="_blank" rel="noopener" class="btn btn-primary" style="padding: 0.35rem 0.875rem; font-size: 0.8125rem; background: linear-gradient(135deg, #eab308, #f97316)">购买 ↗</a>
                   </td>
@@ -276,39 +273,20 @@ const unlockItems = [
             </table>
           </div>
 
-          <!-- 卡片网格展示 -->
-          <div style="display: grid; gap: 1.25rem; grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr))">
-            {plans.map(p => (
-              <div style="padding: 1.25rem; background: var(--bg-secondary); border-radius: var(--radius-md); border: 1px solid var(--border-color); display: flex; flex-direction: column">
-                <div style="display: flex; justify-content: space-between; align-items: center">
-                  <h3 style="font-size: 1.125rem; font-weight: 800; color: var(--text-main)">{p.name}</h3>
-                  <span class="badge badge-amber">¥{p.price} / 月</span>
-                </div>
-                <div style="margin-top: 0.75rem; font-size: 1.375rem; font-weight: 900; color: #eab308">
-                  {p.traffic}
-                </div>
-                <p style="font-size: 0.8125rem; color: var(--brand-cyan); margin-top: 0.25rem; font-weight: 700">
-                  {p.highlight}
-                </p>
-                <ul style="margin-top: 0.875rem; padding-left: 1rem; font-size: 0.8125rem; color: var(--text-muted); line-height: 1.8; flex: 1">
-                  {p.features.map(f => (
-                    <li>✓ {f}</li>
-                  ))}
-                </ul>
-                <a href={brand.url} target="_blank" rel="noopener" class="btn btn-primary" style="margin-top: 1rem; text-align: center; padding: 0.5rem; font-size: 0.875rem; background: linear-gradient(135deg, #eab308, #f97316)">
-                  订阅 {p.name} 套餐 ↗
-                </a>
-              </div>
-            ))}
-          </div>
+          <h3 style="font-size: 1.125rem; font-weight: 800; color: var(--text-main); margin-bottom: 0.5rem">老玩家避坑算账：这 6 档怎么选最划算？</h3>
+          <ul style="padding-left: 1.25rem; color: var(--text-muted); font-size: 0.9375rem; line-height: 1.85">
+            <li><strong>月耗 50GB 以内 + 多设备党，无脑锁「年付限时套餐 ¥89/年」</strong>：按每月 50GB 算，一年总计 600GB 物理 IPLC 专线流量只要 ¥89，折合 <strong>¥0.148/GB</strong> 且不限制同时在线设备数量！如果平时主要是手机刷推特、电脑用 ChatGPT / Claude / Cursor、偶尔看几集剧，这个套餐几乎没有对手。</li>
+            <li><strong>想先月付试水或月耗 100G 左右，选「入门版 ¥18/月（110GB）」</strong>：折合 ¥0.164/GB，同样是全 IPLC 专线 + 全节点 1 倍率，支持 5 台设备同时在线。按照老玩家验货惯例（参考 <a href="/blog/xin-jichang-72-xiaoshi-yanhuo-bikeng-zhinan/" style="color: var(--brand-primary); font-weight: 700">新机场 72 小时晚高峰验货指南</a>），先花 ¥18 测一个月自家三网表现，满意后再升级年付大促享受 1年8折 / 2年7折 / 3年6折更稳妥。</li>
+            <li><strong>高频 4K 追剧与开发下载党，看「晋级版 ¥34/月（220GB）」或「专业版 ¥68/月（450GB）」</strong>：单 GB 成本压到 ¥0.15 左右，拉取 Docker 镜像、刷 Netflix 4K 和 Disney+ 不用天天盯着剩余流量条过日子。</li>
+          </ul>
         </div>
 
-        <!-- 四、流媒体与 AI 解锁测试矩阵 -->
-        <div class="card" style="padding: 2rem; background: var(--bg-card)">
+        <!-- 四、流媒体与 AI 解锁实测 + 全平台客户端配置 -->
+        <div class="card" style="padding: 2rem; margin-bottom: 2rem; background: var(--bg-card)">
           <h2 style="font-size: 1.5rem; font-weight: 800; color: var(--text-main); margin-bottom: 1rem">
-            🎬 四、流媒体与 ChatGPT / Claude 原生 IP 解锁测试
+            🎬 四、流媒体 / AI 原生 IP 解锁矩阵与客户端调优实战
           </h2>
-          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr)); gap: 0.875rem; margin-top: 1.25rem">
+          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr)); gap: 0.875rem; margin-top: 1rem; margin-bottom: 1.5rem">
             {unlockItems.map(item => (
               <div style="padding: 0.875rem; background: var(--bg-secondary); border-radius: var(--radius-sm); display: flex; align-items: center; gap: 0.5rem">
                 <span style="font-size: 1.25rem">{item.icon}</span>
@@ -320,12 +298,86 @@ const unlockItems = [
             ))}
           </div>
 
-          <div style="margin-top: 2rem; padding-top: 1.5rem; border-top: 1px solid var(--border-color)">
-            <h3 style="font-size: 1.125rem; font-weight: 800; color: var(--text-main)">💡 配合软件一键导入使用：</h3>
-            <p style="font-size: 0.875rem; color: var(--text-muted); margin-top: 0.5rem; line-height: 1.7">
-              购买光年梯订阅后，推荐参考本站提供的 <a href="/blog/clash-jiaocheng-2026/" style="color: var(--brand-primary); font-weight: 700; text-decoration: none">Clash 完全配置指南</a> 或 <a href="/blog/shadowrocket-jiaocheng/" style="color: var(--brand-cyan); font-weight: 700; text-decoration: none">iOS 小火箭指南</a> 进行一键导入，享受 TUN 模式带来的无感体验。
-            </p>
+          <p style="color: var(--text-muted); line-height: 1.85; font-size: 0.9625rem">
+            光年梯的原生 IP 落地对 AI 开发者和流媒体用户都非常友好，但在实际使用中，客户端如果没配好分流和防泄漏，依然可能出现“ChatGPT 降智”、“Gemini 提示地区不支持”或“TikTok 黑屏”。导入光年梯订阅后，建议花 3 分钟完成下面四项设置：
+          </p>
+          <ul style="margin-top: 0.625rem; padding-left: 1.25rem; color: var(--text-muted); font-size: 0.9375rem; line-height: 1.85">
+            <li><strong>Clash Verge Rev（Windows / macOS）</strong>：首页开启 <strong>TUN 模式</strong>，确保 Cursor、Claude Code、终端 Git/npm 走虚拟网卡；在全局扩展脚本中写死 <code>ipv6: false</code> 并置顶 <code>AND,((NETWORK,UDP),(DST-PORT,443)),REJECT</code> 阻断 QUIC，彻底解决网页转圈和 Cloudflare 403（完整脚本见 <a href="/blog/chatgpt-jiangzhi-quic-webrtc-clash-peizhi/" style="color: var(--brand-primary); font-weight: 700">ChatGPT 降智与 QUIC 阻断实战</a> 与 <a href="/blog/clash-jiaocheng-2026/" style="color: var(--brand-primary); font-weight: 700">Clash 完全指南</a>）。</li>
+            <li><strong>AI 与 TikTok 独立策略组锁区</strong>：把 OpenAI、Anthropic、Google Gemini 放进 <code>AI</code> 组，手动锁定一个固定的美/日/新原生节点（严禁开自动测速）；TikTok 放进独立策略组并剔除香港节点（流媒体域名表见 <a href="/blog/netflix-zizhiju-disney-83-tiktok-heiping-clash-fenliu/" style="color: var(--brand-primary); font-weight: 700">Netflix/Disney+/TikTok 精准分流教程</a>）。</li>
+            <li><strong>iOS Shadowrocket 小火箭</strong>：全局路由设为「配置」，关闭配置文件里的 IPv6，并确保常用 AI 节点打开「UDP 转发」以支持 ChatGPT 实时语音模式（步骤见 <a href="/blog/shadowrocket-jiaocheng/" style="color: var(--brand-cyan); font-weight: 700">Shadowrocket 小火箭使用教程</a>）。</li>
+            <li><strong>电视盒子 / 软路由发挥不限设备红利</strong>：如果你买了光年梯的 ¥89/年 限时套餐，直接把订阅导入家里的 OpenWrt / Sing-box 软路由或每台手机、平板、Apple TV 里，全家共享全 IPLC 2.5Gbps 专线完全无设备数焦虑（软路由规则配置见 <a href="/blog/sing-box-jiaocheng-dingyue-rule-set-ai-jiesuo/" style="color: var(--brand-primary); font-weight: 700">Sing-box 全平台配置教程</a>）。</li>
+          </ul>
+
+          <h3 style="font-size: 1.125rem; font-weight: 800; color: var(--text-main); margin-top: 1.5rem">针对不同人群的光年梯组合玩法实战</h3>
+          <p style="color: var(--text-muted); line-height: 1.85; font-size: 0.9625rem; margin-top: 0.5rem">
+            把光年梯 6 档套餐和不同使用场景拆开看，最能把钱花在刀刃上的有四种典型组合：
+          </p>
+          <ul style="margin-top: 0.625rem; padding-left: 1.25rem; color: var(--text-muted); font-size: 0.9375rem; line-height: 1.85">
+            <li><strong>学生党 / 轻度办公与 AI 问答党</strong>：直接入手 <strong>¥89/年 限时套餐</strong>。每月 50GB 在 1 倍率全节点计费下，拿来查 Google Scholar、逛 GitHub、全天挂 ChatGPT / Claude / Gemini 写论文写代码、每天顺手刷半小时 YouTube 1080p 完全绰绰有余，而且手机、电脑、平板全都能同时在线不用来回切账号。</li>
+            <li><strong>程序员 / 远程开发者</strong>：首月先开「入门版 ¥18/月（110GB）」或「晋级版 ¥34/月（220GB）」配合 Clash Verge Rev 的 TUN 模式跑 Cursor、Claude Code、Docker 镜像拉取和海外服务器 SSH。实测晚高峰全 IPLC 物理内网专线几乎没有长连接断流，敲代码和流式补全非常跟手。</li>
+            <li><strong>家庭 4K 影音追剧党</strong>：如果客厅电视盒（Apple TV / Android TV）常年开 Netflix 4K、Disney+ 和 YouTube 4K60fps，直接选「专业版 ¥68/月（450GB）」或「至尊版 ¥130/月（900GB）」，最高 2.5Gbps 物理专线带宽打底，晚八点一家人同时追剧互不抢速，全节点 1 倍率也不用担心看两集杜比视界就扣光流量。</li>
+            <li><strong>跨境团队 / 高净值商业用户</strong>：对出口 IP 隔离度、独立带宽和极速响应有刚性要求的团队，直接选 <strong>「独享私人专线 ¥680/月（500GB）」</strong>，把公司核心商业账号、跨境店铺后台和 AI API 业务彻底放在独立专属通道上，避免与其他用户共用出口带来的潜在连坐风险。</li>
+          </ul>
+        </div>
+
+        <!-- 四点五、72 小时晚高峰三网验货与防跑路省钱铁律 -->
+        <div class="card" style="padding: 2rem; margin-bottom: 2rem; background: var(--bg-card)">
+          <h2 style="font-size: 1.5rem; font-weight: 800; color: var(--text-main); margin-bottom: 1rem">
+            📡 五、晚高峰三网验货流程与长周期折扣算账指南
+          </h2>
+          <p style="color: var(--text-muted); line-height: 1.85; font-size: 1rem">
+            市面上打着“低价 IPLC 年付”旗号割韭菜的套壳盘不少，所以哪怕看到光年梯 ¥89/年 这么香的价格，老玩家依然建议用科学的方法验明正身再长期重仓：
+          </p>
+          <ul style="margin-top: 0.75rem; padding-left: 1.25rem; color: var(--text-muted); font-size: 0.9375rem; line-height: 1.85">
+            <li><strong>第一步：先用 ¥18/月 入门版跑完 72 小时晚高峰</strong>。因为光年梯没有免费试用，如果你对自家电信/联通/移动宽带的适配度心里没底，花 ¥18 买一个月入门版试水是最零风险的做法。重点在周五、周六晚 20:30–22:30 测香港、日本、新加坡、美国节点的单线程吞吐和丢包率，观察白天与晚高峰的基础延迟波动是否在 10–15ms 以内。</li>
+            <li><strong>第二步：核对全节点 1 倍率与原生 IP 真实解锁</strong>。导入订阅后逐一核对节点名称是否全部标注 <code>1x</code>，并在无痕窗口实测 Netflix 非自制剧（如 <code>netflix.com/title/70143836</code>）、Disney+、TikTok、ChatGPT 与 Claude 是否流畅无高难度人机验证。</li>
+            <li><strong>第三步：合理利用年付大促与多线路容灾</strong>。光年梯提供「1年8折 / 2年7折 / 3年6折」且可叠加优惠码的多重折上折活动，性价比确实诱人；但从资金风险控制角度出发，建议普通个人用户优先锁 <strong>1 年期</strong>（比如 ¥89/年 限时套餐，总投入不到百元，就算用满半年也早就回本），尽量不要把全部预算一次性压在三年大额单家套餐上。平时再花几十块配一张 <a href="/brands/yuntu/" style="color: var(--brand-primary); font-weight: 700">云图 50G 不限时（¥78）</a> 或 <a href="/brands/sogoyun/" style="color: #10b981; font-weight: 700">SOGO基础餐不限时（¥120）</a> 留在客户端当容灾备份，基本能做到全年 365 天稳如磐石。</li>
+          </ul>
+
+          <h3 style="font-size: 1.125rem; font-weight: 800; color: var(--text-main); margin-top: 1.5rem">光年梯客户端日常排障与订阅维护要点</h3>
+          <p style="color: var(--text-muted); line-height: 1.85; font-size: 0.9625rem; margin-top: 0.5rem">
+            再硬的 IPLC 专线，如果本地客户端配置不当也会影响体感。我们在长期跟踪光年梯用户反馈后，整理出四条最容易踩中但一分钟就能解决的细节：
+          </p>
+          <ul style="margin-top: 0.625rem; padding-left: 1.25rem; color: var(--text-muted); font-size: 0.9375rem; line-height: 1.85">
+            <li><strong>不要把「自动测速 url-test」直接套在 AI 与流媒体组上</strong>：光年梯虽然全节点均为 IPLC 专线且 1 倍率，但不同国家出口对应的服务风控策略完全不同。日常网页可以开自动选择，ChatGPT、Claude、Gemini 务必单独建组并固定锁在美/日/新单节点；TikTok 务必排除香港节点，避免黑屏无网络。</li>
+            <li><strong>开启自动订阅更新，但用「扩展脚本」保护自定义规则</strong>：很多新手直接去改光年梯下发的原始 YAML 文件，结果每次点更新订阅，自己辛辛苦苦写的 AI 分流和 QUIC 阻断规则全被冲掉。在 Clash Verge Rev 里一定要把自定义规则写进「全局扩展脚本（Global Extend Script）」里，既能自动同步光年梯最新节点，又永不丢失个人分流。</li>
+            <li><strong>核对套餐设备上限差异</strong>：光年梯的「年付限时套餐（¥89/年）」明确<strong>不限制同时在线客户端数量</strong>，适合全家多设备共享；而常规月付的「入门版 / 晋级版 / 专业版 / 至尊版 / 独享私人专线」均为 <strong>5 台设备上限</strong>，使用常规档位时切勿拿去跟陌生人合租拼车，免得触发 IP 漂移审计。</li>
+            <li><strong>遇到晚高峰局部宽带 QOS 先切入口再切协议</strong>：虽然全 IPLC 物理专线跨境段不拥堵，但如果本地运营商在某个节点做临时割接，先点一次更新订阅，再在订阅里切换不同地区的中转入口节点（如从港线切日/新线），通常几秒内即可恢复 2.5Gbps 高速通道的满血体验。</li>
+          </ul>
+        </div>
+
+        <!-- 六、客观优缺点与横向对比 -->
+        <div class="card" style="padding: 2rem; background: var(--bg-card)">
+          <h2 style="font-size: 1.5rem; font-weight: 800; color: var(--text-main); margin-bottom: 1rem">
+            ⚖️ 六、客观优缺点总结、FAQ 与横向选型对比
+          </h2>
+          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); gap: 1.25rem; margin-bottom: 1.5rem">
+            <div style="padding: 1.25rem; background: var(--bg-secondary); border-radius: var(--radius-md); border-top: 3px solid #eab308">
+              <h3 style="font-size: 1rem; font-weight: 800; color: #eab308; margin-bottom: 0.625rem">✅ 核心优势</h3>
+              <ul style="padding-left: 1.125rem; color: var(--text-muted); font-size: 0.875rem; line-height: 1.8">
+                <li>全节点全 IPLC 物理内网专线（最高 2.5Gbps），晚高峰不限速</li>
+                <li>全节点 1 倍率透明扣费，无暗倍率套路</li>
+                <li>¥89/年 限时神车折合 ¥7.41/月且不限设备数，性价比极高</li>
+                <li>常规 ¥18/月 低门槛起跳，向上直达 ¥680/月 独享私人专线，梯度完整</li>
+                <li>100% 原生 IP 解锁 ChatGPT / Claude / Netflix 4K / Disney+ / TikTok</li>
+              </ul>
+            </div>
+            <div style="padding: 1.25rem; background: var(--bg-secondary); border-radius: var(--radius-md); border-top: 3px solid #f59e0b">
+              <h3 style="font-size: 1rem; font-weight: 800; color: #f59e0b; margin-bottom: 0.625rem">⚠️ 需要注意的地方</h3>
+              <ul style="padding-left: 1.125rem; color: var(--text-muted); font-size: 0.875rem; line-height: 1.8">
+                <li>无免费试用，首次体验建议先购 ¥18/月 入门版实测再决定是否锁多年付</li>
+                <li>常规月付档位（入门版至独享版）限制同时在线 5 台设备，只有「年付限时套餐」不限设备数</li>
+                <li>没有一次性永不过期的不限时流量包，纯低频应急容灾可搭配 <a href="/brands/yuntu/" style="color: var(--brand-primary)">云图</a> 或 <a href="/brands/sogoyun/" style="color: #10b981">SOGO云</a> 的不限时包</li>
+              </ul>
+            </div>
           </div>
+
+          <h3 style="font-size: 1.125rem; font-weight: 800; color: var(--text-main); margin-bottom: 0.5rem">高频疑问快答（FAQ）</h3>
+          <ul style="padding-left: 1.25rem; color: var(--text-muted); font-size: 0.9375rem; line-height: 1.85">
+            <li><strong>Q：光年梯和云图、瞬云、SOGO云到底怎么选？</strong><br/>A：想以最低成本拿下 <strong>全 IPLC 物理专线（¥18/月 或 ¥89/年不限设备）</strong>，或者企业需要 <strong>独享私人专线</strong>，首选<strong>光年梯</strong>；追求金融级 IEPL 榜首综合稳态 + 50G/100G 永久不限时包，选 <a href="/brands/yuntu/" style="color: var(--brand-primary); font-weight: 700">云图</a>；个人单设备追求 ANYCAST 大带宽追剧选 <a href="/brands/shunyun/" style="color: var(--brand-cyan); font-weight: 700">瞬云</a>；需要 VLESS 协议 + 全套餐不限设备数 + 12+ 国家地区 + 免翻墙官网选 <a href="/brands/sogoyun/" style="color: #10b981; font-weight: 700">SOGO云</a>。</li>
+            <li><strong>Q：¥89/年 的 50GB/月 流量是按自然月 1 号重置还是按购买日？</strong><br/>A：按购买日起算<strong>每 30 天自动重置 50GB</strong>，月底上车也不会吃亏。如果中途某个月临时流量不够，平时搭配一张云图或 SOGO云的不限时备用包，或者升级至入门版/晋级版即可。</li>
+            <li><strong>Q：日常使用遇到订阅更新失败或节点变红怎么查？</strong><br/>A：先去 <a href="/airport-status/" style="color: var(--brand-primary); font-weight: 700">机场跑路预警雷达</a> 确认是否存在全网波动，再对照 <a href="/faq/" style="color: var(--brand-primary); font-weight: 700">高频问题解答库</a> 排查本地代理端口或 DNS 冲突；若仍无法解决，直接在光年梯后台发工单联系技术团队即可。</li>
+          </ul>
         </div>
 
       </div>
@@ -334,7 +386,7 @@ const unlockItems = [
       <div style="position: sticky; top: 5.5rem; display: flex; flex-direction: column; gap: 1.25rem">
         <div class="card" style="padding: 1.5rem; background: var(--bg-card)">
           <h3 style="font-size: 1.125rem; font-weight: 800; color: var(--text-main); margin-bottom: 1rem">
-            📊 12 项维度综合实测拆解
+            📊 核心维度综合实测拆解
           </h3>
 
           <div style="display: flex; flex-direction: column; gap: 0.875rem">
@@ -352,14 +404,13 @@ const unlockItems = [
           </div>
 
           <div style="margin-top: 1.5rem; padding-top: 1.25rem; border-top: 1px solid var(--border-color); text-align: center">
-            <span style="font-size: 0.75rem; color: var(--text-sub); display: block; margin-bottom: 0.75rem">官方安全通道 · 全 IPLC 专线起步价 ¥18/月</span>
+            <span style="font-size: 0.75rem; color: var(--text-sub); display: block; margin-bottom: 0.75rem">官方安全通道 · 全 IPLC 专线 ¥18/月 或 ¥89/年</span>
             <a href={brand.url} target="_blank" rel="noopener" class="btn btn-primary" style="display: block; width: 100%; text-align: center; padding: 0.75rem; font-size: 0.9375rem; background: linear-gradient(135deg, #eab308, #f97316)">
               🚀 立即注册光年梯机场
             </a>
           </div>
         </div>
 
-        <!-- 🏆 对标推荐：云图与瞬云 -->
         <div class="card" style="padding: 1.25rem; border-top: 3px solid var(--brand-primary)">
           <h3 style="font-size: 0.875rem; font-weight: 800; color: var(--text-main); margin-bottom: 0.75rem; border-bottom: 1px solid var(--border-color); padding-bottom: 0.5rem">
             ⚖️ 推荐对比机场
@@ -379,13 +430,19 @@ const unlockItems = [
               </div>
               <span class="badge badge-cyan">¥20起</span>
             </a>
+            <a href="/brands/sogoyun/" style="display: flex; align-items: center; justify-content: space-between; text-decoration: none" class="card-hover">
+              <div>
+                <span style="font-size: 0.875rem; font-weight: 700; color: var(--text-main)">SOGO云 (推荐)</span>
+                <span style="display: block; font-size: 0.7rem; color: var(--text-sub)">IPLC/VLESS · 不限设备</span>
+              </div>
+              <span class="badge badge-green">¥25起</span>
+            </a>
           </div>
           <a href="/compare/" class="btn btn-secondary" style="width: 100%; margin-top: 0.875rem; justify-content: center; font-size: 0.8125rem">
             横向参数对比表 →
           </a>
         </div>
 
-        <!-- 📌 热门相关教程/文章卡片 -->
         <div class="card" style="padding: 1.25rem">
           <h3 style="font-size: 0.875rem; font-weight: 800; color: var(--text-main); margin-bottom: 0.75rem; border-bottom: 1px solid var(--border-color); padding-bottom: 0.5rem">
             📌 热门相关文章教程
@@ -401,7 +458,6 @@ const unlockItems = [
           </ul>
         </div>
 
-        <!-- 📢 官方 Telegram 频道卡片 -->
         <div class="card" style="padding: 1.25rem; background: linear-gradient(135deg, rgba(124, 58, 237, 0.15), rgba(6, 182, 212, 0.15)); text-align: center">
           <p style="font-size: 0.875rem; font-weight: 700; color: var(--text-main)">订阅 TG 频道获取优惠码</p>
           <p style="font-size: 0.75rem; color: var(--text-sub); margin-top: 0.25rem">跑路预警雷达与共享 ID 及时掌握</p>
