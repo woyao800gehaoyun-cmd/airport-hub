@@ -24,6 +24,77 @@ export const categories = [
 
 export const articles: Article[] = [
   {
+    slug: 'clash-verge-rev-tun-meiwang-fakeip-dns-extend-script',
+    title: 'Clash Verge Rev 开 TUN 模式没网、国内网站打不开与 DNS 泄漏？Fake-IP 原理、WSL2 冲突修复与全局扩展脚本实战',
+    excerpt: 'Clash Verge Rev 一开 TUN 模式就断网、淘宝微信加载卡顿，或者每次更新订阅自定义规则就全没了？这篇按老玩家日常排障顺序，讲透 Fake-IP 与 Redir-Host 底层区别、TUN 堆栈（mixed/system/gvisor）与 WSL2/Docker 网卡冲突修复、DNS 防泄漏参数，以及一份永久不丢的全局扩展脚本（Extend Script）写法。',
+    category: '使用教程',
+    categorySlug: 'tutorial',
+    tags: ['Clash Verge Rev', 'TUN模式没网', 'Fake-IP', 'DNS泄漏排查', '全局扩展脚本', 'Mihomo内核', 'WSL2代理冲突', '规则分流'],
+    publishDate: '2026-12-24',
+    updateDate: '2026-12-24',
+    readTime: 9,
+    content: `
+# Clash Verge Rev 开 TUN 模式没网、国内网站打不开与 DNS 泄漏？Fake-IP 原理、WSL2 冲突修复与全局扩展脚本实战
+
+用 **Clash Verge Rev**（Mihomo / Clash Meta 内核）的朋友，大概率都踩过下面这几个经典连环坑：明明节点测速绿油油，一打开 **TUN 模式** 整个电脑直接断网；或者国外网站能打开了，淘宝、企业微信、公司内网和 NAS 却转圈打不开；更烦的是好不容易花半小时改好规则，点一下“更新订阅”，机场下发的新配置直接把你的修改覆盖个精光。
+
+这些问题其实 90% 都不怪机场节点，而是 **TUN 虚拟网卡接管姿势、Fake-IP 缓存污染、本地多网卡路由抢夺，以及没有用全局扩展脚本做配置隔离**。下面直接按实操排障顺序逐一拆解，顺带给出一套我自己在 Windows 和 macOS 上稳跑一整年的 Mihomo 参数组合。
+
+## 一、一开 TUN 模式就断网？先查服务模式、堆栈与杀毒软件拦截
+
+不少人从老版 Clash for Windows 迁过来，习惯性在首页点亮 **TUN 模式（虚拟网卡模式）**，结果所有网页瞬间 \`ERR_CONNECTION_TIMED_OUT\`。先按这三步排查，基本三分钟就能定位：
+
+- **第一步：确认「服务模式（Service Mode）」已安装且亮绿灯**。在 Windows 和 macOS 上，TUN 模式需要系统管理员权限创建虚拟网卡（如 \`Meta\` 或 \`utun\`）。进到 Clash Verge Rev 左侧 **「设置」→「Clash 设置」→「服务模式」**，如果旁边不是绿色对勾，先点右侧管理按钮安装服务并重启客户端；实在装不上服务（部分精简版系统或公司电脑限制），就右键桌面图标「以管理员身份运行」Clash Verge Rev 再开 TUN。
+- **第二步：别死磕 \`system\` 堆栈，切到 \`mixed\` 或 \`gvisor\`**。TUN 的本质是把三层 IP 包转给内核处理，Mihomo 支持 \`system\`、\`gvisor\` 和 \`mixed\` 三种 \`stack\`。Windows 上如果你同时开着火绒、360、卡巴斯基或公司端点安全软件，\`system\` 堆栈的原始数据包极易被驱动防火墙丢弃，表现就是“开了 TUN 没网、关了 TUN 只开系统代理又正常”。在 TUN 设置里把堆栈改成 **\`mixed\`**（TCP 走 system、UDP 走 gvisor，兼顾性能和兼容性），如果还断网直接切 **\`gvisor\`** 兜底。
+- **第三步：排查「系统代理」与「TUN 模式」同时开启的死循环，以及多网卡抢路由**。开 TUN 时通常只需要留 TUN，不用非得同时挂着系统代理（除非个别浏览器插件强依赖 \`127.0.0.1:7897\`）；更重要的是检查网络适配器里有没有挂着 **校园网客户端、游戏加速器（UU/雷神）或企业 VPN**。这些软件同样会往系统路由表塞默认网关，和 Clash 的 \`0.0.0.0/1\` 路由撞车。跑游戏加速器前务必先关 Clash TUN，或者用进程规则放行。
+
+## 二、WSL2 / Docker / 虚拟机连不上网？四行配置解决网卡冲突
+
+写代码的玩家开着 TUN 模式跑 **WSL2、Docker Desktop 或 VMware** 时，经常遇到宿主机好好的，WSL2 里 \`curl\` 或 \`apt update\` 直接超时，或者连 Cursor / Claude Code 终端也跟着抽风（终端代理和虚拟网卡的基础配合逻辑见 [Cursor 与 Claude Code 终端代理配置指南](/blog/cursor-claude-code-clash-tun-daili-peizhi/)）。
+
+根源在于 Windows 给 WSL2 分了一个 \`172.16.0.0/12\` 网段的虚拟交换机（\`vEthernet (WSL)\`），Clash TUN 默认开启 \`auto-route: true\` 后，把发往虚拟机的回包也一并拐进了代理网卡。解决办法很直接：
+
+- **在 TUN 配置里显式排除内网与容器网段**：把 \`172.16.0.0/12\`、\`192.168.0.0/16\`、\`10.0.0.0/8\` 和 \`100.64.0.0/10\`（Tailscale/ZeroTier 组网网段）加进 \`route-exclude-address\`。这样宿主机去访问 Docker 容器、局域网 NAS 或公司内网时完全不经过 TUN 网卡，既不掉包也不会把内网 IP 误送进海外节点。
+- **WSL2 里的 Mirrored 模式省心用法**：Windows 11 22H2 以上版本可以直接在用户目录 \`.wslconfig\` 里加上 \`networkingMode=mirrored\` 和 \`autoProxy=true\`，让 WSL2 直接共享宿主机的环回地址和代理端口，不用每次开机再去抓宿主机动态变化的 IP。
+- **记得检查 \`strict-route\` 开关**：如果开启 \`strict-route: true\` 后导致部分局域网设备（比如打印机、路由器后台 \`192.168.1.1\`）打不开，把它改回 \`false\`，或者确认 \`auto-detect-interface: true\` 已开启，防止回环流量把主网卡冲挂。
+
+## 三、国内网站变慢、网银打不开与 DNS 泄漏：Fake-IP 到底该怎么调？
+
+为什么很多机场默认配置用着好好的，但某些国内 App 偶尔卡半天，或者在 \`ipleak.net\` 一测发现冒出一堆国内运营商 DNS 导致 **ChatGPT 降智、Gemini 报地区不可用、Netflix 变自制剧**？这里必须分清 \`Fake-IP\` 和 \`Redir-Host\` 的核心差异：
+
+- **日常主力首选 \`enhanced-mode: fake-ip\`**。当浏览器请求 \`chatgpt.com\` 时，Fake-IP 会立刻返回一个 \`198.18.x.x\` 的保留假 IP，浏览器连思考都不用直接把流量交给 Clash，再由远端节点去做真正域名解析——**从根源上杜绝本地 DNS 泄漏**，而且网页首包极快。唯一要注意的是：**千万别在 \`nameserver\` 里直接把海外域名交给国内 DNS 解析**，也不要开启浏览器自带的“安全 DNS（DoH）”，否则浏览器绕过 Clash 自己找 DoH 服务器解析出真实 IP，Fake-IP 直接失效。
+- **为什么开了 Fake-IP 某些国内软件或局域网设备会失灵？** 原因在于像微信 PC 端、网易云音乐、公司 OA、NAS 客户端或者联机游戏大厅，有时会缓存或校验真实 IP；如果它们拿到了 \`198.18.x.x\`，一旦你关掉 Clash 或者它们自己切去直连，就会彻底连不上。解决方案不是放弃 Fake-IP，而是把 **\`fake-ip-filter\`** 填完整：把 \`*.lan\`、\`*.local\`、\`localhost.ptlogin2.qq.com\`、\`+.msftconnecttest.com\`、\`+.msftncsi.com\`、\`stun.*.*\`、\`+.ntp.*\` 以及你常用的公司内网域名放进 \`fake-ip-filter\`，让这些域名返回真实 IP 而不是假 IP。
+- **正确划分四段 DNS（防泄漏关键参数）**：很多新手配置文件乱成一团，记住 Mihomo 的四段分工就不会错：第一段 \`default-nameserver\` 只放纯 IP 的国内递归 DNS（比如 \`223.5.5.5\`、\`119.29.29.29\`），专门用来解析下面 DoH 服务器的域名；第二段 \`proxy-server-nameserver\` 同样放 \`https://dns.alidns.com/dns-query\` 这类国内快速 DoH，专门用来解析机场节点的入口域名（避免每次连机场前先卡在海外 DNS 上）；第三段 \`nameserver\` 放 \`https://dns.google/dns-query\` 或 \`https://1.1.1.1/dns-query\`（并确保 \`respect-rules: true\` 开启）；第四段 \`nameserver-policy\` 把 \`'geosite:cn,private'\` 单独指派回 \`https://dns.alidns.com/dns-query\`。按这套配置跑完，去 \`browserleaks.com/dns\` 和 \`ipleak.net\` 测，DNS 结果只会干净地显示节点所在地的出口解析服务器（ChatGPT 和流媒体防泄漏细节还可参考 [ChatGPT 降智与 QUIC 阻断排查](/blog/chatgpt-jiangzhi-quic-webrtc-clash-peizhi/) 和 [Netflix / Disney+ / TikTok 流媒体分流实战](/blog/netflix-zizhiju-disney-83-tiktok-heiping-clash-fenliu/)）。
+
+## 四、拒绝“更新订阅全白改”：用全局扩展脚本（Extend Script）把配置焊死
+
+这是老玩家和新手最大的分水岭：**永远不要在订阅自带的 YAML 源文件里直接动手改**，机场后台只要下发一次新节点，你的自定义规则和 DNS 覆写全都会被清零。
+
+在 Clash Verge Rev 里正确的做法是：进入 **「订阅」页面 → 底部或右键打开「全局扩展脚本（Global Extend Script）」**（或者针对单个订阅的右键「编辑脚本」），用 JavaScript 的 \`main(config)\` 函数动态注入你的个人规则。每次机场更新订阅后，Clash 会自动先拉取最新节点，再把你的扩展脚本套上去合并运行。
+
+一套高可用的扩展脚本只需要干四件事，结构非常清爽：
+
+- **第一件事：统一覆写防泄漏 \`dns\` 与 \`tun\` 参数**。在脚本里直接重置 \`config.dns\`，写入上面讲好的 \`enhanced-mode: 'fake-ip'\`、\`ipv6: false\`、\`respect-rules: true\`、\`proxy-server-nameserver\` 以及完整的 \`fake-ip-filter\`；同时确保 \`config.tun\` 开启 \`stack: 'mixed'\` 和 \`route-exclude-address\` 排除容器网段。
+- **第二件事：自动清理并锁定 AI 与流媒体策略组**。用 \`config['proxy-groups'].push(...)\` 新建 \`AI-Lock\`（\`type: 'select'\`，用正则过滤掉香港、俄罗斯等不可用地区，只保留美国/日本/新加坡/台湾节点手动锁死，绝不用 \`url-test\` 自动跳区）和 \`TikTok-Only\`（同样剔除香港节点）。
+- **第三件事：用 \`rule-providers\` 挂接外部高质量分流集，并把自定义规则置顶**。通过 \`config.rules.unshift(...)\` 在最顶部插入关键规则：先放 \`AND,((NETWORK,UDP),(DST-PORT,443)),REJECT\`（可选仅针对 AI/流媒体域名或全量屏蔽 QUIC 避免卡顿）、再把 \`DOMAIN-SUFFIX,openai.com,AI-Lock\`、\`DOMAIN-SUFFIX,anthropic.com,AI-Lock\`、\`DOMAIN-SUFFIX,claude.ai,AI-Lock\`、\`DOMAIN-SUFFIX,gemini.google.com,AI-Lock\` 和流媒体域名置顶，确保它们永远排在机场自带的兜底规则和 \`GEOIP,CN\` 前面。
+- **第四件事：改完脚本一定要看日志确认无语法报错**。保存扩展脚本后，去「订阅」点一次刷新按钮，或者进「日志」切到 \`info\` 看有没有 \`Script error\`。如果不习惯 JS 脚本，只在单一设备用 **v2rayN** 或 **Sing-box** 的朋友，也可以参考 [v2rayN 完全使用教程](/blog/v2rayN-jiaocheng/) 和 [Sing-box 全平台配置教程](/blog/sing-box-jiaocheng-dingyue-rule-set-ai-jiesuo/) 的路由模板实现同款分组；iPhone 用户则直接在 [Shadowrocket 小火箭教程](/blog/shadowrocket-jiaocheng/) 里用本地 \`.conf\` 配合「配置」路由模式即可。
+
+## 五、客户端规则再完美，也得配一条不丢包的干净线路
+
+把 Clash Verge Rev 的 TUN、DNS 和扩展脚本调顺之后，日常基本就能做到“开机无感、内外网各走各的、AI 和 4K 流媒体互不打架”。但如果你发现按上述排查全部弄完依然频繁断流，或者晚高峰单线程速度掉到几百 KB/s，那就说明瓶颈已经不在客户端，而是底层的公网中转在晚高峰拥堵或者出口 IP 被污染了。
+
+挑稳定主力机场时，建议直接用“主力专线 + 不限时容灾”的思路配比（完整验货步骤可参考 [新机场 72 小时晚高峰验货指南](/blog/xin-jichang-72-xiaoshi-yanhuo-bikeng-zhinan/)）：
+
+- **长期主力 + 原生 IP 解锁首选 [云图机场](/brands/yuntu/)**：采用金融级 IEPL 专线，全节点 1 倍率扣费，全面支持原生 IP 解锁 ChatGPT、Netflix、TikTok 及冷门国家节点，工单 24 小时内快速回复。日常主力选「岚图」¥25/月（150G 流量、支持 5 台设备）就很够用；如果想单独备一条永不过期的线路放进扩展脚本备用，它家限时的 **50G 不限时（¥78）** 或 **100G 不限时（¥119）** 非常稳妥。
+- **原生支持 VLESS + 不限设备多端挂机看 [SOGO云](/brands/sogoyun/)**：如果你电脑、手机、平板和软路由都要同时挂载 Clash Verge Rev / Sing-box，[SOGO云](/brands/sogoyun/) 的 IPLC 专线 + VLESS 协议全节点不限速且**不限制客户端与同时在线设备数**，支持免翻墙直连官网与支付宝/微信/USDT 付款，覆盖 12+ 国家地区原生 IP。轻度多设备可选「小包-年付版」¥98/年（60GB/月），日常高频选「基础版」¥25/月（150GB/月），下单输新用户码 \`sogo10000\` 可直接享 9 折。
+- **晚高峰 4K 满速 + 超低价年付共享看 [光年梯机场](/brands/guangnianti/)**：全 IPLC 物理内网专线（最高 2.5Gbps），全节点 1 倍率且晚高峰不限速。单人月付入门选「入门版」¥18/月（110GB/月、5 台设备），全家多设备轻量共享可直接冲 **年付限时套餐（¥89/年，折合 ¥7.41/月，每月 50GB 且不限设备数）**。
+- **个人单设备高速直出看 [瞬云机场](/brands/shunyun/)**：ANYCAST 高速专线不限速，「行者」¥20/月（150G 流量，注意仅限个人单设备使用），非常适合经常出差切宽带的个人极客。
+
+想一次性把各家协议、价格、设备数和解锁状态摆在一起对照，直接打开 [全维度机场横向对比表](/compare/) 和 [机场品牌库](/brands/)；遇到全部节点同时超时先查 [机场跑路预警雷达](/airport-status/)，其他客户端报错也可以随时去 [高频问题解答库](/faq/) 检索。
+`
+  },
+
+  {
     slug: 'sogoyun-jichang-shendu-ceping-vless-iplc',
     title: 'SOGO云机场深度测评：IPLC 专线 + VLESS 协议、不限设备数与 10 档套餐价格精算（附 9 折码 sogo10000）',
     excerpt: 'SOGO云主打 IPLC 专线与 VLESS 协议，全节点不限速、不限客户端与设备数，支持免翻墙访问官网。原生 IP 解锁 Netflix、Disney+、HBO、ChatGPT、Gemini 与 Claude，覆盖港台新日美及欧美亚 12+ 国家地区，年付 ¥98 起、月付 ¥25 起并含 4 档不限时流量包与企业定制，新用户码 sogo10000 享 9 折。',
