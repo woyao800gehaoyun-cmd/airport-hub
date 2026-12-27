@@ -1,0 +1,349 @@
+---
+// src/pages/brands/yunjing.astro — 云镜机场深度测评
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Header from '../../components/Header.astro';
+import Footer from '../../components/Footer.astro';
+import { getBrandBySlug } from '../../data/brands';
+import { articles } from '../../data/articles';
+
+const brand = getBrandBySlug('yunjing')!;
+
+const scoreItems = [
+  { label: '高速节点组与 1000Mbps 速率上限', score: 9.0 },
+  { label: 'Mihomo 内核兼容性与分流体验', score: 9.2 },
+  { label: '多设备在线与流量重置机制', score: 8.8 },
+  { label: '主流流媒体与 AI 服务解锁', score: 8.9 },
+  { label: '月付 / 年付 / 一次性价格灵活度', score: 8.9 },
+  { label: '分级技术支持响应保障', score: 8.6 },
+];
+
+const unlockItems = [
+  { name: 'ChatGPT (OpenAI)', icon: '🤖', ok: true },
+  { name: 'Claude / Gemini', icon: '✨', ok: true },
+  { name: 'Netflix 4K', icon: '🎬', ok: true },
+  { name: 'Disney+', icon: '🏰', ok: true },
+  { name: 'YouTube 4K', icon: '▶️', ok: true },
+  { name: 'TikTok 解锁', icon: '🎵', ok: true },
+  { name: 'Mihomo 内核兼容', icon: '🧩', ok: true },
+  { name: '1000Mbps 高速', icon: '⚡', ok: true },
+];
+
+const pricingMatrix = [
+  {
+    name: 'Air',
+    badge: '一次性入门',
+    price: '¥59.00 / 一次性',
+    cycles: '仅一次性',
+    discount: '每年自动重置流量',
+    traffic: '180 GiB 专属流量',
+    devices: '5 台同时在线',
+    speed: '最高 1000 Mbps',
+    support: '提供有限技术支持',
+    fit: '轻度查资料、低频备用与入门体验',
+  },
+  {
+    name: 'Core',
+    badge: '高性价比月付',
+    price: '¥18.00 / 月付',
+    cycles: '月付 / 季度 / 半年 / 一年',
+    discount: '年付折扣约 13%（省 ¥28.00）',
+    traffic: '100 GiB / 月（每月重置）',
+    devices: '5 台同时在线',
+    speed: '最高 1000 Mbps',
+    support: '提供有限技术支持',
+    fit: '单人日常办公、AI 问答与常规影音',
+  },
+  {
+    name: 'Prime ⭐',
+    badge: '主力推荐',
+    price: '¥36.00 / 月付',
+    cycles: '月付 / 季度 / 半年 / 一年',
+    discount: '年付折扣约 22%（省 ¥94.00）',
+    traffic: '200 GiB / 月（每月重置）',
+    devices: '5 台同时在线',
+    speed: '最高 1000 Mbps',
+    support: '提供标准技术支持',
+    fit: '高频 4K 追剧、多端开发与主力 AI 办公',
+  },
+  {
+    name: 'Ultra',
+    badge: '大流量旗舰',
+    price: '¥49.00 / 月付',
+    cycles: '月付 / 季度 / 半年 / 一年',
+    discount: '年付折扣约 22%（省 ¥129.00）',
+    traffic: '300 GiB / 月（每月重置）',
+    devices: '5 台同时在线',
+    speed: '最高 1000 Mbps',
+    support: '提供远程技术支持',
+    fit: '重度大流量消耗及需要远程排障协助的用户',
+  },
+];
+---
+
+<BaseLayout
+  title="2026年云镜机场深度测评：Air/Core/Prime/Ultra 4档套餐价格精算与 Mihomo 内核实测 | clash-top"
+  description="云镜机场深度测评与完整价目表：全系最高 1000Mbps 连接速率、支持 5 台设备同时在线、原生兼容 Mihomo 内核后端，解锁主流流媒体与 AI 服务。涵盖 Air(¥59一次性/180GiB)、Core(¥18/月)、Prime(¥36/月)、Ultra(¥49/月)四档套餐，年付最高省 22%。"
+  keywords="云镜机场,云镜机场测评,云镜机场价格,云镜机场官网,Mihomo机场,Clash Verge Rev机场,1000Mbps机场,AI解锁机场"
+>
+  <Header slot="header" currentPath="/brands/" />
+
+  <!-- ═══ 顶部 Header 品牌 Banner ═══ -->
+  <section class="page-hero" style="border-bottom: 1px solid var(--border-color)">
+    <div class="container-site">
+      <nav aria-label="面包屑" style="font-size: 0.8125rem; color: var(--text-muted); margin-bottom: 1.25rem">
+        <a href="/" style="color: var(--text-muted); text-decoration: none">首页</a>
+        <span style="margin: 0 0.5rem">›</span>
+        <a href="/brands/" style="color: var(--text-muted); text-decoration: none">品牌库</a>
+        <span style="margin: 0 0.5rem">›</span>
+        <span style="color: var(--text-main); font-weight: 700">云镜机场深度实测</span>
+      </nav>
+
+      <div style="display: flex; align-items: flex-start; gap: 1.5rem; flex-wrap: wrap">
+        <div style="width: 5.5rem; height: 5.5rem; border-radius: 1.25rem; background: linear-gradient(135deg, #6366f1, #06b6d4); display: flex; align-items: center; justify-content: center; font-size: 2.25rem; font-weight: 900; color: #fff; flex-shrink: 0; box-shadow: 0 8px 24px rgba(99, 102, 241, 0.3)">
+          镜
+        </div>
+
+        <div style="flex: 1; min-width: 16rem">
+          <div style="display: flex; align-items: center; gap: 0.625rem; flex-wrap: wrap; margin-bottom: 0.5rem">
+            <span class="badge badge-brand" style="font-size: 0.75rem">🏅 综合榜单第 5 · ¥18/月起</span>
+            <span class="badge badge-cyan" style="font-size: 0.75rem">⚡ 最高 1000 Mbps · 高速节点组</span>
+            <span class="badge badge-green" style="font-size: 0.75rem">🧩 兼容 Mihomo 内核后端</span>
+          </div>
+          <h1 style="font-size: 2.25rem; font-weight: 900; color: var(--text-main); line-height: 1.2">云镜机场 (YunJing)</h1>
+          <p style="margin-top: 0.5rem; color: var(--text-muted); font-size: 1rem">{brand.tagline}</p>
+
+          <div style="display: flex; align-items: center; gap: 1rem; margin-top: 1rem">
+            <div style="display: flex; align-items: baseline; gap: 0.25rem">
+              <span style="font-size: 3rem; font-weight: 900; color: #6366f1; line-height: 1">{brand.score.toFixed(1)}</span>
+              <span style="color: var(--text-sub); font-size: 0.9rem"> /10</span>
+            </div>
+            <div>
+              <p style="font-size: 0.75rem; color: var(--text-muted)">综合实测得分</p>
+              <div style="display: flex; gap: 0.125rem; margin-top: 0.25rem">
+                {Array.from({length:5}).map((_,i) => (
+                  <span style={`color:${i < Math.round(brand.score/2) ? '#f59e0b' : 'var(--border-color)'}; font-size: 1.125rem`}>★</span>
+                ))}
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div style="display: flex; flex-direction: column; gap: 0.75rem; min-width: 12rem">
+          <a href={brand.url} target="_blank" rel="noopener nofollow sponsored" id="yunjing-top-cta" class="btn btn-primary" style="padding: 0.875rem 1.75rem; font-size: 1rem; text-align: center; background: linear-gradient(135deg, #6366f1, #06b6d4)">
+            🚀 直达云镜机场官网
+          </a>
+          <a href="/compare/" id="yunjing-compare-link" class="btn btn-secondary" style="padding: 0.75rem; font-size: 0.875rem; text-align: center">
+            与云图/瞬云/光年梯对比
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ 测评核心正文区 ═══ -->
+  <section class="section container-site">
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr)); gap: 2rem; align-items: start">
+      
+      <!-- 左侧深度测评正文 -->
+      <div style="grid-column: span 2">
+
+        <!-- 一、核心定位 -->
+        <div class="card" style="padding: 2rem; margin-bottom: 2rem; background: var(--bg-card)">
+          <h2 style="font-size: 1.5rem; font-weight: 800; color: var(--text-main); margin-bottom: 1rem">
+            📌 一、核心定位与实测总结：云镜机场适合哪类用户？
+          </h2>
+          <p style="color: var(--text-muted); line-height: 1.85; font-size: 1rem">
+            <strong>云镜机场</strong> 的产品设计非常干脆：全系四个套餐统一开放 <strong>最高 1000 Mbps 连接速率、高速节点组、5 台设备同时在线、主流流媒体与 AI 服务解锁</strong>，并且明确 <strong>兼容 Mihomo（Clash Meta / Clash Verge Rev）内核后端</strong>，没有低价档位砍节点速度的套路。
+          </p>
+          <p style="color: var(--text-muted); line-height: 1.85; font-size: 1rem; margin-top: 0.875rem">
+            价格梯度上覆盖一次性轻量包 <strong>Air（¥59 / 180 GiB）</strong> 以及月付 <strong>Core（¥18/月）、Prime（¥36/月）、Ultra（¥49/月）</strong> 三档常规周期，支持月付、季度、半年与年付（年付最高享约 22% 折扣），本站综合评分 <strong>8.8 / 10</strong>，位列品牌库第 5 位。
+          </p>
+        </div>
+
+        <!-- 二、完整 4 档套餐价格表 -->
+        <div class="card" style="padding: 2rem; margin-bottom: 2rem; background: var(--bg-card)">
+          <h2 style="font-size: 1.5rem; font-weight: 800; color: var(--text-main); margin-bottom: 1rem">
+            💰 二、云镜机场 4 档套餐价格与权益精算
+          </h2>
+
+          <div style="overflow-x: auto; margin-bottom: 1.5rem">
+            <table style="width: 100%; border-collapse: collapse; font-size: 0.85rem">
+              <thead>
+                <tr style="border-bottom: 2px solid var(--border-color); text-align: left">
+                  <th style="padding: 0.75rem 0.5rem; color: var(--text-main)">套餐</th>
+                  <th style="padding: 0.75rem 0.5rem; color: var(--text-main)">标价</th>
+                  <th style="padding: 0.75rem 0.5rem; color: var(--text-main)">流量</th>
+                  <th style="padding: 0.75rem 0.5rem; color: var(--text-main)">周期与年付折扣</th>
+                  <th style="padding: 0.75rem 0.5rem; color: var(--text-main)">技术支持</th>
+                </tr>
+              </thead>
+              <tbody>
+                {pricingMatrix.map(p => (
+                  <tr style="border-bottom: 1px solid var(--border-color)">
+                    <td style="padding: 0.75rem 0.5rem; font-weight: 800; color: var(--text-main); white-space: nowrap">
+                      {p.name}
+                      <span style="display: block; font-size: 0.7rem; color: #6366f1; font-weight: 600">{p.badge}</span>
+                    </td>
+                    <td style="padding: 0.75rem 0.5rem; color: #10b981; font-weight: 800; white-space: nowrap">{p.price}</td>
+                    <td style="padding: 0.75rem 0.5rem; color: var(--text-main); font-weight: 700; white-space: nowrap">
+                      {p.traffic}
+                      <span style="display: block; font-size: 0.7rem; color: var(--text-sub); font-weight: 500">{p.devices} · {p.speed}</span>
+                    </td>
+                    <td style="padding: 0.75rem 0.5rem; color: var(--text-muted)">
+                      {p.cycles}
+                      <span style="display: block; font-size: 0.75rem; color: var(--brand-cyan)">{p.discount}</span>
+                    </td>
+                    <td style="padding: 0.75rem 0.5rem; color: var(--text-muted); white-space: nowrap">{p.support}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+
+          <h3 style="font-size: 1.125rem; font-weight: 800; color: var(--text-main); margin-top: 1rem">四档套餐选购建议</h3>
+          <ul style="margin-top: 0.5rem; padding-left: 1.25rem; color: var(--text-muted); font-size: 0.9375rem; line-height: 1.85">
+            <li><strong>先试水选「Core ¥18/月（100 GiB）」</strong>：全系不支持购买后退款，首次上车建议先买一个月 Core 实测自家宽带晚高峰（验货步骤见 <a href="/blog/xin-jichang-72-xiaoshi-yanhuo-bikeng-zhinan/" style="color: var(--brand-primary); font-weight: 700">新机场 72 小时晚高峰验货指南</a>）。</li>
+            <li><strong>轻度低频党选「Air ¥59 一次性（180 GiB）」</strong>：门槛低且每年自动重置流量，同样享有 1000 Mbps 上限和 5 台设备并发。</li>
+            <li><strong>高频主力首选「Prime ¥36/月（200 GiB）」</strong>：升级标准技术支持，年付相对折扣约 22%（省 ¥94），适合日常 4K 追剧与 AI 工具高频办公。</li>
+            <li><strong>重度大流量或需要协助配置选「Ultra ¥49/月（300 GiB）」</strong>：年付省 ¥129，提供<strong>远程技术支持</strong>，非常适合不熟悉客户端排障但流量消耗大的用户。</li>
+          </ul>
+        </div>
+
+        <!-- 三、能力矩阵与解锁 -->
+        <div class="card" style="padding: 2rem; margin-bottom: 2rem; background: var(--bg-card)">
+          <h2 style="font-size: 1.5rem; font-weight: 800; color: var(--text-main); margin-bottom: 1rem">
+            🌍 三、Mihomo 兼容性、流媒体与 AI 解锁能力
+          </h2>
+          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr)); gap: 0.875rem; margin-top: 1rem; margin-bottom: 1.25rem">
+            {unlockItems.map(item => (
+              <div style="padding: 0.875rem; background: var(--bg-secondary); border-radius: var(--radius-sm); display: flex; align-items: center; gap: 0.5rem">
+                <span style="font-size: 1.25rem">{item.icon}</span>
+                <div>
+                  <div style="font-size: 0.875rem; font-weight: 700; color: var(--text-main)">{item.name}</div>
+                  <div style="font-size: 0.75rem; color: var(--brand-green); font-weight: 700">✓ 全系支持</div>
+                </div>
+              </div>
+            ))}
+          </div>
+          <p style="color: var(--text-muted); line-height: 1.85; font-size: 0.9375rem">
+            云镜原生兼容 <strong>Mihomo 内核后端</strong>，导入 <strong>Clash Verge Rev</strong> 后可直接配合 <a href="/blog/clash-verge-rev-tun-meiwang-fakeip-dns-extend-script/" style="color: var(--brand-primary); font-weight: 700">TUN 模式与全局扩展脚本</a> 将 ChatGPT、Claude、Gemini 与 Netflix、Disney+ 拆分到独立策略组，不掉速也不串区。
+          </p>
+        </div>
+
+        <!-- 四、客观优缺点与横向对比 -->
+        <div class="card" style="padding: 2rem; background: var(--bg-card)">
+          <h2 style="font-size: 1.5rem; font-weight: 800; color: var(--text-main); margin-bottom: 1rem">
+            ⚖️ 四、客观优缺点与横向对比
+          </h2>
+          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); gap: 1.25rem; margin-bottom: 1.25rem">
+            <div style="padding: 1.25rem; background: var(--bg-secondary); border-radius: var(--radius-md); border-top: 3px solid #10b981">
+              <h3 style="font-size: 1rem; font-weight: 800; color: #10b981; margin-bottom: 0.625rem">✅ 核心优势</h3>
+              <ul style="padding-left: 1.125rem; color: var(--text-muted); font-size: 0.875rem; line-height: 1.8">
+                <li>全系 1000 Mbps 连接速率 + 5 台设备同时在线，不歧视低价档位</li>
+                <li>原生兼容 Mihomo 内核，Clash Verge Rev / 软路由分流友好</li>
+                <li>同时覆盖 ¥59 一次性包与 ¥18 起月付，年付最高省 22%</li>
+                <li>Ultra 档提供远程技术支持，新手排障有兜底</li>
+              </ul>
+            </div>
+            <div style="padding: 1.25rem; background: var(--bg-secondary); border-radius: var(--radius-md); border-top: 3px solid #f59e0b">
+              <h3 style="font-size: 1rem; font-weight: 800; color: #f59e0b; margin-bottom: 0.625rem">⚠️ 购买前须知</h3>
+              <ul style="padding-left: 1.125rem; color: var(--text-muted); font-size: 0.875rem; line-height: 1.8">
+                <li>全系不支持购买后退款，建议先用 Core ¥18 月付实测</li>
+                <li>全系固定 5 台设备上限，如需不限设备共享可对比 <a href="/brands/guangnianti/" style="color: var(--brand-primary)">光年梯 ¥89/年限时套餐</a></li>
+                <li>若不想自己配置 Clash，可改选全平台专属客户端一键直连的 <a href="/brands/dengta/" style="color: #10b981">灯塔加速器</a></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- 右侧侧边栏 -->
+      <div style="position: sticky; top: 5.5rem; display: flex; flex-direction: column; gap: 1.25rem">
+        <div class="card" style="padding: 1.5rem; background: var(--bg-card)">
+          <h3 style="font-size: 1.125rem; font-weight: 800; color: var(--text-main); margin-bottom: 1rem">
+            📊 核心维度综合实测拆解
+          </h3>
+
+          <div style="display: flex; flex-direction: column; gap: 0.875rem">
+            {scoreItems.map(s => (
+              <div>
+                <div style="display: flex; justify-content: space-between; font-size: 0.8125rem; margin-bottom: 0.25rem">
+                  <span style="color: var(--text-muted); font-weight: 600">{s.label}</span>
+                  <span style="color: #6366f1; font-weight: 800">{s.score} / 10</span>
+                </div>
+                <div style="height: 0.5rem; background: var(--bg-secondary); border-radius: 9999px; overflow: hidden">
+                  <div style={`width: ${s.score * 10}%; height: 100%; background: linear-gradient(90deg, #6366f1, #06b6d4); border-radius: 9999px`}></div>
+                </div>
+              </div>
+            ))}
+          </div>
+
+          <div style="margin-top: 1.5rem; padding-top: 1.25rem; border-top: 1px solid var(--border-color); text-align: center">
+            <span style="font-size: 0.75rem; color: var(--text-sub); display: block; margin-bottom: 0.75rem">Core ¥18/月起 · Air ¥59 一次性 · 1000Mbps</span>
+            <a href={brand.url} target="_blank" rel="noopener nofollow sponsored" class="btn btn-primary" style="display: block; width: 100%; text-align: center; padding: 0.75rem; font-size: 0.9375rem; background: linear-gradient(135deg, #6366f1, #06b6d4)">
+              🚀 立即注册云镜机场
+            </a>
+          </div>
+        </div>
+
+        <div class="card" style="padding: 1.25rem; border-top: 3px solid #6366f1">
+          <h3 style="font-size: 0.875rem; font-weight: 800; color: var(--text-main); margin-bottom: 0.75rem; border-bottom: 1px solid var(--border-color); padding-bottom: 0.5rem">
+            ⚖️ 推荐对比机场
+          </h3>
+          <div style="display: flex; flex-direction: column; gap: 0.75rem">
+            <a href="/brands/yuntu/" style="display: flex; align-items: center; justify-content: space-between; text-decoration: none" class="card-hover">
+              <div>
+                <span style="font-size: 0.875rem; font-weight: 700; color: var(--text-main)">云图机场 (榜首)</span>
+                <span style="display: block; font-size: 0.7rem; color: var(--text-sub)">金融级 IEPL 专线 · 全解锁</span>
+              </div>
+              <span class="badge badge-amber">¥25起</span>
+            </a>
+            <a href="/brands/shunyun/" style="display: flex; align-items: center; justify-content: space-between; text-decoration: none" class="card-hover">
+              <div>
+                <span style="font-size: 0.875rem; font-weight: 700; color: var(--text-main)">瞬云机场 (次推)</span>
+                <span style="display: block; font-size: 0.7rem; color: var(--text-sub)">ANYCAST 高速 · 4K 大带宽</span>
+              </div>
+              <span class="badge badge-cyan">¥20起</span>
+            </a>
+            <a href="/brands/guangnianti/" style="display: flex; align-items: center; justify-content: space-between; text-decoration: none" class="card-hover">
+              <div>
+                <span style="font-size: 0.875rem; font-weight: 700; color: var(--text-main)">光年梯机场 (推荐)</span>
+                <span style="display: block; font-size: 0.7rem; color: var(--text-sub)">全 IPLC 专线 · ¥89/年限时</span>
+              </div>
+              <span class="badge badge-brand">¥18起</span>
+            </a>
+            <a href="/brands/dengta/" style="display: flex; align-items: center; justify-content: space-between; text-decoration: none" class="card-hover">
+              <div>
+                <span style="font-size: 0.875rem; font-weight: 700; color: var(--text-main)">灯塔加速器 (第6)</span>
+                <span style="display: block; font-size: 0.7rem; color: var(--text-sub)">专属客户端 · 超额不断流</span>
+              </div>
+              <span class="badge badge-green">¥120/年起</span>
+            </a>
+          </div>
+          <a href="/compare/" class="btn btn-secondary" style="width: 100%; margin-top: 0.875rem; justify-content: center; font-size: 0.8125rem">
+            横向参数对比表 →
+          </a>
+        </div>
+
+        <div class="card" style="padding: 1.25rem">
+          <h3 style="font-size: 0.875rem; font-weight: 800; color: var(--text-main); margin-bottom: 0.75rem; border-bottom: 1px solid var(--border-color); padding-bottom: 0.5rem">
+            📌 热门相关文章教程
+          </h3>
+          <ul style="list-style: none; display: flex; flex-direction: column; gap: 0.75rem; font-size: 0.8125rem">
+            {articles.slice(0, 4).map(a => (
+              <li>
+                <a href={`/blog/${a.slug}/`} style="color: var(--text-muted); text-decoration: none; display: block; line-height: 1.5" class="card-hover">
+                  ▸ {a.title}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <Footer slot="footer" />
+</BaseLayout>
