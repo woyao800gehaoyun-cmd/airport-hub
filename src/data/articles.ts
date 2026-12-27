@@ -24,6 +24,63 @@ export const categories = [
 
 export const articles: Article[] = [
   {
+    slug: 'dengta-jiasuqi-shendu-ceping-iepl-kehuduan',
+    title: '灯塔加速（灯塔加速器）深度测评：4 档套餐价格精算（年付 ¥120 起 / VIP 超额不断流）与全平台专属客户端实测',
+    excerpt: '灯塔加速（灯塔加速器 / Dengta Cloud）采用全平台专属客户端一键直连模式（不提供第三方订阅导出），新手零门槛上手。完整拆解入门（¥120/年）、轻量（¥30/月起）、VIP（¥28/周起，300G+高级专线+超额降速3Mbps不断流）、SVIP（800G+10设备+500Mbps+超额降速5Mbps不断流）四档套餐性价比与真实避坑点。',
+    category: '深度评测',
+    categorySlug: 'review',
+    tags: ['灯塔加速', '灯塔加速器', '灯塔加速器价格', '灯塔机场测评', '专属客户端', '超额不断流', '性价比专线'],
+    publishDate: '2026-12-27',
+    updateDate: '2026-12-27',
+    readTime: 9,
+    content: `
+# 灯塔加速（灯塔加速器）深度测评：4 档套餐价格精算（年付 ¥120 起 / VIP 超额不断流）与全平台专属客户端实测
+
+很多人在挑第一款上网加速工具时，最头疼的其实不是预算，而是**不想去研究 Clash Verge Rev 内核、美区 ID 买小火箭、订阅转换和分流脚本**，同时又怕月底流量突然用完直接断网失联。近期我们把 **灯塔加速（灯塔加速器 / Dengta Cloud）** 正式纳入了 [机场品牌库](/brands/) 第 5 位，这篇文章按老玩家实测口径，把它的 **四档官方套餐价格（按周/月/季/年）、普通专线与高级专线差异、VIP/SVIP 超额降速不断流机制，以及“不提供订阅导出”的真实边界** 一次摊开讲清楚（完整参数与评分卡片见 [灯塔加速器品牌测评页](/brands/dengta/)，最新客户端与活动可直达 [灯塔加速官网](https://www.dengta12.com/w/cVEsNzgj)）。
+
+## 一、核心定位：全平台专属客户端一键直连（不提供订阅导出）
+
+下单前必须先把灯塔加速最核心的产品形态说透：**全系四个套餐均不提供第三方订阅导出**，无法导出链接塞进 Clash Verge Rev、Shadowrocket（小火箭）、v2rayN 或 OpenWrt 软路由，而是统一通过**灯塔全平台专属官方客户端**登录即连。
+
+这种设计好不好，完全取决于你的使用习惯：
+
+- **新手 / 怕折腾用户 / 家里长辈与多设备办公**：非常省心。装好官方客户端、登账号、点开关就能用，彻底省去“订阅更新失败”“TUN 堆栈冲突”“YAML 覆写丢失”这些折腾，日常开机无感连接。
+- **极客 / 软路由 / 自定义分流党**：如果你强依赖 Clash 扩展脚本锁死特定 AI 节点，或者必须在软路由上接管全屋流量，那灯塔并不适合你，更推荐选支持标准订阅导入的 [云图机场](/brands/yuntu/)、[瞬云机场](/brands/shunyun/) 或 [光年梯机场](/brands/guangnianti/)。
+
+## 二、4 档官方套餐完整价格拆解与性价比精算
+
+灯塔加速把套餐拆成了 **入门、轻量、VIP、SVIP** 四个梯度，覆盖按周短租、按月、按季以及高折扣年付，设备数、限速上限和网络等级也严格分层：
+
+- **入门套餐（仅按年）**：**¥120/年**（原价 ¥180，6.7 折，折合 **¥10/月**）。每月 60GB 流量、3 台设备同时在线、设备限速 **100 Mbps**，使用普通专线级网络（全平台部分节点可用）。适合平时只查资料、刷网页、用文字版 AI 的轻度用户。
+- **轻量套餐**：**按月 ¥30 / 按季 ¥85 / 按年 ¥260**（原价 ¥340，7.6 折，年付折合 **¥21.67/月**）。每月 120GB 流量、5 台设备同时在线、设备限速 **200 Mbps**，同样为普通专线级网络（全平台部分节点可用）。适合先月付试水，或者手机、电脑、平板 3–5 台设备日常共享。
+- **VIP 套餐（主力推荐）**：**按周 ¥28 / 按月 ¥68 / 按季 ¥168 / 按年 ¥400**（原价 ¥498，8.0 折，年付折合 **¥33.3/月**）。每月 300GB 流量、8 台设备同时在线、设备限速 **300 Mbps**，升级为 **高级专线级网络 + 全平台所有节点可用**，并且独享 **超额降速 3 Mbps 不断流**。
+- **SVIP 套餐（重度大流量旗舰）**：**按周 ¥66 / 按月 ¥138 / 按季 ¥328 / 按年 ¥660**（原价 ¥798，8.3 折，年付折合 **¥55/月**）。每月 800GB 流量、10 台设备同时在线、设备限速 **500 Mbps**，同样享 **高级专线级网络 + 全平台所有节点可用**，外加 **超额降速 5 Mbps 不断流**。
+
+## 三、普通专线 vs 高级专线，以及“超额不断流”到底值不值？
+
+不少朋友看到轻量和 VIP 之间差价，会犹豫到底要不要加钱上 VIP。实测下来核心差距集中在三点：
+
+- **节点池与晚高峰体验分层**：入门和轻量只开放「全平台部分节点 + 普通专线级网络」，白天刷网页、看常规高清视频没问题；但如果你晚高峰要稳定看 YouTube / Netflix 4K，或者高频使用 ChatGPT、Claude、Gemini 等 AI 工具需要切更多干净地区节点，**VIP / SVIP 的「全平台所有节点 + 高级专线级网络」** 明显更从容。
+- **超额降速 3–5 Mbps 不断流非常实用**：普通按月机场一旦当月流量跑光，就会立刻断连，连收邮件、登后台续费都麻烦。灯塔的 VIP（超额降速 3 Mbps）和 SVIP（超额降速 5 Mbps）在 300GB / 800GB 高速额度用完后依然保持连通，查网页、发消息、文字聊 AI 甚至看 720p 视频都能应急顶到下个周期。
+- **按周短租 + 升级折算降低试错成本**：虚拟服务全系**无退款保障**，所以千万别一上来直接盲冲年付。老玩家最稳的买法是先花 **¥28 买一周 VIP** 直接验满血高级专线，或者花 **¥30 买一个月轻量套餐** 跑两天晚高峰（验货方法可对照 [新机场 72 小时晚高峰验货指南](/blog/xin-jichang-72-xiaoshi-yanhuo-bikeng-zhinan/)）。官方同时支持**有效期内随时升级同档或更高档，剩余时长按价值折算带走**，确认顺手后再补差价锁 8 折 VIP 年付（¥400/年，折合 ¥33.3/月，比按月 ¥68/月 省了一半以上）。
+
+## 四、实话实说：买灯塔加速前必须接受的 3 个限制
+
+- **不支持订阅导出**：再次强调，如果你要用 Clash Verge Rev、Shadowrocket、v2rayN 或软路由自定义分流规则，灯塔无法导出订阅，请直接看支持标准订阅的机场。
+- **各档位有明确带宽上限**：入门 100Mbps、轻量 200Mbps、VIP 300Mbps、SVIP 500Mbps。对绝大多数看 4K 视频（约 30–50Mbps 需求）和日常办公的用户完全够用，但如果你家里千兆宽带且执着于测速跑满不限速，建议对比不限速专线。
+- **全系无退款保障**：下单前务必用周付（¥28）或月付（¥30）先在自家宽带（电信/联通/移动）实测晚高峰表现再决定是否锁年付。
+
+## 五、横向对比：灯塔加速 vs 云图 / 瞬云 / 光年梯怎么选？
+
+- **想要零配置专属客户端、按周短期体验、或者看重 VIP/SVIP 超额降速不断流**：直接选 [灯塔加速](/brands/dengta/)（[前往灯塔加速官网](https://www.dengta12.com/w/cVEsNzgj)），入门年付 ¥120 起，VIP 年付 ¥400 性价比最均衡。
+- **需要 Clash / 小火箭自定义分流 + 金融级 IEPL 稳定 + 永久不限时备用包**：首选榜首 [云图机场](/brands/yuntu/)（¥25/月起，支持 5 台设备，另有 50G/100G 永不过期不限时包）。
+- **个人单设备不限速看 4K 大带宽**：看次推 [瞬云机场](/brands/shunyun/)（ANYCAST 高速专线 ¥20/月起，不限速，仅限个人单设备）。
+- **追求低门槛全 IPLC 物理专线或 ¥89/年 不限设备限时神车**：看 [光年梯机场](/brands/guangnianti/)（月付 ¥18 起，另有 ¥89/年 50GB/月不限设备限时套餐）。
+
+下单前想一次横向核对所有在榜机场的价格、协议、设备数与解锁状态，可直接翻阅 [全维度机场横向对比表](/compare/)、[机场品牌库](/brands/) 与 [高频问题解答库](/faq/)；遇到全网节点波动时也能随时在 [机场跑路预警雷达](/airport-status/) 查看监测状态。
+`
+  },
+  {
     slug: 'clash-verge-rev-tun-meiwang-fakeip-dns-extend-script',
     title: 'Clash Verge Rev 开 TUN 模式没网、国内网站打不开与 DNS 泄漏？Fake-IP 原理、WSL2 冲突修复与全局扩展脚本实战',
     excerpt: 'Clash Verge Rev 一开 TUN 模式就断网、淘宝微信加载卡顿，或者每次更新订阅自定义规则就全没了？这篇按老玩家日常排障顺序，讲透 Fake-IP 与 Redir-Host 底层区别、TUN 堆栈（mixed/system/gvisor）与 WSL2/Docker 网卡冲突修复、DNS 防泄漏参数，以及一份永久不丢的全局扩展脚本（Extend Script）写法。',
@@ -86,7 +143,7 @@ export const articles: Article[] = [
 挑稳定主力机场时，建议直接用“主力专线 + 不限时容灾”的思路配比（完整验货步骤可参考 [新机场 72 小时晚高峰验货指南](/blog/xin-jichang-72-xiaoshi-yanhuo-bikeng-zhinan/)）：
 
 - **长期主力 + 原生 IP 解锁首选 [云图机场](/brands/yuntu/)**：采用金融级 IEPL 专线，全节点 1 倍率扣费，全面支持原生 IP 解锁 ChatGPT、Netflix、TikTok 及冷门国家节点，工单 24 小时内快速回复。日常主力选「岚图」¥25/月（150G 流量、支持 5 台设备）就很够用；如果想单独备一条永不过期的线路放进扩展脚本备用，它家限时的 **50G 不限时（¥78）** 或 **100G 不限时（¥119）** 非常稳妥。
-- **原生支持 VLESS + 不限设备多端挂机看 [SOGO云](/brands/sogoyun/)**：如果你电脑、手机、平板和软路由都要同时挂载 Clash Verge Rev / Sing-box，[SOGO云](/brands/sogoyun/) 的 IPLC 专线 + VLESS 协议全节点不限速且**不限制客户端与同时在线设备数**，支持免翻墙直连官网与支付宝/微信/USDT 付款，覆盖 12+ 国家地区原生 IP。轻度多设备可选「小包-年付版」¥98/年（60GB/月），日常高频选「基础版」¥25/月（150GB/月），下单输新用户码 \`sogo10000\` 可直接享 9 折。
+- **不想折腾客户端配置、想要一键直连看 [灯塔加速器](/brands/dengta/)**：如果你给家人或自己寻找零配置门槛的全平台官方 App 加速器，[灯塔加速器](/brands/dengta/) 走专属客户端直连模式（注意不提供第三方订阅导出），入门年付低至 **¥120/年（60GB/月、3 台设备）**，轻量月付 **¥30/月（120GB/月、5 台设备）**，VIP/SVIP 支持 **按周体验（¥28/周起）**、高级专线全节点与 **超额降速 3–5 Mbps 不断流**，可点击 [直达官网查看套餐](https://www.dengta12.com/w/cVEsNzgj)。
 - **晚高峰 4K 满速 + 超低价年付共享看 [光年梯机场](/brands/guangnianti/)**：全 IPLC 物理内网专线（最高 2.5Gbps），全节点 1 倍率且晚高峰不限速。单人月付入门选「入门版」¥18/月（110GB/月、5 台设备），全家多设备轻量共享可直接冲 **年付限时套餐（¥89/年，折合 ¥7.41/月，每月 50GB 且不限设备数）**。
 - **个人单设备高速直出看 [瞬云机场](/brands/shunyun/)**：ANYCAST 高速专线不限速，「行者」¥20/月（150G 流量，注意仅限个人单设备使用），非常适合经常出差切宽带的个人极客。
 
@@ -94,60 +151,6 @@ export const articles: Article[] = [
 `
   },
 
-  {
-    slug: 'sogoyun-jichang-shendu-ceping-vless-iplc',
-    title: 'SOGO云机场深度测评：IPLC 专线 + VLESS 协议、不限设备数与 10 档套餐价格精算（附 9 折码 sogo10000）',
-    excerpt: 'SOGO云主打 IPLC 专线与 VLESS 协议，全节点不限速、不限客户端与设备数，支持免翻墙访问官网。原生 IP 解锁 Netflix、Disney+、HBO、ChatGPT、Gemini 与 Claude，覆盖港台新日美及欧美亚 12+ 国家地区，年付 ¥98 起、月付 ¥25 起并含 4 档不限时流量包与企业定制，新用户码 sogo10000 享 9 折。',
-    category: '深度评测',
-    categorySlug: 'review',
-    tags: ['SOGO云', 'SOGO云测评', 'sogo10000', 'VLESS协议', 'IPLC专线', '不限设备机场', '免翻墙官网', '流媒体与AI解锁'],
-    publishDate: '2026-12-23',
-    updateDate: '2026-12-23',
-    readTime: 10,
-    content: `
-# SOGO云机场深度测评：IPLC 专线 + VLESS 协议、不限设备数与 10 档套餐价格精算（附 9 折码 sogo10000）
-
-很多人在挑长期主力机场时，最头疼的不是“找不到便宜的”，而是**便宜的限制设备数、限速严重，贵的又缺少轻量年付和不限时容灾包**，家里电脑、手机、平板、电视盒子一齐上线动不动就被 IP 审计踢下线。近期我们把 **SOGO云（SOGO Cloud）** 纳入了 [机场品牌库](/brands/) 第 5 位，这篇文章直接按老玩家实测维度，把它的 **VLESS 协议架构、IPLC 专线与直连分层、12+ 国家地区原生 IP 解锁、10 档套餐精算以及客户端配置要点** 一次摊开讲清楚（完整参数与评分卡片也可直达 [SOGO云品牌测评页](/brands/sogoyun/)）。
-
-## 一、核心定位与一句话结论：SOGO云适合谁？
-
-SOGO云的整体定位非常务实：**做一家稳定可靠的日常长期主力机场**，把日常娱乐、流媒体追剧、AI 工具使用以及轻度办公全部覆盖到位。
-
-它的核心差异化集中在五点：第一，采用 **IPLC 专线** 搭配现代 **VLESS 协议**；第二，**全节点不限速，且不限制客户端类型与同时在线设备数量**；第三，提供 **12+ 国家地区原生 IP**，兼顾主流流媒体与 AI 全家桶；第四，支持**免翻墙直接访问官网与售后服务**，不用担心订阅到期打不开后台；第五，支持**支付宝、微信支付、USDT（TRC20）**三种付款方式，并提供企业定制方案。需要注意的是 SOGO云 **无免费试用**，但新用户下单使用优惠码 \`sogo10000\` 可享 **9 折优惠**。
-
-## 二、VLESS 协议与线路架构拆解：为什么比老协议更省心？
-
-目前市面上不少老牌机场仍停留在 SS 或 VMess 时代，而 SOGO云直接上了 **VLESS 协议**：
-
-- **握手开销更低、不依赖严格系统时钟**：VLESS 去掉了 VMess 的冗余二次加解密，完全交由外层传输层负责加密。你在用 Cursor、Claude Code 或频繁刷网页发起短连接请求时，首包响应更快；手机全天挂后台也更省电。
-- **IPLC 专线与基础线路清晰分层**：SOGO云在套餐里同时提供常规档位（基础版/优选版/强化版）与「顶级专线版（¥78/月 150GB）」。日常看 4K 视频、刷网页选常规档位即可跑满不限速带宽；如果晚高峰有跨国语音会议、高频远程 SSH 或对丢包零容忍，直接上顶级专线版更有保障（底层原理差异可见 [IPLC 专线与中转机场的区别](/blog/iplc-zhuanxian-vs-zhongzhuan-jichang/)）。
-- **海外技术团队持续维护 + 免翻墙官网**：海外团队负责线路日常调度和工单响应，加上官网免翻墙直连，换设备或续费时无需再满世界找应急节点。
-
-## 三、12+ 国家地区节点覆盖与流媒体 / AI 解锁实战
-
-SOGO云的节点清单比常见只有“港日美新”的小机场丰富得多，覆盖 **香港、台湾、新加坡、日本、美国、马来西亚、英国、法国、德国、土耳其、泰国、巴西** 等 12 个以上国家与地区，并提供原生 IP 支持：
-
-- **流媒体解锁**：支持 **YouTube 4K、Netflix、Disney+、HBO** 等主流平台。看带中文字幕的 Netflix 和 Disney+ 优先选台湾/新加坡节点；追美区 HBO 与完整美剧片库锁美国节点；看日漫选日本节点。遇到本地只显示自制剧或 Disney+ 报 Error 83，记得按 [Netflix/Disney+/TikTok 流媒体分流排障实战](/blog/netflix-zizhiju-disney-83-tiktok-heiping-clash-fenliu/) 关闭 IPv6 并补全 CDN 域名。
-- **AI 服务兼容**：稳定支持 **ChatGPT、Gemini、Claude**。务必在客户端里为 AI 建独立策略组，手动锁死一个固定的新加坡、日本或美国节点，千万别开 \`url-test\` 自动测速来回切地区，也别用香港节点连 AI（防降智和 QUIC 阻断配置参考 [ChatGPT 降智与 QUIC 阻断实战](/blog/chatgpt-jiangzhi-quic-webrtc-clash-peizhi/)）。
-- **冷门地区原生 IP 价值**：英国、法国、德国适合欧洲合规办公与学术访问；马来西亚、泰国适合东南亚跨境业务；土耳其与巴西则是很多玩家办理跨区低价订阅的刚需节点。
-
-## 四、10 档套餐价格精算与优惠码 sogo10000 选型建议
-
-SOGO云把周期订阅与一次性买断包做得非常细，全系列均享不限速与不限设备数：
-
-- **小包-年付版**：¥98.00/年（60GB/月），用 9 折码 \`sogo10000\` 折后约 **¥88.2/年（¥7.35/月）**，轻度办公、AI 问答与多设备轻用性价比极高。
-- **月付五档梯度**：基础版 **¥25/月（150GB）**、优选版 **¥45/月（350GB）**、顶级专线版 **¥78/月（150GB 顶级专线）**、强化版 **¥80/月（5500GB 超大流量）**、顶配版 **¥150/月（1.1TB/月）**。
-- **不限时流量包四档（一次性买断永不过期）**：SOGO基础餐 **¥120/120GB**、SOGO优选餐 **¥250/250GB**、SOGO强化餐 **¥450/500GB**、SOGO至尊餐 **¥850/1.0TB**。
-
-实操买法建议：因为没有免费试用，新手首单先用 \`sogo10000\` 买一个月 **基础版（折后 ¥22.5）**，按 [新机场 72 小时晚高峰验货指南](/blog/xin-jichang-72-xiaoshi-yanhuo-bikeng-zhinan/) 在自家宽带完整测两天晚高峰再决定升年付或不限时；如果已有其他主力机场、只想配一张永不过期的备用卡，**¥120/120GB 不限时基础餐** 放在客户端里容灾非常合适（按量与包月账本对比见 [不限时 vs 包月机场怎么选](/blog/buxianshi-vs-baoyue-jichang-shengqian-bikeng/)）。
-
-## 五、客户端导入注意事项与横向对比
-
-因为使用 **VLESS 协议**，电脑端请直接使用 **Clash Verge Rev（Mihomo 内核）** 或 **v2rayN（Xray 内核）**，不要再用停更的老版 Clash for Windows；iOS 用 **Shadowrocket 小火箭**（全局路由选「配置」并关 IPv6）；安卓用 **v2rayNG / Clash Meta**；软路由玩家强烈推荐 **Sing-box**。
-
-下单前想把 SOGO云和站内头部专线放一起比价：追求金融级 IEPL 榜首稳态看 [云图机场](/brands/yuntu/)（¥25/月起，含 50G/100G 不限时）；预算卡在 ¥18/月 或 ¥89/年 抢全 IPLC 专线看 [光年梯机场](/brands/guangnianti/)；个人单设备追求 ANYCAST 大带宽看 [瞬云机场](/brands/shunyun/)（¥20/月起）。完整参数对照可直接翻阅 [全维度机场横向对比表](/compare/) 与 [高频问题解答库](/faq/)。
-`
-  },
   {
     slug: 'netflix-zizhiju-disney-83-tiktok-heiping-clash-fenliu',
     title: 'Netflix 只显示自制剧、Disney+ 报错 83 与 TikTok 黑屏无网络？流媒体锁区排障、DNS 防泄露与 Clash Verge Rev / Shadowrocket 分流实战',
@@ -1025,7 +1028,7 @@ prepend-rules:
 | 推荐顺位 | 机场品牌 | 线路架构 | 门槛价格 | 协议与客户端兼容性 | 官方注册与测评 |
 | :--- | :--- | :--- | :--- | :--- | :--- |
 | **🥇 首推榜首** | **云图机场** | 金融级 IEPL 内网专线 | **¥25/月起**（另有不限时包） | 原生支持 Clash / 小火箭 / v2rayN 一键导入，24H 零丢包，AI 与 Netflix 全解锁 | [官网直达](https://super.ytjcok.org/#/register?code=COsTypDq) / [深度测评](/brands/yuntu/) |
-| **🥈 次推精选** | **光年梯** | 全 IPLC 物理专线 | **¥18/月**（年付仅 **¥89/年**） | 全节点 1.0x 倍率，支持 2.5Gbps 高速专线与独享私人专线，年付折合 ¥7.4/月 | [官网直达](https://Rumors.gntaff.com/#/?code=Mclks3w5) / [深度测评](/brands/guangnianti/) |
+| **🥈 次推精选** | **光年梯** | 全 IPLC 物理专线 | **¥18/月**（年付仅 **¥89/年**） | 全节点 1.0x 倍率，支持 2.5Gbps 高速专线与独享私人专线，年付折合 ¥7.4/月 | [官网直达](https://vip01.gntvipaff.cc/#/?code=3Nq3FpHu) / [深度测评](/brands/guangnianti/) |
 | **🥉 高速大碗** | **瞬云** | ANYCAST 高速节点 | **¥20/月**（150G/月） | 峰值不限速，YouTube 4K 秒开，适合重度视频追剧党 | [官网直达](https://aaa.jichang.best/#/register?code=SWAVvMOV) / [深度测评](/brands/shunyun/) |
 | **高性价比** | **鲲鹏加速** | 鲲鹏 IPLC 专线 | 按官网为准 | 港日美核心大带宽专线，流媒体与 ChatGPT 稳定解锁 | [官网直达](https://kunpengjiasu.com/#/register?code=Yd7XpCEQ) |
 | **平价入门** | **边界云** | IPLC 专线节点 | **¥15/月起** | 低门槛月付专线，全平台客户端通用订阅 | [官网直达](https://www.bianjiecloud.com/r/GCYFYL) |
@@ -1035,7 +1038,7 @@ prepend-rules:
 ## 三、三大主流客户端核心优缺点深度对比
 
 ### 1. Clash 系列（Clash Verge Rev / Clash Meta）—— 分流之王
-* **为什么大家都爱用 Clash**：它最大的强项是 **「自动规则分流 (Rule 模式)」**。像 [**云图**](https://super.ytjcok.org/#/register?code=COsTypDq) 或 [**光年梯**](https://Rumors.gntaff.com/#/?code=Mclks3w5) 的订阅链接导入 Clash 后，本身就自带了精细的分流策略组——你刷国内抖音、B站、淘宝时完全不经过代理服务器，网速飞快且不扣套餐流量；一打开 Google、YouTube、ChatGPT，软件毫秒级自动切到海外专线。
+* **为什么大家都爱用 Clash**：它最大的强项是 **「自动规则分流 (Rule 模式)」**。像 [**云图**](https://super.ytjcok.org/#/register?code=COsTypDq) 或 [**光年梯**](https://vip01.gntvipaff.cc/#/?code=3Nq3FpHu) 的订阅链接导入 Clash 后，本身就自带了精细的分流策略组——你刷国内抖音、B站、淘宝时完全不经过代理服务器，网速飞快且不扣套餐流量；一打开 Google、YouTube、ChatGPT，软件毫秒级自动切到海外专线。
 * **进阶大招**：支持一键开启 **TUN 模式（虚拟网卡）**，连电脑上的 Steam 游戏更新、终端命令行、桌面版 Claude/Telegram 都能全盘接管加速。
 * 👉 完整图文教程：[Clash Verge 2026 保姆级使用指南](/blog/clash-jiaocheng-2026/)
 
@@ -1097,7 +1100,7 @@ prepend-rules:
    * **价格与入口**：¥25/月起（150G）→ [点击直达云图官网](https://super.ytjcok.org/#/register?code=COsTypDq) | [查看实测报告](/brands/yuntu/)
 2. **🥈 光年梯机场（次推精选 · 全 IPLC 专线）**
    * **Clash 适配亮点**：支持一键唤起 Clash Verge 自动导入配置，全程 2.5Gbps IPLC 内网专线，年付限时套餐仅 **¥89/年**（折合 ¥7.4/月，且不限同时在线客户端数量）。
-   * **价格与入口**：¥18/月 或 ¥89/年 → [点击直达光年梯官网](https://Rumors.gntaff.com/#/?code=Mclks3w5) | [查看实测报告](/brands/guangnianti/)
+   * **价格与入口**：¥18/月 或 ¥89/年 → [点击直达光年梯官网](https://vip01.gntvipaff.cc/#/?code=3Nq3FpHu) | [查看实测报告](/brands/guangnianti/)
 3. **🥉 瞬云 & 边界云（高性价比大带宽 / 平价月付）**
    * **瞬云（¥20/月）**：ANYCAST 高速大带宽节点，4K 视频秒加载 → [直达瞬云官网](https://aaa.jichang.best/#/register?code=SWAVvMOV)
    * **边界云（¥15/月）**：平价 IPLC 专线月付优选，新手试水零压力 → [直达边界云官网](https://www.bianjiecloud.com/r/GCYFYL)
@@ -1106,7 +1109,7 @@ prepend-rules:
 
 ## 三、Clash Verge Rev 必学的 4 个黄金设置技巧
 
-把 [**云图**](https://super.ytjcok.org/#/register?code=COsTypDq) 或 [**光年梯**](https://Rumors.gntaff.com/#/?code=Mclks3w5) 的订阅导入 Clash Verge 后，顺手做好这 4 个设置，体验直接拉满：
+把 [**云图**](https://super.ytjcok.org/#/register?code=COsTypDq) 或 [**光年梯**](https://vip01.gntvipaff.cc/#/?code=3Nq3FpHu) 的订阅导入 Clash Verge 后，顺手做好这 4 个设置，体验直接拉满：
 
 ### 1. 给 ChatGPT / Claude 单独锁定纯净节点（防封号必做）
 点击左侧 **「代理 (Proxies)」**，确保顶部模式选在 **「规则 (Rule)」**。
@@ -1163,7 +1166,7 @@ Windows 电脑如果直接长按电源键强制关机，下次开机时可能会
 ### 2. 小火箭怎么导入机场节点？
 1. 先在手机浏览器里注册好一家支持一键导入的主力专线机场：
    * 🥇 **首选云图机场（¥25/月起，金融级 IEPL 专线）**：[点击打开云图官网](https://super.ytjcok.org/#/register?code=COsTypDq)
-   * 🥈 **次选光年梯（¥18/月 或 年付 ¥89/年，全 IPLC 专线）**：[点击打开光年梯官网](https://Rumors.gntaff.com/#/?code=Mclks3w5)
+   * 🥈 **次选光年梯（¥18/月 或 年付 ¥89/年，全 IPLC 专线）**：[点击打开光年梯官网](https://vip01.gntvipaff.cc/#/?code=3Nq3FpHu)
    * 🥉 **平价月付备选**：[瞬云（¥20/月）](https://aaa.jichang.best/#/register?code=SWAVvMOV) 或 [边界云（¥15/月）](https://www.bianjiecloud.com/r/GCYFYL)
 2. 登录机场仪表盘，点击 **「一键导入 Shadowrocket」** 按钮，手机会自动弹窗跳转进小火箭并添加好全部全球节点。
 3. 如果想手动添加：复制机场后台的“订阅链接”，打开小火箭点右上角 **「+」** -> 类型选 **「Subscribe」** -> 把链接粘贴到 **URL** 栏 -> 点右上角存储。
@@ -1195,7 +1198,7 @@ Windows 电脑如果直接长按电源键强制关机，下次开机时可能会
 ## 三、手机挂梯子如何做到既省电又不掉线？
 
 1. **锁定后台防杀进程**：国产安卓手机（小米澎湃 OS、华为鸿蒙、OPPO ColorOS、vivo OriginOS）默认省电策略很激进。建议在手机多任务界面把 Clash Meta 或 v2rayNG 往下拉“加锁”，并在电池设置里设为 **「允许后台高耗电 / 无限制」**，否则锁屏 5 分钟就会被系统杀掉断开。
-2. **优先选 SS / Trojan 专线节点**：相比复杂的双层混淆协议，[**云图**](https://super.ytjcok.org/#/register?code=COsTypDq) 和 [**光年梯**](https://Rumors.gntaff.com/#/?code=Mclks3w5) 采用的内网专线轻量加密协议在手机端 CPU 占用极低，全天挂着耗电量不到 3%。
+2. **优先选 SS / Trojan 专线节点**：相比复杂的双层混淆协议，[**云图**](https://super.ytjcok.org/#/register?code=COsTypDq) 和 [**光年梯**](https://vip01.gntvipaff.cc/#/?code=3Nq3FpHu) 采用的内网专线轻量加密协议在手机端 CPU 占用极低，全天挂着耗电量不到 3%。
 
 更多详细的图文排障可以参考本站的 [iOS 小火箭专项教程](/blog/shadowrocket-jiaocheng/) 与 [机场横向参数对比表](/compare/)。
 `
@@ -1226,7 +1229,7 @@ Windows 电脑如果直接长按电源键强制关机，下次开机时可能会
 | 排名 | 机场名称 | 线路级别 | 起步价格 | 适用人群与核心亮点 | 最新官网直达 |
 | :--- | :--- | :--- | :--- | :--- | :--- |
 | **🥇 NO.1** | **云图（首推）** | 金融级 IEPL 专线 | **¥25/月**（另有不限时包） | **综合实测榜首**：24H 零丢包、原生 IP 解锁 ChatGPT/Claude/Netflix、工单秒回 | [官网注册](https://super.ytjcok.org/#/register?code=COsTypDq) / [查看测评](/brands/yuntu/) |
-| **🥈 NO.2** | **光年梯（次推）** | 全 IPLC 内网专线 | **¥18/月**（年付仅 ¥89） | **年付性价比王**：全程 2.5Gbps 专线、支持独享私人专线、年付折合 ¥7.4/月 | [官网注册](https://Rumors.gntaff.com/#/?code=Mclks3w5) / [查看测评](/brands/guangnianti/) |
+| **🥈 NO.2** | **光年梯（次推）** | 全 IPLC 内网专线 | **¥18/月**（年付仅 ¥89） | **年付性价比王**：全程 2.5Gbps 专线、支持独享私人专线、年付折合 ¥7.4/月 | [官网注册](https://vip01.gntvipaff.cc/#/?code=3Nq3FpHu) / [查看测评](/brands/guangnianti/) |
 | **🥉 NO.3** | **瞬云** | ANYCAST 高速专线 | **¥20/月**（150G/月） | **4K 视频大碗首选**：峰值不限速、每月重置流量、拖动 4K 视频进度条秒加载 | [官网注册](https://aaa.jichang.best/#/register?code=SWAVvMOV) / [查看测评](/brands/shunyun/) |
 | **NO.4** | **鲲鹏加速** | 鲲鹏高速 IPLC 专线 | 按官网为准 | **大带宽多地区**：港日美核心专线覆盖，高峰期稳定不掉速 | [官网注册](https://kunpengjiasu.com/#/register?code=Yd7XpCEQ) |
 | **NO.5** | **边界云** | 高性价比 IPLC 专线 | **¥15/月** | **平价月付优选**：门槛低至 15 元/月，流媒体与 AI 全解锁，新手试水无压力 | [官网注册](https://www.bianjiecloud.com/r/GCYFYL) |
@@ -1241,7 +1244,7 @@ Windows 电脑如果直接长按电源键强制关机，下次开机时可能会
 
 ### 1. 物理内网专线（IEPL / IPLC）立大功
 普通便宜机场走的是公网直连，数据包出国必须挤过拥堵的国际公网出口，遇到防火墙随机丢包直接瘫痪。
-而像首推的 [**云图**](https://super.ytjcok.org/#/register?code=COsTypDq)（采用金融级 IEPL 专线）和次推的 [**光年梯**](https://Rumors.gntaff.com/#/?code=Mclks3w5)（采用深港/沪日 IPLC 专线），它们的数据包在广深或上海机房直接进入运营商物理隔离的内网光缆，**完全不过公网防火墙**，延迟全天保持在一条水平线上。
+而像首推的 [**云图**](https://super.ytjcok.org/#/register?code=COsTypDq)（采用金融级 IEPL 专线）和次推的 [**光年梯**](https://vip01.gntvipaff.cc/#/?code=3Nq3FpHu)（采用深港/沪日 IPLC 专线），它们的数据包在广深或上海机房直接进入运营商物理隔离的内网光缆，**完全不过公网防火墙**，延迟全天保持在一条水平线上。
 
 ### 2. 原生落地 IP 持续维护
 2026 年各大海外平台对机房 IP 查得越来越严。靠谱的大机场会有专人维护落地 IP 池，一旦某个日本或美国 IP 被 OpenAI 或 Netflix 标记，后台会自动通过 DNS 分流切换到干净的原生 IP 上，用户端完全无感知。
@@ -1253,7 +1256,7 @@ Windows 电脑如果直接长按电源键强制关机，下次开机时可能会
 * **主力重度用户（每天工作离不开 Google / AI / 外贸沟通）**：
   闭眼入 [**云图机场**](https://super.ytjcok.org/#/register?code=COsTypDq) 的「岚图（¥25/月 150G）」或「梦图（¥49/月 300G）」，稳定度是生产力第一保障。
 * **精打细算 / 备用双持党**：
-  主力用云图，同时花 **¥89 买一年** [**光年梯**](https://Rumors.gntaff.com/#/?code=Mclks3w5) 的年付限时专线套餐（折合每月才 7 块多），或者选 **¥15/月** 的 [**边界云**](https://www.bianjiecloud.com/r/GCYFYL) 作为日常平价月付，两家不同上游的专线机场在 Clash 里共存，全年 365 天永不失联。
+  主力用云图，同时花 **¥89 买一年** [**光年梯**](https://vip01.gntvipaff.cc/#/?code=3Nq3FpHu) 的年付限时专线套餐（折合每月才 7 块多），或者选 **¥15/月** 的 [**边界云**](https://www.bianjiecloud.com/r/GCYFYL) 作为日常平价月付，两家不同上游的专线机场在 Clash 里共存，全年 365 天永不失联。
 
 ---
 
@@ -1310,9 +1313,9 @@ OpenAI 和 Anthropic（Claude 母公司）的风控系统会实时扫描访问�
 * 👉 [直达云图官网注册](https://super.ytjcok.org/#/register?code=COsTypDq) | [阅读云图深度测评](/brands/yuntu/)
 
 ### 🥈 2. 次推优选：光年梯机场（全 IPLC 专线 + 原生解锁）
-* **为什么推荐**：[**光年梯**](https://Rumors.gntaff.com/#/?code=Mclks3w5) 全节点 100% 走 IPLC 专线，内置 AI 专属分流解锁规则，即使你日常挂在香港节点刷网页，访问 ChatGPT 时也会在远端自动分流到纯净的解锁落地。
+* **为什么推荐**：[**光年梯**](https://vip01.gntvipaff.cc/#/?code=3Nq3FpHu) 全节点 100% 走 IPLC 专线，内置 AI 专属分流解锁规则，即使你日常挂在香港节点刷网页，访问 ChatGPT 时也会在远端自动分流到纯净的解锁落地。
 * **价格**：入门版 ¥18/月，爆款年付套餐仅 **¥89/年**（折合每月 ¥7.4）。
-* 👉 [直达光年梯官网注册](https://Rumors.gntaff.com/#/?code=Mclks3w5) | [阅读光年梯深度测评](/brands/guangnianti/)
+* 👉 [直达光年梯官网注册](https://vip01.gntvipaff.cc/#/?code=3Nq3FpHu) | [阅读光年梯深度测评](/brands/guangnianti/)
 
 ### 🥉 3. 高性价比备选：瞬云 & 边界云
 * [**瞬云机场**](https://aaa.jichang.best/#/register?code=SWAVvMOV)（¥20/月，ANYCAST 高速节点）与 [**边界云**](https://www.bianjiecloud.com/r/GCYFYL)（¥15/月起，高性价比专线）同样全线支持 ChatGPT 与主流 AI 工具解锁，适合作为日常高性价比之选。
@@ -1382,10 +1385,10 @@ OpenAI 和 Anthropic（Claude 母公司）的风控系统会实时扫描访问�
 * 👉 [前往云图官网注册](https://super.ytjcok.org/#/register?code=COsTypDq) | [查看云图实测详情](/brands/yuntu/)
 
 ### 🥈 方案二：光年梯机场（高性价比主力 + 企业独享私人专线）
-[**光年梯机场**](https://Rumors.gntaff.com/#/?code=Mclks3w5) 非常适合两类出海人群：
+[**光年梯机场**](https://vip01.gntvipaff.cc/#/?code=3Nq3FpHu) 非常适合两类出海人群：
 * **个人 SOHO 外贸 / 跨境卖家**：可以选它的入门版（¥18/月）或 **年付限时套餐（¥89/年，不限制同时在线客户端设备数！）**，把手里的好几台测试手机全挂上也不会因为设备超限被踢下线。
 * **跨境电商团队 / 直播工作室**：光年梯专门提供 **「独享私人专线（¥680/月）」** 套餐，给你的团队分配独立专属带宽与定制通道，彻底与普通散户隔离，最大化保障账号安全与直播流畅度。
-* 👉 [前往光年梯官网注册](https://Rumors.gntaff.com/#/?code=Mclks3w5) | [查看光年梯实测详情](/brands/guangnianti/)
+* 👉 [前往光年梯官网注册](https://vip01.gntvipaff.cc/#/?code=3Nq3FpHu) | [查看光年梯实测详情](/brands/guangnianti/)
 
 ### 🥉 方案三：平价备选双持（瞬云 / 鲲鹏加速 / 边界云）
 老外贸人都懂一个道理：**生产环境永远要准备一主一备两家机场**。万一某天海底光缆故障或单一家机房维护，切到备用订阅 3 秒钟就能继续开会接单：
@@ -1658,7 +1661,7 @@ OpenAI (ChatGPT/Claude) 和 Netflix 对机房 IP 的拦截极严。只有配置�
 - **解锁能力**：ChatGPT / Claude / Netflix / TikTok / Disney+ 全原生 100% 解锁
 - **在线设备**：多设备同时在线，全节点 x1 高峰满速
 - **实测体验**：光年梯是 2026 年编辑部测试中综合表现最好的物理专线服务商。在晚高峰（20:00 - 23:00）电信/联通/移动三网实测丢包率稳定为 0%，全节点 1 倍率扣费，极速响应。提供独享私人专线与独立专属带宽，为商业办公、AI 开发与 4K 追剧提供无差别极致体验。
-- **官网入口**：[前往光年梯官网注册 🚀](https://Rumors.gntaff.com/#/?code=Mclks3w5)
+- **官网入口**：[前往光年梯官网注册 🚀](https://vip01.gntvipaff.cc/#/?code=3Nq3FpHu)
 
 ### 🥈 2. [云图机场](/brands/yuntu/) — 稳定办公首选 · 金融级专线
 
@@ -2027,7 +2030,7 @@ IEPL 是新一代基于二层以太网的专线服务。
 
 **综合评分：9.8/10**
 
-注册链接：[点击注册光年梯](https://Rumors.gntaff.com/#/?code=Mclks3w5)
+注册链接：[点击注册光年梯](https://vip01.gntvipaff.cc/#/?code=3Nq3FpHu)
 
 用了将近一年，是我目前主力在用的一家。线路是IPLC专线，高峰期速度基本没有明显波动。
 
@@ -2431,7 +2434,7 @@ iOS：**Shadowrocket**（小火箭），App Store 美区购买，约3美元。�
 
 **光年梯** — IPLC专线，¥18/月起，年付仅¥89/年
 [查看光年梯详情](/brands/guangnianti/)
-→ [立即注册](https://Rumors.gntaff.com/#/?code=Mclks3w5)
+→ [立即注册](https://vip01.gntvipaff.cc/#/?code=3Nq3FpHu)
 
 **云图** — IEPL专线，¥25/月起，老牌稳定
 [查看云图详情](/brands/yuntu/)
@@ -2881,7 +2884,7 @@ Spotify 在中国没有官方服务，需要代理才能访问。同样有低价
 - ChatGPT：美国节点 ✅ / 日本节点 ✅
 - YouTube：全节点可用 ✅
 
-→ [注册光年梯](https://Rumors.gntaff.com/#/?code=Mclks3w5) | [详细测评](/brands/guangnianti/)
+→ [注册光年梯](https://vip01.gntvipaff.cc/#/?code=3Nq3FpHu) | [详细测评](/brands/guangnianti/)
 
 ### 云图
 
@@ -2993,7 +2996,7 @@ ANYCAST线路，流媒体解锁能力中等，部分节点支持 Netflix，需�
 - 解锁：Netflix 全解锁、ChatGPT 可用、Disney+ 支持
 - 适合：日常重度使用，对稳定性有要求的用户
 
-[注册光年梯](https://Rumors.gntaff.com/#/?code=Mclks3w5) | [详细测评](/brands/guangnianti/)
+[注册光年梯](https://vip01.gntvipaff.cc/#/?code=3Nq3FpHu) | [详细测评](/brands/guangnianti/)
 
 ### 第二名：云图——金融级IEPL专线
 
@@ -3060,7 +3063,7 @@ iOS 推荐 Shadowrocket（小火箭），在美区 App Store 下载，售价 \$2
 - 解锁齐全：Netflix、ChatGPT、Disney+ 全支持
 - 订阅格式标准：支持 Clash、Shadowrocket 等主流客户端
 
-[点击注册光年梯](https://Rumors.gntaff.com/#/?code=Mclks3w5)
+[点击注册光年梯](https://vip01.gntvipaff.cc/#/?code=3Nq3FpHu)
 
 注册完成后，在机场控制台找到"订阅链接"或"一键导入"按钮，复制那个 https:// 开头的链接，后面要用到。
 
@@ -3259,7 +3262,7 @@ App Store 里有大量标榜"免费VPN"的应用。大部分靠收集用户数�
 
 目前最划算的方案是光年梯的年付套餐：¥89/年，折合每月不到 ¥8，比很多视频会员还便宜。这个价格对应的是全 IPLC 专线、Netflix 全解锁、ChatGPT 可用的完整体验。
 
-[查看光年梯套餐](https://Rumors.gntaff.com/#/?code=Mclks3w5)
+[查看光年梯套餐](https://vip01.gntvipaff.cc/#/?code=3Nq3FpHu)
 
 如果你每个月用梯子的频率比较低（偶尔查资料），可以选月付方案，按需购买。
 
@@ -3284,7 +3287,7 @@ App Store 里有大量标榜"免费VPN"的应用。大部分靠收集用户数�
 综合稳定性、价格、解锁能力，推荐这三家：
 
 **光年梯**（首推）— 全IPLC专线，年付 ¥89 最划算
-[立即注册](https://Rumors.gntaff.com/#/?code=Mclks3w5) | [查看测评](/brands/guangnianti/)
+[立即注册](https://vip01.gntvipaff.cc/#/?code=3Nq3FpHu) | [查看测评](/brands/guangnianti/)
 
 **云图** — 金融级IEPL专线，¥25/月起
 [立即注册](https://super.ytjcok.org/#/register?code=COsTypDq) | [查看测评](/brands/yuntu/)
@@ -3325,7 +3328,7 @@ App Store 里有大量标榜"免费VPN"的应用。大部分靠收集用户数�
 | 机场名称 | 线路类型 | 门槛价格 | 核心优势 | 官方入口与测评 |
 |---------|---------|---------|---------|--------------|
 | **云图（首推）** | 金融级IEPL专线 | ¥25/月起 | 综合实测榜首、24H极致稳定、流媒体与AI原生IP全解锁 | [官网直达](https://super.ytjcok.org/#/register?code=COsTypDq) / [深度测评](/brands/yuntu/) |
-| **光年梯（次推）** | 全IPLC内网专线 | ¥18/月（年付¥89） | 晚高峰满速、支持独享私人专线、年付性价比极高 | [官网直达](https://Rumors.gntaff.com/#/?code=Mclks3w5) / [深度测评](/brands/guangnianti/) |
+| **光年梯（次推）** | 全IPLC内网专线 | ¥18/月（年付¥89） | 晚高峰满速、支持独享私人专线、年付性价比极高 | [官网直达](https://vip01.gntvipaff.cc/#/?code=3Nq3FpHu) / [深度测评](/brands/guangnianti/) |
 | **瞬云** | ANYCAST高速 | ¥20/月起 | 带宽充裕、大流量下载与4K秒开、多地区节点丰富 | [官网直达](https://aaa.jichang.best/#/register?code=SWAVvMOV) / [深度测评](/brands/shunyun/) |
 
 想知道更多候选名单，也可以直接翻看本站实时维护的 [机场导航与品牌库大全](/brands/)。
@@ -3341,14 +3344,14 @@ App Store 里有大量标榜"免费VPN"的应用。大部分靠收集用户数�
 如果你受够了晚上8点到11点转圈圈，核心要找的是真正的**稳定机场**、**不掉线机场**和**高峰期稳定机场**。
 
 * **选购核心**：必须认准 IPLC 或 IEPL 专线，避开普通公网直连。专线不经过公网防火墙拥堵路段，自然能做到全天候**网络加速**。
-* **场景首选**：[**云图**](https://super.ytjcok.org/#/register?code=COsTypDq) 与 [**光年梯**](https://Rumors.gntaff.com/#/?code=Mclks3w5)。实测电信、联通、移动三网在晚高峰 21:00 依然能跑满 200-300Mbps 以上，属于典型的**高速机场**与**低延迟机场**，平时拿来当港服、日服的轻量**游戏机场**也完全够用。
+* **场景首选**：[**云图**](https://super.ytjcok.org/#/register?code=COsTypDq) 与 [**光年梯**](https://vip01.gntvipaff.cc/#/?code=3Nq3FpHu)。实测电信、联通、移动三网在晚高峰 21:00 依然能跑满 200-300Mbps 以上，属于典型的**高速机场**与**低延迟机场**，平时拿来当港服、日服的轻量**游戏机场**也完全够用。
 
 ### 2. 流媒体与 4K 影音场景（Netflix / Disney+ / YouTube）
 
 买机场主要为了追剧看视频，那就得盯紧**流媒体机场**和**解锁流媒体机场**。
 
 * **选购核心**：一是要有动态 DNS 解锁或原生节点，二是要带宽够大，否则看 **YouTube 机场** 4K 60帧视频会频繁缓冲。
-* **场景首选**：[**云图**](https://super.ytjcok.org/#/register?code=COsTypDq)、[**光年梯**](https://Rumors.gntaff.com/#/?code=Mclks3w5) 和 [**瞬云**](https://aaa.jichang.best/#/register?code=SWAVvMOV)。这两家的香港、台湾、新加坡、日本、美国节点均自带流媒体解锁机制，Netflix 非自制剧、Disney+、HBO Max 开箱即看，不需要自己折腾解锁脚本。
+* **场景首选**：[**云图**](https://super.ytjcok.org/#/register?code=COsTypDq)、[**光年梯**](https://vip01.gntvipaff.cc/#/?code=3Nq3FpHu) 和 [**瞬云**](https://aaa.jichang.best/#/register?code=SWAVvMOV)。这两家的香港、台湾、新加坡、日本、美国节点均自带流媒体解锁机制，Netflix 非自制剧、Disney+、HBO Max 开箱即看，不需要自己折腾解锁脚本。
 
 ### 3. ChatGPT / Claude / AI 生产力场景
 
@@ -3362,7 +3365,7 @@ App Store 里有大量标榜"免费VPN"的应用。大部分靠收集用户数�
 做海外业务的朋友经常找**外贸机场**、**跨境电商机场**、**出海机场**，或者专门跑短视频的**直播机场**、**TikTok 机场**，以及高校科研用的**办公机场**、**远程办公机场**、**学术机场**。
 
 * **选购核心**：这类场景第一优先级永远是“不断连”和“IP 地区精准”。开海外视频会议、挂店铺后台、查 Google Scholar 文献，最怕中途断流或 IP 乱跳。
-* **场景首选**：[**云图**](https://super.ytjcok.org/#/register?code=COsTypDq)（适合高频远程办公与外贸沟通）+ [**光年梯**](https://Rumors.gntaff.com/#/?code=Mclks3w5)（备选双持，防止单一家维护影响业务）。
+* **场景首选**：[**云图**](https://super.ytjcok.org/#/register?code=COsTypDq)（适合高频远程办公与外贸沟通）+ [**光年梯**](https://vip01.gntvipaff.cc/#/?code=3Nq3FpHu)（备选双持，防止单一家维护影响业务）。
 
 ---
 
@@ -3395,7 +3398,7 @@ App Store 里有大量标榜"免费VPN"的应用。大部分靠收集用户数�
 * **日本机场**：综合体验仅次于香港。兼顾低延迟与高解锁，既是主力**日本游戏机场**，也是访问 AI 和日区流媒体的**日本原生 IP 机场**首选。
 * **新加坡机场 / 韩国机场**：东南亚与东亚核心枢纽，**新加坡专线机场**延迟在 50-70ms 左右，既能上 ChatGPT 又能看 Netflix，非常适合作为全能默认节点。
 * **美国机场**：AI 解锁最稳、流媒体片源最全的**美国流媒体机场**。虽然物理延迟在 150-180ms 左右，但专线加持下看视频、用 Claude/ChatGPT 完全不卡。
-* **欧洲与东南亚小众地区**：像**英国机场**、**德国机场**、**法国机场**，以及做跨境虾皮（Shopee）和 TikTok 东南亚本土店常用的**马来西亚机场**、**泰国机场**、**越南机场**、**菲律宾机场**，在首推的 [云图](https://super.ytjcok.org/#/register?code=COsTypDq) 和次推的 [光年梯](https://Rumors.gntaff.com/#/?code=Mclks3w5) 套餐里都有覆盖。
+* **欧洲与东南亚小众地区**：像**英国机场**、**德国机场**、**法国机场**，以及做跨境虾皮（Shopee）和 TikTok 东南亚本土店常用的**马来西亚机场**、**泰国机场**、**越南机场**、**菲律宾机场**，在首推的 [云图](https://super.ytjcok.org/#/register?code=COsTypDq) 和次推的 [光年梯](https://vip01.gntvipaff.cc/#/?code=3Nq3FpHu) 套餐里都有覆盖。
 
 ---
 
@@ -3453,7 +3456,7 @@ App Store 里有大量标榜"免费VPN"的应用。大部分靠收集用户数�
 现在每个人手里都有手机、电脑、平板，买之前一定要看清**设备数限制**。
 
 * 有些廉价机场限制同时只能 1-2 台设备在线，家里电脑开着，手机出门连上就会被挤下线甚至封号。
-* 优质的主力机场（如首推的 [**云图**](https://super.ytjcok.org/#/register?code=COsTypDq)、次推的 [**光年梯**](https://Rumors.gntaff.com/#/?code=Mclks3w5)）本身就是宽松的**多设备机场**或软性**不限设备机场**，只要不是几十人恶意共享账号，自己全家手机、Mac、Windows 同时挂着完全没问题。
+* 优质的主力机场（如首推的 [**云图**](https://super.ytjcok.org/#/register?code=COsTypDq)、次推的 [**光年梯**](https://vip01.gntvipaff.cc/#/?code=3Nq3FpHu)）本身就是宽松的**多设备机场**或软性**不限设备机场**，只要不是几十人恶意共享账号，自己全家手机、Mac、Windows 同时挂着完全没问题。
 
 ### 3. 机场审计 vs 无审计机场
 
@@ -3483,7 +3486,7 @@ App Store 里有大量标榜"免费VPN"的应用。大部分靠收集用户数�
 如果你是第一次买，不想研究复杂参数，直接从这三家**机场推荐新手**闭眼入：
 
 * 🥇 **云图（榜首首推）**：金融级 IEPL 专线，24小时零丢包，原生 IP 全解锁，客服响应快，办公、AI 与追剧全能首选 → [直达云图官网](https://super.ytjcok.org/#/register?code=COsTypDq) | [详细测评](/brands/yuntu/)
-* 🥈 **光年梯（高性价比次推）**：全 IPLC 专线，操作后台极简，自带一键导入客户端按钮，年付 ¥89 性价比极高 → [直达光年梯官网](https://Rumors.gntaff.com/#/?code=Mclks3w5) | [详细测评](/brands/guangnianti/)
+* 🥈 **光年梯（高性价比次推）**：全 IPLC 专线，操作后台极简，自带一键导入客户端按钮，年付 ¥89 性价比极高 → [直达光年梯官网](https://vip01.gntvipaff.cc/#/?code=3Nq3FpHu) | [详细测评](/brands/guangnianti/)
 * 🥉 **瞬云（大碗高速）**：节点覆盖广，带宽大，适合重度视频党 → [直达瞬云官网](https://aaa.jichang.best/#/register?code=SWAVvMOV) | [详细测评](/brands/shunyun/)
 `
   },
@@ -3566,7 +3569,7 @@ App Store 里有大量标榜"免费VPN"的应用。大部分靠收集用户数�
 
 2. **光年梯（次推：高性价比 IPLC 专线）**
    全节点采用深港、沪日 IPLC 内网专线传输，入门月付 ¥18/月、年付套餐仅 ¥89/年（折合 ¥7.4/月），兼顾专线稳定性与高性价比。
-   👉 [前往光年梯官网注册](https://Rumors.gntaff.com/#/?code=Mclks3w5) | [查看实测数据](/brands/guangnianti/)
+   👉 [前往光年梯官网注册](https://vip01.gntvipaff.cc/#/?code=3Nq3FpHu) | [查看实测数据](/brands/guangnianti/)
 `
   },
   {
@@ -3617,7 +3620,7 @@ App Store 里有大量标榜"免费VPN"的应用。大部分靠收集用户数�
 高倍率本身不是坑，但**不透明的暗改倍率**绝对是坑。选购和使用时要注意这三点：
 
 * **避开全线高倍率的虚假大流量机场**：有些不良机场宣传“10块钱 500G 超大流量”，结果买完导入一看，所有好用的专线节点全是 **5x 甚至 10x 倍率**，折算下来实际可用只有 50G，这叫典型的“倍率虚标”。
-* **优先选全线 1 倍率的主力专线机场**：比如本站首推的 [**云图**](https://super.ytjcok.org/#/register?code=COsTypDq) 和次推的 [**光年梯**](https://Rumors.gntaff.com/#/?code=Mclks3w5)，主力 IPLC/IEPL 专线节点清一色实打实的 **1.0x 标准倍率**，100G 就是实打实的 100G 专线流量，没有任何套路。
+* **优先选全线 1 倍率的主力专线机场**：比如本站首推的 [**云图**](https://super.ytjcok.org/#/register?code=COsTypDq) 和次推的 [**光年梯**](https://vip01.gntvipaff.cc/#/?code=3Nq3FpHu)，主力 IPLC/IEPL 专线节点清一色实打实的 **1.0x 标准倍率**，100G 就是实打实的 100G 专线流量，没有任何套路。
 * **下载大文件前看一眼节点后缀**：更新 Steam 游戏、下载几十 G 的 AI 模型时，切忌挂着 2x/3x 的高倍率家宽节点。
 
 ---
@@ -3677,7 +3680,7 @@ App Store 里有大量标榜"免费VPN"的应用。大部分靠收集用户数�
 
 ## 三、手把手教你导入订阅链接（三步搞定）
 
-不管你买的是首推的 [**云图**](https://super.ytjcok.org/#/register?code=COsTypDq) 还是 [**光年梯**](https://Rumors.gntaff.com/#/?code=Mclks3w5)，导入流程都高度一致：
+不管你买的是首推的 [**云图**](https://super.ytjcok.org/#/register?code=COsTypDq) 还是 [**光年梯**](https://vip01.gntvipaff.cc/#/?code=3Nq3FpHu)，导入流程都高度一致：
 
 ### 第一步：在机场官网复制订阅地址
 
@@ -3772,7 +3775,7 @@ App Store 里有大量标榜"免费VPN"的应用。大部分靠收集用户数�
 3. **切换本地网络 DNS**：把电脑或路由器的首选 DNS 改为 223.5.5.5（阿里）或 119.29.29.29（腾讯），避免本地运营商 DNS 劫持解析。
 4. **开启 TUN 模式（虚拟网卡模式）**：如果部分桌面软件或游戏加速效果不好，在 Clash Verge 里打开 TUN 模式接管底层流量。
 5. **终极方案：换真正的 IPLC / IEPL 专线机场**
-   如果你买的是十几块钱一年的公网直连机场，晚高峰国际出口物理拥堵是无解的，怎么调客户端都没用。直接换成像首推的 [**云图**](https://super.ytjcok.org/#/register?code=COsTypDq) 或 [**光年梯**](https://Rumors.gntaff.com/#/?code=Mclks3w5) 这样的真内网专线机场，才能从根源上告别晚高峰卡顿。
+   如果你买的是十几块钱一年的公网直连机场，晚高峰国际出口物理拥堵是无解的，怎么调客户端都没用。直接换成像首推的 [**云图**](https://super.ytjcok.org/#/register?code=COsTypDq) 或 [**光年梯**](https://vip01.gntvipaff.cc/#/?code=3Nq3FpHu) 这样的真内网专线机场，才能从根源上告别晚高峰卡顿。
 
 ---
 
@@ -3782,7 +3785,7 @@ App Store 里有大量标榜"免费VPN"的应用。大部分靠收集用户数�
 
 1. **使用机场备用网址 / 备用入口**：正规大机场都会准备多个防失联域名。你可以随时来本站的 [品牌库导航](/brands/) 或 [跑路预警与状态看板](/airport-status/) 获取各家机场最新可用的官方入口：
    * **云图最新可用官网（首推）**：[点击直达](https://super.ytjcok.org/#/register?code=COsTypDq)
-   * **光年梯最新可用官网（次推）**：[点击直达](https://Rumors.gntaff.com/#/?code=Mclks3w5)
+   * **光年梯最新可用官网（次推）**：[点击直达](https://vip01.gntvipaff.cc/#/?code=3Nq3FpHu)
    * **瞬云最新可用官网**：[点击直达](https://aaa.jichang.best/#/register?code=SWAVvMOV)
 2. **登录后台更换新的订阅域名**：进入最新官网后，重新复制一次订阅链接导入客户端，即可恢复全部节点。
 3. **加入防失联 Telegram 频道**：建议关注本站的 [TG 通知频道](https://t.me/rumors6688)，第一时间获取主流机场域名变更与网络避坑提醒。
@@ -3827,7 +3830,7 @@ App Store 里有大量标榜"免费VPN"的应用。大部分靠收集用户数�
 
 ### 1. Netflix / Disney+ / 地区限定流媒体（流媒体机场需求）
 Netflix 对版权保护非常严格：如果用普通广播 IP，你只能看到 Netflix 自制剧（Original），搜不到《老友记》《绝命毒师》等第三方版权大片。
-* **解决方案**：使用带有原生 IP 节点或内置 DNS 原生解锁的机场（如 [**光年梯**](https://Rumors.gntaff.com/#/?code=Mclks3w5) 和 [**瞬云**](https://aaa.jichang.best/#/register?code=SWAVvMOV)），即可解锁全库非自制剧与当地语言中文字幕。更多流媒体技巧可见：[流媒体解锁完整指南](/blog/liujingjie-wanzheng-zhinan/)。
+* **解决方案**：使用带有原生 IP 节点或内置 DNS 原生解锁的机场（如 [**光年梯**](https://vip01.gntvipaff.cc/#/?code=3Nq3FpHu) 和 [**瞬云**](https://aaa.jichang.best/#/register?code=SWAVvMOV)），即可解锁全库非自制剧与当地语言中文字幕。更多流媒体技巧可见：[流媒体解锁完整指南](/blog/liujingjie-wanzheng-zhinan/)。
 
 ### 2. TikTok 运营与海外短视频直播（TikTok 机场 / 直播机场需求）
 TikTok 不仅检测手机拔卡和定位，还会严格校验 IP 的地区与纯净度。如果用劣质机房 IP，轻则刷不出视频黑屏，重则发出去的视频 **0 播放量（被判定为机器号限流）**。
@@ -3855,7 +3858,7 @@ OpenAI 和 Anthropic（Claude）对普通数据中心 IP 封禁非常狠，经�
 不需要自己花几百块钱去单买昂贵的海外家宽，目前主流一线专线机场已经把原生解锁做进了标准套餐里：
 
 * **云图（首推）**：金融级 IEPL 专线配合高纯净度海外原生落地 IP，ChatGPT/Claude、Netflix 4K、外贸、TikTok 访问极稳 → [立即注册体验](https://super.ytjcok.org/#/register?code=COsTypDq) | [查看测评](/brands/yuntu/)
-* **光年梯（次推）**：全线 IPLC 专线搭配港、台、日、新、美全区域原生流媒体与 AI 解锁，年付 ¥89 起 → [立即注册体验](https://Rumors.gntaff.com/#/?code=Mclks3w5) | [查看测评](/brands/guangnianti/)
+* **光年梯（次推）**：全线 IPLC 专线搭配港、台、日、新、美全区域原生流媒体与 AI 解锁，年付 ¥89 起 → [立即注册体验](https://vip01.gntvipaff.cc/#/?code=3Nq3FpHu) | [查看测评](/brands/guangnianti/)
 `
   }
 ];

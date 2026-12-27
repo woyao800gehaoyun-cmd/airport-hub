@@ -1,0 +1,398 @@
+---
+// src/pages/brands/dengta.astro — 灯塔加速器深度测评
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Header from '../../components/Header.astro';
+import Footer from '../../components/Footer.astro';
+import { getBrandBySlug } from '../../data/brands';
+import { articles } from '../../data/articles';
+
+const brand = getBrandBySlug('dengta')!;
+
+const scoreItems = [
+  { label: '专线分级与晚高峰稳定性', score: 8.9 },
+  { label: '全平台专属客户端上手体验', score: 9.3 },
+  { label: '多设备同时在线与限速表现', score: 8.8 },
+  { label: 'VIP / SVIP 超额不断流实用性', score: 9.1 },
+  { label: '流媒体 / AI 解锁与节点覆盖', score: 8.7 },
+  { label: '年付折扣与升级折算灵活度', score: 8.9 },
+];
+
+const unlockItems = [
+  { name: 'ChatGPT (OpenAI)', icon: '🤖', ok: true },
+  { name: 'Gemini / AI Studio', icon: '♊', ok: true },
+  { name: 'Claude AI', icon: '✨', ok: true },
+  { name: 'YouTube 4K', icon: '▶️', ok: true },
+  { name: 'Netflix 4K', icon: '🎬', ok: true },
+  { name: 'Disney+', icon: '🏰', ok: true },
+  { name: '超额降速不断流', icon: '♾️', ok: true },
+  { name: '全平台专属客户端', icon: '💻', ok: true },
+];
+
+const pricingMatrix = [
+  {
+    name: '入门套餐',
+    badge: '6.7 折年付',
+    traffic: '60 GB / 30天',
+    devices: '3 台同时在线',
+    speed: '100 Mbps',
+    overage: '无超额不断流',
+    network: '普通专线级网络 · 全平台部分节点可用',
+    week: '—',
+    month: '—',
+    quarter: '—',
+    year: '¥120（原价 ¥180）',
+    monthlyAvg: '年付折合 ¥10.0/月',
+    fit: '轻度查资料、日常网页与手机/电脑轻量使用',
+  },
+  {
+    name: '轻量套餐',
+    badge: '7.6 折年付',
+    traffic: '120 GB / 30天',
+    devices: '5 台同时在线',
+    speed: '200 Mbps',
+    overage: '无超额不断流',
+    network: '普通专线级网络 · 全平台部分节点可用',
+    week: '—',
+    month: '¥30',
+    quarter: '¥85',
+    year: '¥260（原价 ¥340）',
+    monthlyAvg: '年付折合 ¥21.7/月',
+    fit: '首次月付试水、中等流量办公与 5 设备多端共享',
+  },
+  {
+    name: 'VIP套餐',
+    badge: '主力推荐 · 8.0 折',
+    traffic: '300 GB / 30天',
+    devices: '8 台同时在线',
+    speed: '300 Mbps',
+    overage: '超额降速 3 Mbps 不断流',
+    network: '高级专线级网络 · 全平台所有节点可用',
+    week: '¥28',
+    month: '¥68',
+    quarter: '¥168',
+    year: '¥400（原价 ¥498）',
+    monthlyAvg: '年付折合 ¥33.3/月',
+    fit: '主力日常、AI 高频办公、流媒体追剧与多设备不断流保障',
+  },
+  {
+    name: 'SVIP套餐',
+    badge: '旗舰大流量 · 8.3 折',
+    traffic: '800 GB / 30天',
+    devices: '10 台同时在线',
+    speed: '500 Mbps',
+    overage: '超额降速 5 Mbps 不断流',
+    network: '高级专线级网络 · 全平台所有节点可用',
+    week: '¥66',
+    month: '¥138',
+    quarter: '¥328',
+    year: '¥660（原价 ¥798）',
+    monthlyAvg: '年付折合 ¥55.0/月',
+    fit: '重度 4K 影音、大流量下载与全家/小团队 10 设备共享',
+  },
+];
+---
+
+<BaseLayout
+  title="2026年灯塔加速器深度测评：4档套餐价格拆解（年付¥120起/VIP超额不断流）与专属客户端实测 | clash-top"
+  description="灯塔加速器（Dengta Cloud）深度测评与完整价目表：全平台专属客户端一键直连（不提供订阅导出），覆盖入门(¥120/年)、轻量(¥30/月)、VIP(¥28/周起，300G+超额降速3Mbps不断流)、SVIP(800G+500Mbps+10设备+超额降速5Mbps不断流)四档套餐，支持有效期内随时升级折算。"
+  keywords="灯塔加速器,灯塔加速器价格,灯塔套餐,灯塔机场,灯塔Cloud,灯塔加速器评测,专属客户端加速器,超额不断流加速器,VIP套餐"
+>
+  <Header slot="header" currentPath="/brands/" />
+
+  <!-- ═══ 顶部 Header 品牌 Banner ═══ -->
+  <section class="page-hero" style="border-bottom: 1px solid var(--border-color)">
+    <div class="container-site">
+      <nav aria-label="面包屑" style="font-size: 0.8125rem; color: var(--text-muted); margin-bottom: 1.25rem">
+        <a href="/" style="color: var(--text-muted); text-decoration: none">首页</a>
+        <span style="margin: 0 0.5rem">›</span>
+        <a href="/brands/" style="color: var(--text-muted); text-decoration: none">品牌库</a>
+        <span style="margin: 0 0.5rem">›</span>
+        <span style="color: var(--text-main); font-weight: 700">灯塔加速器深度实测</span>
+      </nav>
+
+      <div style="display: flex; align-items: flex-start; gap: 1.5rem; flex-wrap: wrap">
+        <div style="width: 5.5rem; height: 5.5rem; border-radius: 1.25rem; background: linear-gradient(135deg, #10b981, #06b6d4); display: flex; align-items: center; justify-content: center; font-size: 2.25rem; font-weight: 900; color: #fff; flex-shrink: 0; box-shadow: 0 8px 24px rgba(16, 185, 129, 0.3)">
+          灯
+        </div>
+
+        <div style="flex: 1; min-width: 16rem">
+          <div style="display: flex; align-items: center; gap: 0.625rem; flex-wrap: wrap; margin-bottom: 0.5rem">
+            <span class="badge badge-green" style="font-size: 0.75rem">🏅 综合榜单第 5 · 年付 ¥120 起</span>
+            <span class="badge badge-cyan" style="font-size: 0.75rem">💻 全平台专属客户端一键直连</span>
+            <span class="badge badge-amber" style="font-size: 0.75rem">♾️ VIP/SVIP 超额降速不断流</span>
+          </div>
+          <h1 style="font-size: 2.25rem; font-weight: 900; color: var(--text-main); line-height: 1.2">灯塔加速器 (Dengta Cloud)</h1>
+          <p style="margin-top: 0.5rem; color: var(--text-muted); font-size: 1rem">{brand.tagline}</p>
+
+          <div style="display: flex; align-items: center; gap: 1rem; margin-top: 1rem">
+            <div style="display: flex; align-items: baseline; gap: 0.25rem">
+              <span style="font-size: 3rem; font-weight: 900; color: #10b981; line-height: 1">{brand.score.toFixed(1)}</span>
+              <span style="color: var(--text-sub); font-size: 0.9rem"> /10</span>
+            </div>
+            <div>
+              <p style="font-size: 0.75rem; color: var(--text-muted)">综合实测得分</p>
+              <div style="display: flex; gap: 0.125rem; margin-top: 0.25rem">
+                {Array.from({length:5}).map((_,i) => (
+                  <span style={`color:${i < Math.round(brand.score/2) ? '#f59e0b' : 'var(--border-color)'}; font-size: 1.125rem`}>★</span>
+                ))}
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div style="display: flex; flex-direction: column; gap: 0.75rem; min-width: 12rem">
+          <a href={brand.url} target="_blank" rel="noopener nofollow sponsored" id="dengta-top-cta" class="btn btn-primary" style="padding: 0.875rem 1.75rem; font-size: 1rem; text-align: center; background: linear-gradient(135deg, #10b981, #06b6d4)">
+            🚀 直达灯塔加速器官网
+          </a>
+          <a href="/compare/" id="dengta-compare-link" class="btn btn-secondary" style="padding: 0.75rem; font-size: 0.875rem; text-align: center">
+            与云图/瞬云/光年梯对比
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ 测评核心正文区 ═══ -->
+  <section class="section container-site">
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr)); gap: 2rem; align-items: start">
+      
+      <!-- 左侧深度测评正文 -->
+      <div style="grid-column: span 2">
+
+        <!-- 一、核心定位与实测结论 -->
+        <div class="card" style="padding: 2rem; margin-bottom: 2rem; background: var(--bg-card)">
+          <h2 style="font-size: 1.5rem; font-weight: 800; color: var(--text-main); margin-bottom: 1rem">
+            📌 一、核心定位与编辑部总结：灯塔加速器到底适合哪类用户？
+          </h2>
+          <p style="color: var(--text-muted); line-height: 1.85; font-size: 1rem">
+            很多新手在挑选上网加速工具时，最头疼的不是价格，而是“要自己去 GitHub 找 Clash Verge Rev、买小火箭、研究订阅导入和分流规则”。<strong>灯塔加速器（Dengta Cloud）</strong>走的就是非常纯粹的 <strong>全平台专属客户端一键直连</strong> 路线——所有套餐均<strong>不提供订阅导出</strong>，下载官方 App 登录即连，把上手门槛降到最低。
+          </p>
+          <p style="color: var(--text-muted); line-height: 1.85; font-size: 1rem; margin-top: 0.875rem">
+            在套餐设计上，灯塔把产品清晰划分为 <strong>入门、轻量、VIP、SVIP</strong> 四档：入门年付低至 <strong>¥120/年（折合 ¥10/月）</strong>，月付 <strong>¥30 起</strong>，VIP 与 SVIP 更支持 <strong>按周短租体验（¥28/周起）</strong>，并配备 <strong>高级专线级网络</strong> 与 <strong>超额降速 3–5 Mbps 不断流</strong> 机制，哪怕当月高速流量用完也不会直接断网失联。综合上手门槛、专线分级与多设备容量，本站综合得分 <strong>8.8 / 10</strong>，位列品牌库第 5 位。
+          </p>
+
+          <div style="margin-top: 1.25rem; padding: 1.25rem; background: var(--bg-secondary); border-radius: var(--radius-md); border-left: 4px solid #10b981">
+            <h3 style="font-size: 1rem; font-weight: 700; color: var(--text-main)">💡 5 句话看懂灯塔加速器的核心规则</h3>
+            <ul style="margin-top: 0.5rem; padding-left: 1.25rem; color: var(--text-muted); font-size: 0.9375rem; line-height: 1.85">
+              <li><strong>全平台官方客户端直连（不提供订阅导出）</strong>：无需折腾 Clash / Shadowrocket / v2rayN 配置，登录即可使用；但如果你习惯在软路由或 Clash 里写复杂自定义规则，请改看云图或光年梯。</li>
+              <li><strong>普通专线 vs 高级专线清晰分级</strong>：入门/轻量使用普通专线级网络与全平台部分节点；VIP/SVIP 开放<strong>全平台所有节点 + 高级专线级网络</strong>。</li>
+              <li><strong>VIP / SVIP 独享超额降速不断流</strong>：VIP 超额后降速 3 Mbps 不断流，SVIP 超额后降速 5 Mbps 不断流，月末刷网页和收发消息不断网。</li>
+              <li><strong>设备数与速率阶梯明确</strong>：四档分别支持 3 / 5 / 8 / 10 台设备同时在线，对应 100 / 200 / 300 / 500 Mbps 速率上限。</li>
+              <li><strong>有效期内支持随时升级折算</strong>：套餐有效期内可随时换到同档或更高档，剩余时长按价值折算带走；但所有套餐均为虚拟服务，<strong>无退款保障</strong>。</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- 二、完整 4 档套餐价格表与精算 -->
+        <div class="card" style="padding: 2rem; margin-bottom: 2rem; background: var(--bg-card)">
+          <h2 style="font-size: 1.5rem; font-weight: 800; color: var(--text-main); margin-bottom: 1rem">
+            💰 二、灯塔加速器全套 4 档套餐价格拆解（按周 / 月 / 季 / 年）
+          </h2>
+          <p style="color: var(--text-muted); line-height: 1.85; font-size: 0.9625rem; margin-bottom: 1.25rem">
+            以下是灯塔加速器官方四档套餐的完整价格与参数对照（价格以 App 内结算页为准）：
+          </p>
+
+          <div style="overflow-x: auto; margin-bottom: 1.5rem">
+            <table style="width: 100%; border-collapse: collapse; font-size: 0.85rem">
+              <thead>
+                <tr style="border-bottom: 2px solid var(--border-color); text-align: left">
+                  <th style="padding: 0.75rem 0.5rem; color: var(--text-main)">套餐档位</th>
+                  <th style="padding: 0.75rem 0.5rem; color: var(--text-main)">30天流量</th>
+                  <th style="padding: 0.75rem 0.5rem; color: var(--text-main)">设备 / 限速</th>
+                  <th style="padding: 0.75rem 0.5rem; color: var(--text-main)">按周</th>
+                  <th style="padding: 0.75rem 0.5rem; color: var(--text-main)">按月</th>
+                  <th style="padding: 0.75rem 0.5rem; color: var(--text-main)">按季</th>
+                  <th style="padding: 0.75rem 0.5rem; color: var(--text-main)">按年（折扣）</th>
+                </tr>
+              </thead>
+              <tbody>
+                {pricingMatrix.map(p => (
+                  <tr style="border-bottom: 1px solid var(--border-color)">
+                    <td style="padding: 0.75rem 0.5rem; font-weight: 800; color: var(--text-main); white-space: nowrap">
+                      {p.name}
+                      <span style="display: block; font-size: 0.7rem; color: #10b981; font-weight: 600">{p.badge}</span>
+                    </td>
+                    <td style="padding: 0.75rem 0.5rem; color: var(--text-main); font-weight: 700; white-space: nowrap">{p.traffic}</td>
+                    <td style="padding: 0.75rem 0.5rem; color: var(--text-muted); white-space: nowrap">
+                      {p.devices}
+                      <span style="display: block; font-size: 0.75rem; color: var(--brand-cyan)">{p.speed}</span>
+                    </td>
+                    <td style="padding: 0.75rem 0.5rem; color: var(--text-muted); white-space: nowrap">{p.week}</td>
+                    <td style="padding: 0.75rem 0.5rem; color: var(--text-main); font-weight: 700; white-space: nowrap">{p.month}</td>
+                    <td style="padding: 0.75rem 0.5rem; color: var(--text-muted); white-space: nowrap">{p.quarter}</td>
+                    <td style="padding: 0.75rem 0.5rem; color: #10b981; font-weight: 800; white-space: nowrap">
+                      {p.year}
+                      <span style="display: block; font-size: 0.7rem; color: var(--text-sub); font-weight: 500">{p.monthlyAvg}</span>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+
+          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); gap: 1rem; margin-bottom: 1.25rem">
+            {pricingMatrix.map(p => (
+              <div style="padding: 1.125rem; background: var(--bg-secondary); border-radius: var(--radius-md); border: 1px solid var(--border-color)">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem">
+                  <span style="font-weight: 800; color: var(--text-main); font-size: 1rem">{p.name}</span>
+                  <span class="badge badge-green" style="font-size: 0.7rem">{p.monthlyAvg}</span>
+                </div>
+                <p style="font-size: 0.8125rem; color: var(--text-muted); line-height: 1.7">
+                  <strong>网络：</strong>{p.network}<br />
+                  <strong>超额：</strong>{p.overage}<br />
+                  <strong>适合：</strong>{p.fit}
+                </p>
+              </div>
+            ))}
+          </div>
+
+          <h3 style="font-size: 1.125rem; font-weight: 800; color: var(--text-main); margin-top: 1rem">四档套餐怎么挑最划算？</h3>
+          <ul style="margin-top: 0.5rem; padding-left: 1.25rem; color: var(--text-muted); font-size: 0.9375rem; line-height: 1.85">
+            <li><strong>第一次体验，推荐先买「VIP 按周 ¥28」或「轻量 按月 ¥30」</strong>：因为虚拟服务<strong>无退款保障</strong>，千万别一上来直接冲年付。如果只是短期出差或想立刻测满血全节点与高级专线，花 ¥28 买一周 VIP 最稳妥；如果想先测一个月日常使用，选 ¥30 轻量月付即可。</li>
+            <li><strong>长期主力性价比最高的是「VIP 按年 ¥400」</strong>：原价 ¥498 打 8.0 折，折合仅 <strong>¥33.3/月</strong>，就能拿到每月 300GB、8 台设备、300Mbps 高级专线全节点，外加<strong>超额降速 3 Mbps 不断流</strong>，性价比远高于单买月付（¥68/月）。</li>
+            <li><strong>预算极低轻度党选「入门套餐 ¥120/年」</strong>：折合仅 <strong>¥10/月</strong>，60GB/月 + 3 台设备 + 100Mbps，适合平时只刷网页、查资料、用文字 AI 对话的轻度用户。</li>
+            <li><strong>大流量追剧/多人共享看「SVIP 按年 ¥660」</strong>：折合 <strong>¥55/月</strong>，800GB/月 + 10 台设备 + 500Mbps 速率 + 超额降速 5 Mbps 不断流，家里电脑、手机、平板全部挂上也绰绰有余。</li>
+            <li><strong>买低了也不怕亏</strong>：官方规则明确支持「套餐有效期内可随时换到同档或更高档，剩余时长按价值折算带走」，可以先从轻量档起步，满意后直接补差价升级 VIP/SVIP。</li>
+          </ul>
+        </div>
+
+        <!-- 三、能力矩阵与解锁表现 -->
+        <div class="card" style="padding: 2rem; margin-bottom: 2rem; background: var(--bg-card)">
+          <h2 style="font-size: 1.5rem; font-weight: 800; color: var(--text-main); margin-bottom: 1rem">
+            🌍 三、网络分级、流媒体 / AI 解锁与超额不断流解析
+          </h2>
+          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr)); gap: 0.875rem; margin-top: 1rem; margin-bottom: 1.5rem">
+            {unlockItems.map(item => (
+              <div style="padding: 0.875rem; background: var(--bg-secondary); border-radius: var(--radius-sm); display: flex; align-items: center; gap: 0.5rem">
+                <span style="font-size: 1.25rem">{item.icon}</span>
+                <div>
+                  <div style="font-size: 0.875rem; font-weight: 700; color: var(--text-main)">{item.name}</div>
+                  <div style="font-size: 0.75rem; color: var(--brand-green); font-weight: 700">✓ VIP/SVIP 优选</div>
+                </div>
+              </div>
+            ))}
+          </div>
+
+          <ul style="padding-left: 1.25rem; color: var(--text-muted); font-size: 0.9375rem; line-height: 1.85">
+            <li><strong>普通专线 vs 高级专线差异</strong>：入门和轻量套餐开放「全平台部分节点 + 普通专线级网络」，适合日常网页、基础办公与常规视频；如果你对晚高峰 4K 流畅度、海外 AI 工具（ChatGPT / Claude / Gemini）和全地区节点切换有更高要求，建议直接上「全平台所有节点 + 高级专线级网络」的 VIP 或 SVIP。</li>
+            <li><strong>超额降速 3–5 Mbps 不断流的实用价值</strong>：传统机场流量一旦跑完当月额度就直接断网，连查邮件和续费都很麻烦。VIP（3 Mbps）和 SVIP（5 Mbps）即使当月 300GB/800GB 全部用尽，依然保持不断流可用，日常浏览网页、聊微信/Telegram、文字对话 ChatGPT 甚至看 720p 视频都能正常应急。</li>
+          </ul>
+        </div>
+
+        <!-- 四、客观优缺点与 FAQ -->
+        <div class="card" style="padding: 2rem; background: var(--bg-card)">
+          <h2 style="font-size: 1.5rem; font-weight: 800; color: var(--text-main); margin-bottom: 1rem">
+            ⚖️ 四、客观优缺点总结与高频问题（FAQ）
+          </h2>
+          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); gap: 1.25rem; margin-bottom: 1.5rem">
+            <div style="padding: 1.25rem; background: var(--bg-secondary); border-radius: var(--radius-md); border-top: 3px solid #10b981">
+              <h3 style="font-size: 1rem; font-weight: 800; color: #10b981; margin-bottom: 0.625rem">✅ 核心优势</h3>
+              <ul style="padding-left: 1.125rem; color: var(--text-muted); font-size: 0.875rem; line-height: 1.8">
+                <li>全平台专属客户端登录即连，完全零配置门槛，对新手极度友好</li>
+                <li>入门年付低至 ¥120/年（¥10/月），VIP/SVIP 支持按周短期试用</li>
+                <li>VIP/SVIP 提供高级专线全节点 + 超额降速 3–5 Mbps 不断流</li>
+                <li>最高支持 10 台设备同时在线，有效期内可随时升级档位折算余额</li>
+              </ul>
+            </div>
+            <div style="padding: 1.25rem; background: var(--bg-secondary); border-radius: var(--radius-md); border-top: 3px solid #f59e0b">
+              <h3 style="font-size: 1rem; font-weight: 800; color: #f59e0b; margin-bottom: 0.625rem">⚠️ 购买前必看限制</h3>
+              <ul style="padding-left: 1.125rem; color: var(--text-muted); font-size: 0.875rem; line-height: 1.8">
+                <li><strong>全系不提供订阅导出</strong>：无法导入 Clash Verge Rev、Shadowrocket、v2rayN 或软路由</li>
+                <li>所有档位均有速率上限（100M / 200M / 300M / 500M），千兆跑满党请对比不限速机场</li>
+                <li>全系无退款保障，建议先购轻量月付（¥30）或 VIP 周付（¥28）实测后再考虑年付</li>
+              </ul>
+            </div>
+          </div>
+
+          <h3 style="font-size: 1.125rem; font-weight: 800; color: var(--text-main); margin-bottom: 0.5rem">高频疑问快答（FAQ）</h3>
+          <ul style="padding-left: 1.25rem; color: var(--text-muted); font-size: 0.9375rem; line-height: 1.85">
+            <li><strong>Q：灯塔加速器能不能导入 Clash 或 Shadowrocket（小火箭）使用？</strong><br/>A：<strong>不能</strong>。官方四个套餐均明确标注「不提供订阅导出」，仅支持通过灯塔官方全平台客户端登录使用。如果你需要订阅导入 Clash / 小火箭 / 软路由，建议选择 <a href="/brands/yuntu/" style="color: var(--brand-primary); font-weight: 700">云图</a>、<a href="/brands/shunyun/" style="color: var(--brand-cyan); font-weight: 700">瞬云</a> 或 <a href="/brands/guangnianti/" style="color: #eab308; font-weight: 700">光年梯</a>。</li>
+            <li><strong>Q：先买了轻量套餐，中途想升级 VIP 怎么办？</strong><br/>A：官方支持在套餐有效期内随时升级到同档或更高档，剩余时长会按价值自动折算带走，不用担心重复花冤枉钱。</li>
+            <li><strong>Q：灯塔加速器和云图、瞬云、光年梯怎么选？</strong><br/>A：想要<strong>不折腾客户端、登录即连、支持按周体验或超额降速不断流</strong>，选<strong>灯塔加速器</strong>；需要 Clash/小火箭自定义分流 + 金融级 24H 稳定 + 永久不限时包，选 <a href="/brands/yuntu/" style="color: var(--brand-primary); font-weight: 700">云图</a>；个人单设备不限速跑 4K 大带宽选 <a href="/brands/shunyun/" style="color: var(--brand-cyan); font-weight: 700">瞬云</a>；预算敏感冲全 IPLC 物理专线或 ¥89/年 限时包选 <a href="/brands/guangnianti/" style="color: #eab308; font-weight: 700">光年梯</a>。</li>
+          </ul>
+        </div>
+
+      </div>
+
+      <!-- 右侧侧边栏得分与直达卡片 -->
+      <div style="position: sticky; top: 5.5rem; display: flex; flex-direction: column; gap: 1.25rem">
+        <div class="card" style="padding: 1.5rem; background: var(--bg-card)">
+          <h3 style="font-size: 1.125rem; font-weight: 800; color: var(--text-main); margin-bottom: 1rem">
+            📊 核心维度综合实测拆解
+          </h3>
+
+          <div style="display: flex; flex-direction: column; gap: 0.875rem">
+            {scoreItems.map(s => (
+              <div>
+                <div style="display: flex; justify-content: space-between; font-size: 0.8125rem; margin-bottom: 0.25rem">
+                  <span style="color: var(--text-muted); font-weight: 600">{s.label}</span>
+                  <span style="color: #10b981; font-weight: 800">{s.score} / 10</span>
+                </div>
+                <div style="height: 0.5rem; background: var(--bg-secondary); border-radius: 9999px; overflow: hidden">
+                  <div style={`width: ${s.score * 10}%; height: 100%; background: linear-gradient(90deg, #10b981, #06b6d4); border-radius: 9999px`}></div>
+                </div>
+              </div>
+            ))}
+          </div>
+
+          <div style="margin-top: 1.5rem; padding-top: 1.25rem; border-top: 1px solid var(--border-color); text-align: center">
+            <span style="font-size: 0.75rem; color: var(--text-sub); display: block; margin-bottom: 0.75rem">官方通道 · 年付 ¥120 起 · VIP/SVIP 超额不断流</span>
+            <a href={brand.url} target="_blank" rel="noopener nofollow sponsored" class="btn btn-primary" style="display: block; width: 100%; text-align: center; padding: 0.75rem; font-size: 0.9375rem; background: linear-gradient(135deg, #10b981, #06b6d4)">
+              🚀 立即注册灯塔加速器
+            </a>
+          </div>
+        </div>
+
+        <div class="card" style="padding: 1.25rem; border-top: 3px solid #10b981">
+          <h3 style="font-size: 0.875rem; font-weight: 800; color: var(--text-main); margin-bottom: 0.75rem; border-bottom: 1px solid var(--border-color); padding-bottom: 0.5rem">
+            ⚖️ 推荐对比机场
+          </h3>
+          <div style="display: flex; flex-direction: column; gap: 0.75rem">
+            <a href="/brands/yuntu/" style="display: flex; align-items: center; justify-content: space-between; text-decoration: none" class="card-hover">
+              <div>
+                <span style="font-size: 0.875rem; font-weight: 700; color: var(--text-main)">云图机场 (榜首)</span>
+                <span style="display: block; font-size: 0.7rem; color: var(--text-sub)">金融级 IEPL 专线 · 全解锁</span>
+              </div>
+              <span class="badge badge-amber">¥25起</span>
+            </a>
+            <a href="/brands/shunyun/" style="display: flex; align-items: center; justify-content: space-between; text-decoration: none" class="card-hover">
+              <div>
+                <span style="font-size: 0.875rem; font-weight: 700; color: var(--text-main)">瞬云机场 (次推)</span>
+                <span style="display: block; font-size: 0.7rem; color: var(--text-sub)">ANYCAST 高速 · 4K 大带宽</span>
+              </div>
+              <span class="badge badge-cyan">¥20起</span>
+            </a>
+            <a href="/brands/guangnianti/" style="display: flex; align-items: center; justify-content: space-between; text-decoration: none" class="card-hover">
+              <div>
+                <span style="font-size: 0.875rem; font-weight: 700; color: var(--text-main)">光年梯机场 (推荐)</span>
+                <span style="display: block; font-size: 0.7rem; color: var(--text-sub)">全 IPLC 专线 · ¥89/年限时</span>
+              </div>
+              <span class="badge badge-brand">¥18起</span>
+            </a>
+          </div>
+          <a href="/compare/" class="btn btn-secondary" style="width: 100%; margin-top: 0.875rem; justify-content: center; font-size: 0.8125rem">
+            横向参数对比表 →
+          </a>
+        </div>
+
+        <div class="card" style="padding: 1.25rem">
+          <h3 style="font-size: 0.875rem; font-weight: 800; color: var(--text-main); margin-bottom: 0.75rem; border-bottom: 1px solid var(--border-color); padding-bottom: 0.5rem">
+            📌 热门相关文章教程
+          </h3>
+          <ul style="list-style: none; display: flex; flex-direction: column; gap: 0.75rem; font-size: 0.8125rem">
+            {articles.slice(0, 4).map(a => (
+              <li>
+                <a href={`/blog/${a.slug}/`} style="color: var(--text-muted); text-decoration: none; display: block; line-height: 1.5" class="card-hover">
+                  ▸ {a.title}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <Footer slot="footer" />
+</BaseLayout>
