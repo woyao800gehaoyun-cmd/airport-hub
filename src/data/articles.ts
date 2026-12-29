@@ -24,6 +24,87 @@ export const categories = [
 
 export const articles: Article[] = [
   {
+    slug: 'claude-feng-hao-diqu-bukeyong-clash-fenliu-fangxielou',
+    title: 'Claude 提示 App unavailable 或账号秒封怎么办？Anthropic 风控排查与 Clash Verge Rev / Shadowrocket / v2rayN 锁区防泄漏实战',
+    excerpt: '刚打开 Claude 就弹 App unavailable，甚至充完 Pro 没两天直接被封（Account disabled）？这篇按老玩家实操顺序，拆解 Anthropic 对香港节点、万人骑机房 IP 与跨区跳节点的风控逻辑，并给出 DNS/IPv6/WebRTC 防泄漏排查，以及 Clash Verge Rev 扩展脚本、Shadowrocket、v2rayN 独立锁死美/日/英节点的完整分流配置。',
+    category: '使用教程',
+    categorySlug: 'tutorial',
+    tags: ['Claude封号', 'Claude地区不可用', 'Anthropic风控', 'Clash Verge Rev', 'Shadowrocket', 'v2rayN', 'AI防泄漏分流', '原生IP机场'],
+    publishDate: '2026-12-29',
+    updateDate: '2026-12-29',
+    readTime: 9,
+    content: `
+# Claude 提示 App unavailable 或账号秒封怎么办？Anthropic 风控排查与 Clash Verge Rev / Shadowrocket / v2rayN 锁区防泄漏实战
+
+用过 ChatGPT、Gemini 和 Claude 的老玩家都知道，三家里脾气最倔、风控最敏感的就是 Anthropic 家的 **Claude**。ChatGPT 节点脏了顶多给你降智或者弹几轮 Cloudflare 旋转验证，Gemini 地区不对也就是提示不支持；但 Claude 一旦抓到异常，轻则首页直接甩出 \`App unavailable in your region\`，重则账号当场弹出 \`Your account has been disabled\`，连申诉邮件都石沉大海。
+
+很多人踩坑后第一反应是“是不是我用的邮箱不对”，或者“是不是接码平台手机号的问题”。实操下来，**90% 的 Claude 地区报错和莫名其妙封号，锅都在客户端分流没锁死、香港节点漏网、IPv6/DNS 泄露，或者浏览器开着自动测速节点来回跨国横跳**。下面按排障顺序一步步把坑填平，顺带把 **Clash Verge Rev**、**Shadowrocket（小火箭）** 和 **v2rayN** 的防封策略一次性配死。
+
+## 一、先搞懂 Anthropic 到底封什么：4 个最容易秒挂的操作
+
+别盲目重新注册新号，先对照下面四条红线，看看自己中了哪几条：
+
+- **挂着香港或澳门节点打开 Claude**：这是国内用户最常见的死因。Anthropic 官方服务地区清单里**不包含中国大陆、香港和澳门**。很多机场默认 \`PROXY\` 或 \`Auto\` 策略组延迟最低的就是香港节点，你以为自己只是顺手查个问题，其实请求一发出去，出口直接暴露在 HK IP 上，轻量触发地区拦截，高频切换直接拉黑账号。
+- **开着 \`url-test\` 自动测速策略组跨国跳 IP**：比如你上午连接还落在东京节点，下午东京入口抖动了 20ms，客户端自动把你切到了新加坡或美国洛杉矶。从 Anthropic 后端日志看，同一个登录态在半小时内跨太平洋漂移几千公里，风控模型会直接判定为“黑产共享号 / 异常代理池”，封号几乎没有缓冲期。
+- **用了被爬虫和批量注册刷烂的廉价机房 IP**：不少低价机场把美国节点全塞在少数几个被滥用严重的廉价 IDC 段里（ASN 评分极高），刚过完注册验证码，点第一句对话就被风控拦截。
+- **主域名走了代理，遥测与鉴权子域名漏走直连或换了节点**：Claude 网页端除了 \`claude.ai\` 和 \`anthropic.com\`，还会高频请求 \`claudeusercontent.com\`、\`statsigapi.net\`、\`sentry.io\` 以及客服组件 \`intercom.io\`。如果你自己手写的精简规则只放行了 \`claude.ai\`，其余静态或埋点域名走了本地直连或者另一个香港节点，服务端直接捕捉到“同一会话双 IP 并行”，比单纯用香港节点还致命。
+
+## 二、客户端配置前先做 3 项防泄漏自检（浏览器与系统层）
+
+很多朋友明明选对了美国节点，打开 Claude 依然报地区不可用，多半是本地网络或浏览器把真实信息漏出去了。动手改分流前先查这三处：
+
+- **关掉浏览器的自带安全 DNS（DoH）与 QUIC**：Chrome、Edge 设置里如果开着“使用安全 DNS”，浏览器会绕过 Clash 或 v2rayN 直接向外部 DoH 发起解析，不仅污染分流判定，还容易让 UDP 443（QUIC）和 TCP 出口 IP 对不上。建议在浏览器安全设置里关闭 DoH，并在 \`chrome://flags/#enable-quic\`（Edge 为 \`edge://flags/#enable-quic\`）中把 **Experimental QUIC protocol** 改为 **Disabled**（完整原理和防泄漏检测网址可对照 [ChatGPT 降智与 QUIC 阻断排查](/blog/chatgpt-jiangzhi-quic-webrtc-clash-peizhi/)）。
+- **彻底关闭 IPv6 或强制由客户端接管**：家里宽带如果下发了 \`240e:\` / \`2409:\` / \`2408:\` 开头的公网 IPv6 地址，而你的代理配置只接管了 IPv4，浏览器会优先走 IPv6 直连访问支持双栈的 CDN，瞬间暴露国内原生地址。排查和关闭本地 IPv6 的方法见 [Gemini 地区不可用与 IPv6 防泄漏实战](/blog/gemini-diqu-bukeyong-google-songzhong-paizha-fenliu/)。
+- **清理已被标记的站点 Cookie 再切新节点**：一旦当前浏览器在某次漏流后吃到了 \`App unavailable\` 的拦截响应，Anthropic 会在本地种下风控状态 Cookie。换完干净美国/日本节点后，务必先把 \`claude.ai\` 和 \`anthropic.com\` 的网站数据清掉，或者直接用无痕窗口登录验证。
+
+## 三、三大主流客户端实操：把 Claude 彻底锁死在干净节点上
+
+老玩家最稳的思路是**“日常翻墙归日常，AI 归 AI”**：日常刷网页、看 YouTube 照样走低延迟的香港节点；但所有 Claude / ChatGPT / Gemini 流量必须剥离出来，扔进一个**人工手动锁死单节点的 \`select\` 策略组**，只允许挑选**美国（US）、日本（JP）或英国（UK）**的原生或低风控节点，彻底剔除香港、俄罗斯和自动测速组。
+
+### 1. Clash Verge Rev（Windows / macOS，推荐用扩展脚本锁死）
+
+不要直接改机场下载的订阅 YAML，一更新订阅全白改。直接进入 **「订阅」→ 右键当前配置文件（或底部全局扩展脚本）→「编辑脚本」**（扩展脚本的详细写法与 TUN 排障见 [Clash Verge Rev TUN 没网与全局扩展脚本实战](/blog/clash-verge-rev-tun-meiwang-fakeip-dns-extend-script/)），按下面三点注入规则：
+
+- **第一步：强行覆写防泄漏 DNS 与关闭 IPv6**：在 \`main(config)\` 里把 \`config.ipv6\` 和 \`config.dns.ipv6\` 都设为 \`false\`，\`enhanced-mode\` 保持 \`fake-ip\`，\`respect-rules: true\` 打开。这样确保所有海外 AI 域名都在远端节点侧完成解析，本地不留真实解析记录。
+- **第二步：用正则自动过滤香港节点，生成 \`Claude-Lock\` 手动组**：往 \`config['proxy-groups']\` 塞入一个 \`type: 'select'\` 的策略组，利用 \`proxies\` 过滤出节点名包含 \`美国|US|日本|JP|英国|UK|新加坡|SG\`（如果追求极稳，建议只留 \`美国|US|日本|JP|英国|UK\`）的节点，**绝对不要用 \`url-test\` 或 \`fallback\`**。以后只要你不手痒去点切换，Claude 永远固定从同一台落地机器出去。
+- **第三步：把 Anthropic 全家桶域名置顶**：用 \`config.rules.unshift(...)\` 在规则最顶部插入以下域名后缀，保证它们排在 \`GEOIP,CN\` 和机场自带分流前面：\`DOMAIN-SUFFIX,claude.ai,Claude-Lock\`、\`DOMAIN-SUFFIX,anthropic.com,Claude-Lock\`、\`DOMAIN-SUFFIX,claude.com,Claude-Lock\`、\`DOMAIN-SUFFIX,claudeusercontent.com,Claude-Lock\`、\`DOMAIN-SUFFIX,statsigapi.net,Claude-Lock\`、\`DOMAIN-SUFFIX,intercom.io,Claude-Lock\`、\`DOMAIN-SUFFIX,intercomcdn.com,Claude-Lock\`。如果平时同时跑 **Claude Code** 或 **Cursor** 终端命令，别忘了顺手在 Clash Verge Rev 首页打开 **TUN 模式**（Windows 安装好服务模式，堆栈选 \`mixed\`），防止 CLI 工具和桌面版 Claude Desktop 不吃系统代理（终端变量配置细节见 [Cursor 与 Claude Code 终端代理配置指南](/blog/cursor-claude-code-clash-tun-daili-peizhi/)）。
+
+### 2. Shadowrocket 小火箭（iPhone / iPad）
+
+手机端用 Claude iOS App 或 Safari 网页版，最容易栽在“全球路由选错”和“后台蜂窝切换掉线”上：
+
+- **全局路由切到「配置（Config）」**：首页「全局路由」必须选 **配置**。接着进底部「配置」→ 点击当前启用配置右侧的 \`i\` →「编辑配置」→「通用」，确认 **IPv6** 开关处于关闭状态；进「DNS」确认没有勾选“使用系统 DNS”，建议保留默认的加密 DNS 或由服务端接管。
+- **在「规则」里置顶 Claude 域名族**：点右上角 \`+\` 新建规则，类型选 \`DOMAIN-SUFFIX\`，把 \`claude.ai\`、\`anthropic.com\`、\`claude.com\`、\`claudeusercontent.com\`、\`statsigapi.net\` 逐条添加进去，策略别指回 \`PROXY\`，而是**直接指定某一个具体的美国或日本节点**（或者新建一个只含美/日节点的策略组），然后把这几条全部拖到 \`FINAL\` 规则之上（更多 iOS 规则与模块操作参考 [Shadowrocket 小火箭使用教程](/blog/shadowrocket-jiaocheng/)）。
+- **App 切节点前先杀后台**：如果之前挂过香港节点打开过 Claude App 并报错，在换完美国节点后一定要上划彻底关闭 Claude App 进程，等 5 秒再重新打开，避免复用旧的网络会话。
+
+### 3. v2rayN / Sing-box（Windows / Mac / Linux 轻量路由派）
+
+习惯用 **v2rayN**（搭配 Xray 或 Mihomo/Sing-box 内核）或者直接手搓 **Sing-box** 的朋友，千万别只选个默认“绕过大陆”就不管了，因为默认路由只会把所有海外流量都送进你当前激活的**单个节点**——如果你当前主节点挂的是香港节点，Claude 直接当场报错：
+
+- **v2rayN 自定义路由分流做法**：进入顶部 **「设置」→「路由设置」→「基础规则」**（或者编辑当前启用的自定义路由规则集），新增一条路由规则，\`outboundTag\` 指向你提前建好的固定美/日出站标识（如果不想用多出站，最简单直接的土办法就是主窗口直接选中干净的**美国或日本原生节点**作为当前活动服务器），并在 \`domain\` 列表里填入 \`domain:claude.ai\`、\`domain:anthropic.com\`、\`domain:claude.com\`、\`domain:claudeusercontent.com\`、\`domain:statsigapi.net\`，置顶排在 \`geoip:cn\` 之前；同时打开底部 **启用 Tun**，保证桌面版 Claude Desktop 客户端全量走代理通道（v2rayN 基础导入与内核切换见 [v2rayN 完全使用教程](/blog/v2rayN-jiaocheng/)）。
+- **Sing-box 1.8+ 玩家**：直接在 \`route.rules\` 顶部用 \`domain_suffix\` 匹配上述域名组，指派给 \`claude-out\` 这个 \`selector\` 出站组，并在 \`dns.rules\` 里同步把这些域名指向远端 DoH（例如 \`remote-dns\`）且设置 \`strategy: "ipv4_only"\`（完整 JSON 模板见 [Sing-box 全平台配置教程](/blog/sing-box-jiaocheng-dingyue-rule-set-ai-jiesuo/)）。
+
+## 四、Claude Desktop、Claude Code 与 Pro 付钱时的隐形雷区
+
+分流配通能正常对话只是第一步，很多重度开发者是在**桌面端、终端 CLI 或绑定信用卡付 Claude Pro 月费**那一步突然翻车的：
+
+- **Claude Desktop 与 MCP 工具超时**：Windows/Mac 上的 Claude 桌面端是基于 Electron 的本地客户端，经常不严格读取浏览器扩展或部分 PAC 代理。最省心的做法就是全局开启 Clash Verge Rev / v2rayN 的 **TUN 虚拟网卡模式**，并在 \`fake-ip-filter\` 里放行本地回环与局域网段，避免本地 MCP Server 通信被误送进远端节点。
+- **Claude Pro / API 付钱时切忌“节点地区与账单不一致”**：在网页端用 Stripe 绑卡或通过 Apple Pay 内购升级 Pro 时，不要为了省一点点延迟临时切到新加坡或冷门欧洲节点，保持和日常登录完全一致的固定美国/日本节点，且尽量保证邮箱（建议 Gmail / Outlook 等海外主流邮箱，少用临时接码邮箱）和账单地区逻辑自洽。如果刚被封过号，同一张虚拟卡或同一浏览器指纹环境短时间内极易连坐。
+
+## 五、分流规则再严，也救不了高风控的脏出口：AI 专用机场怎么配？
+
+把上面这些客户端细节全部调干净之后，唯一决定 Claude 能不能长期稳跑、不弹验证也不突然封号的，就是**落地出口 IP 的纯净度和专线长连接的稳定性**。如果你在晚高峰用着廉价机场，三天两头断流切换，哪怕规则写得再好也扛不住。
+
+结合 [机场品牌库](/brands/) 实测表现，跑 Claude、ChatGPT、Cursor 和 Claude Code 推荐按自己习惯的客户端形态这样选：
+
+- **主力 Mihomo / Clash Verge Rev 玩家看 [云镜机场](/brands/yunjing/) 与 [云图机场](/brands/yuntu/)**：新上榜第 5 位的 [云镜机场](/brands/yunjing/) 原生兼容 **Mihomo（Clash Meta / Clash Verge Rev）** 内核后端，全系最高 **1000 Mbps** 连接速率、**5 台设备**同时在线，全面解锁 Claude / ChatGPT / Gemini 与主流流媒体；轻度备用可直接买 **Air 一次性包（¥59 / 180 GiB，每年自动重置）**，主力月付可选 **Core（¥18/月 / 100 GiB）**、**Prime（¥36/月 / 200 GiB）** 或 **Ultra（¥49/月 / 300 GiB）**，年付最高 7.8 折。如果你把稳定度和原生 IP 纯净度放在首位，榜首 [云图机场](/brands/yuntu/) 采用金融级 **IEPL 专线**、全节点 1 倍率且原生 IP 解锁极稳，日常选 **「岚图」¥25/月（150G、5 台设备）**，或者买一份 **50G 不限时（¥78）/ 100G 不限时（¥119）** 专门塞进 \`Claude-Lock\` 组里当 AI 专属保号通道，一套用大半年都不会掉链子。
+- **全 IPLC 物理专线 + 多人共享看 [光年梯机场](/brands/guangnianti/)**：全节点 100% IPLC 物理内网专线（最高 2.5Gbps），明确标注解锁 ChatGPT 与 Claude，晚高峰不限速。单人主力选「入门版」**¥18/月（110GB/月、5 台设备）** 或「晋级版」**¥34/月（220GB/月、5 台设备）**，轻量 AI 对话与多设备挂机还可关注 **年付限时套餐（¥89/年，折合 ¥7.41/月，每月 50GB 且不限设备数）**。
+- **个人单设备不限速看 [瞬云机场](/brands/shunyun/)，不想折腾客户端看 [灯塔加速器](/brands/dengta/)**：个人单设备高频写代码可选 [瞬云机场](/brands/shunyun/) 的 ANYCAST 不限速专线（「行者」¥20/月 / 150G）；如果完全不想碰 Clash / 小火箭规则，想要全平台专属客户端登录即用，[灯塔加速器](/brands/dengta/)（入门 **¥120/年**、VIP 支持 **¥28/周** 体验与 **超额降速 3Mbps 不断流**，注意不提供第三方订阅导出）上手成本最低。
+
+选线前建议先在 [全维度机场横向对比表](/compare/) 核对各家的协议、设备数和价格梯度，常用 AI 官网入口都汇总在 [AI 工具导航大全](/ai-tools/) 里；如果遇到全线节点突然同时超时或大面积报地区错误，先查一下 [机场跑路预警雷达](/airport-status/) 和 [高频问题解答库](/faq/)，别一上来就乱删重装。
+`
+  },
+  {
     slug: 'dengta-jiasuqi-shendu-ceping-iepl-kehuduan',
     title: '灯塔加速（灯塔加速器）深度测评：4 档套餐价格精算（年付 ¥120 起 / VIP 超额不断流）与全平台专属客户端实测',
     excerpt: '灯塔加速（灯塔加速器 / Dengta Cloud）采用全平台专属客户端一键直连模式（不提供第三方订阅导出），新手零门槛上手。完整拆解入门（¥120/年）、轻量（¥30/月起）、VIP（¥28/周起，300G+高级专线+超额降速3Mbps不断流）、SVIP（800G+10设备+500Mbps+超额降速5Mbps不断流）四档套餐性价比与真实避坑点。',
